@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Spirit Mod</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE occasion: página de fã do mod, mesma família do site
+   IDEA o reino espiritual: azul profundo com brilho de almas ciano
+   PICTURE galeria dos chefes do mod em fila no topo, sobre um brilho na cor do mod
+   COLOUR azul noite #0b1030, cards #141c4a, ciano #5ff0ff
+   TYPE Pixelify Sans + Nunito
+   LAYOUT título, galeria e fatos; seções em faixas; chefes em lista com retrato */
+:root{--bg:#0b1030;--bg2:#10163d;--card:#141c4a;--acc:#5ff0ff;--sh:#1a2a8a}
+.hero{background:radial-gradient(ellipse at 70% 0%,rgba(95,240,255,.4),transparent 60%),var(--bg)}
+.gal{display:flex;gap:clamp(8px,2vw,22px);align-items:flex-end;flex-wrap:wrap;margin-top:20px}
+.gal img{height:clamp(56px,8.5vw,100px);max-width:28vw;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 0 12px rgba(95,240,255,.4))}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:2px;background:#000;border:2px solid #000;margin-top:22px}
+.facts div{background:var(--card);padding:14px}
+.facts strong{display:block;font-family:"Pixelify Sans";font-size:clamp(24px,3vw,32px);color:var(--acc);white-space:nowrap}
+.facts span{font-size:14px;color:var(--soft)}
+.bosses{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.bosses li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:2px solid #000;padding:12px;box-shadow:inset 0 0 0 2px var(--line)}
+.bosses li.end{box-shadow:inset 0 0 0 3px var(--acc)}
+.bosses img{width:84px;height:72px;object-fit:contain;image-rendering:pixelated}
+.bosses b{display:block;font-size:17px}.bosses p{margin:.2em 0 0;font-size:14px;color:var(--soft)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px;margin-top:16px}
+.feat .panel img{width:48px;height:48px;object-fit:contain;image-rendering:pixelated;float:right;margin-left:10px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px}
+.steps li{counter-increment:s;background:var(--card);border:2px solid #000;padding:16px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;background:var(--acc);color:#111;font-family:"Pixelify Sans";font-size:19px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div id="menu"></div>
+<header class="band hero"><div class="wrap">
+  <h1>Spirit Mod</h1>
+  <p class="lead">Um mod focado em exploração: biomas novos e bonitos, eventos, centenas de itens e chefes com visual caprichado. Nas versões recentes da Steam ele aparece com o nome Spirit Classic.</p>
+  <div class="gal"><img src="img/s-atlas.png" alt="" title="Atlas"><img src="img/s-dusking.png" alt="" title="Dusking"><img src="img/s-infernon.png" alt="" title="Infernon"><img src="img/s-starplate.png" alt="" title="Starplate Voyager"><img src="img/s-vinewrath.png" alt="" title="Vinewrath Bane"><img src="img/s-scarabeus.png" alt="" title="Scarabeus"></div>
+  <div class="facts"><div><strong>8</strong><span>chefes principais</span></div><div><strong>Briar</strong><span>primeiro bioma novo do mod</span></div><div><strong>Espiritual</strong><span>bioma do Hardmode</span></div><div><strong>Asteroides</strong><span>campo de asteroides no céu</span></div></div>
+</div></header>
+<section class="band alt"><div class="wrap">
+  <h2>Biomas novos</h2>
+  <p>A maior marca do Spirit Mod são os lugares novos para explorar.</p>
+  <div class="feat"><div class="panel"><img src="img/s-vinewrath.png" alt=""><h3>Briar</h3><p style="margin-bottom:0">O bioma mais antigo do mod: uma floresta de espinhos. No fundo dele fica a flor que invoca o Vinewrath Bane.</p></div><div class="panel"><img src="img/s-starplate.png" alt=""><h3>Campo de Asteroides</h3><p style="margin-bottom:0">Uma região flutuante cheia de asteroides e metal estelar. É ali que fica o farol do Starplate Voyager.</p></div><div class="panel"><img src="img/s-dusking.png" alt=""><h3>Bioma Espiritual</h3><p style="margin-bottom:0">Aparece no Hardmode, com almas brilhantes, inimigos fantasmagóricos e materiais próprios.</p></div></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>Chefes</h2>
+  <p>Ordem aproximada de progressão. Os chefes do jogo base continuam no meio dessa lista.</p>
+  <ul class="bosses"><li id="x-scarabeus" class=""><img src="img/s-scarabeus.png" alt="" loading="lazy"><div><span class="chip" style="--c:#8bd46a">Pré-Hardmode</span><b>Scarabeus</b><p>Um escaravelho gigante do Deserto. Só pode ser invocado de dia e dropa Quitina.</p></div></li><li id="x-moon-jelly-wizard" class=""><img src="img/s-moonjelly.png" alt="" loading="lazy"><div><span class="chip" style="--c:#8bd46a">Pré-Hardmode</span><b>Moon Jelly Wizard</b><p>Um mago-água-viva ligado ao céu noturno.</p></div></li><li id="x-vinewrath-bane" class=""><img src="img/s-vinewrath.png" alt="" loading="lazy"><div><span class="chip" style="--c:#8bd46a">Pré-Hardmode</span><b>Vinewrath Bane</b><p>O guardião do Briar, invocado pela flor no fundo do bioma.</p></div></li><li id="x-ancient-avian" class=""><img src="img/s-avian.png" alt="" loading="lazy"><div><span class="chip" style="--c:#8bd46a">Pré-Hardmode</span><b>Ancient Avian</b><p>Uma ave ancestral gigante.</p></div></li><li id="x-starplate-voyager" class=""><img src="img/s-starplate.png" alt="" loading="lazy"><div><span class="chip" style="--c:#8bd46a">Pré-Hardmode</span><b>Starplate Voyager</b><p>Uma serpente mecânica do Campo de Asteroides. O último chefe antes da Parede de Carne.</p></div></li><li id="x-infernon" class=""><img src="img/s-infernon.png" alt="" loading="lazy"><div><span class="chip" style="--c:#ff8ab0">Hardmode</span><b>Infernon</b><p>Uma criatura de fogo do Submundo.</p></div></li><li id="x-dusking" class=""><img src="img/s-dusking.png" alt="" loading="lazy"><div><span class="chip" style="--c:#ff8ab0">Hardmode</span><b>Dusking</b><p>Uma entidade sombria que aparece ao anoitecer.</p></div></li><li id="x-atlas" class="end"><img src="img/s-atlas.png" alt="" loading="lazy"><div><span class="chip" style="--c:#ff8ab0">Hardmode</span><b>Atlas</b><p>Um colosso de pedra enfrentado depois do Golem.</p></div></li></ul>
+</div></section>
+<section class="band alt"><div class="wrap">
+  <h2>Como instalar</h2>
+  <ol class="steps">
+    <li>Tenha o <strong>Terraria</strong> e o <strong>tModLoader</strong> (gratuito) na Steam.</li>
+    <li>No tModLoader, abra <em>Workshop → Download Mods</em> e procure <strong>Spirit Mod (ou Spirit Classic)</strong>.</li>
+    <li>Ative o mod em <em>Workshop → Manage Mods</em>, recarregue e crie um mundo novo.</li>
+  </ol>
+  <p class="note" style="margin-top:18px">O mod mudou de nome e de conteúdo ao longo das versões, então alguns detalhes podem variar. Para informações atualizadas, veja a <a href="https://spiritmod.wiki.gg/">wiki do mod</a>.</p>
+</div></section>
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic nem com os autores do mod.<br><span style="font-size:12px;opacity:.75">Imagens: Spirit Mod Wiki. © autores do mod.</span></div>
+  <div><a href="fargo.html">Fargo's Souls</a> · <a href="calamity.html">Calamity</a> · <a href="https://spiritmod.wiki.gg/">Wiki do mod</a></div>
+</div></footer>
+<script src="menu.js"></script>
+</body>
+</html>

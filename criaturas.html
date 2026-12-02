@@ -36,7 +36,7 @@
 </style>
 </head>
 <body>
-<nav class="nav"><div class="wrap"><b><a href="./">Terraria</a></b><a href="./">Início</a><a href="npcs.html">NPCs</a><a href="eventos.html">Eventos</a><a href="criaturas.html" aria-current="page">Criaturas</a><a href="fargo.html">Fargo's Souls</a><a href="calamity.html">Calamity</a></div></nav>
+<div id="menu"></div>
 
 <header class="band" style="padding-bottom:20px"><div class="wrap">
   <h1>Criaturas</h1>
@@ -133,6 +133,8 @@ const C=[
  ["inf","Slime de Lava",0,"slime","#ff7a1f","#7a2a0a","Submundo","Deixa lava no chão quando morre (no Expert).","Gel"]];
 const CI=["img/harpia.png", "img/wyvern.png", "img/slimeverde.png", "img/slimeazul.png", "img/zumbi.png", "img/olho.png", "img/abutre.png", "img/antlion.png", "img/vespa.png", "img/piranha.png", "img/tubarao.png", "img/comedor.png", "img/crimera.png", "img/lobisomem.png", "img/unicornio.png", "img/pixie.png", "img/verme.png", "img/salamandra.png", "img/morcego.png", "img/esqueleto.png", "img/mineiro.png", "img/mimico.png", "img/esqarmado.png", "img/caos.png", "img/ossos.png", "img/cranio.png", "img/paladino.png", "img/diabrete.png", "img/demonio.png", "img/vodu.png", "img/hellbat.png", "img/slimelava.png"];C.forEach((c,i)=>c.img=CI[i]);
 const pic=c=>`<img class="sp" src="${c.img}" alt="" loading="lazy">`;
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const slug=s=>"x-"+norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let cam="*",fase=-1;
 const strata=document.getElementById("strata"),tabs=document.getElementById("tabs"),busca=document.getElementById("busca");
@@ -145,12 +147,13 @@ function lista(){const q=busca.value.trim().toLowerCase();
  const nome=cam=="*"?"":" · "+L.find(l=>l[0]==cam)[1];
  document.getElementById("titulo").textContent="Bestiário"+nome;
  const R=C.filter(c=>(cam=="*"||c[0]==cam)&&(fase<0||c[2]==fase)&&(c[1]+c[6]+c[7]+c[8]).toLowerCase().includes(q));
- document.getElementById("lista").innerHTML=R.map(c=>`<article class="card bix">${pic(c)}<div><span class="chip" style="--c:${c[2]?"#ff8ab0":"#8bd46a"}">${c[2]?"Hardmode":"Pré-Hardmode"}</span><h3>${esc(c[1])}</h3><p>${esc(c[7])}</p><p class="note" style="margin:4px 0 0">Onde: ${esc(c[6])}</p><p class="drop">Drop: ${esc(c[8])}</p></div></article>`).join("");
+ document.getElementById("lista").innerHTML=R.map(c=>`<article class="card bix" id="${slug(c[1])}">${pic(c)}<div><span class="chip" style="--c:${c[2]?"#ff8ab0":"#8bd46a"}">${c[2]?"Hardmode":"Pré-Hardmode"}</span><h3>${esc(c[1])}</h3><p>${esc(c[7])}</p><p class="note" style="margin:4px 0 0">Onde: ${esc(c[6])}</p><p class="drop">Drop: ${esc(c[8])}</p></div></article>`).join("");
  document.getElementById("vazio").hidden=R.length>0}
 strata.addEventListener("click",e=>{const b=e.target.closest(".layer");if(!b)return;cam=cam==b.dataset.c?"*":b.dataset.c;lista();document.getElementById("bestiario").scrollIntoView({behavior:"smooth"})});
 tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.all){cam="*"}else fase=+b.dataset.v;lista()});
 busca.addEventListener("input",lista);lista();
 }
 </script>
+<script src="menu.js"></script>
 </body>
 </html>

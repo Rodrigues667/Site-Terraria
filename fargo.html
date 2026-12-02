@@ -74,7 +74,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-bet
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Fargo's Souls</b><a href="./">Início</a><a href="npcs.html">NPCs</a><a href="eventos.html">Eventos</a><a href="criaturas.html">Criaturas</a><a href="fargo.html" aria-current="page" style="color:var(--gold)">Fargo's Souls</a><a href="calamity.html">Calamity</a></div></nav>
+<div id="menu"></div>
 
 <header class="hero band">
   <svg class="stars" id="stars" aria-hidden="true"></svg>
@@ -172,8 +172,10 @@ const B=[
  ["Pós-Senhor da Lua","#5ff0ff","Os 9 Campeões","Cada um representa uma Força e dropa os Encantamentos dela."],
  ["Pós-Senhor da Lua","#5ff0ff","Abominationn","O irmão do meio, conhecido pelas foices e ataques ligados a eventos."],
  ["Chefe final","#ff5ad1","Mutante","O irmão mais velho e o maior desafio do mod. No Eternity Mode, é considerado um dos chefes mais difíceis de toda a comunidade de mods."]];
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const slug=s=>"x-"+norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const BI=["img/f-esquilo.png", "img/f-caixao.png", "img/f-deviantt.png", "img/f-baron.png", "img/f-lifelight.png", "img/f-campeao.png", "img/f-abom.png", "img/f-mutante.png"];
-document.getElementById("bosses").innerHTML=B.map(([t,c,n,d],i)=>`<li class="${i==B.length-1?"end":""}"><img src="${BI[i]}" alt="" loading="lazy"><span class="tag" style="--c:${c}">${t}</span><div><b>${n}</b><p>${d}</p></div></li>`).join("");
+document.getElementById("bosses").innerHTML=B.map(([t,c,n,d],i)=>`<li id="${slug(n)}" class="${i==B.length-1?"end":""}"><img src="${BI[i]}" alt="" loading="lazy"><span class="tag" style="--c:${c}">${t}</span><div><b>${n}</b><p>${d}</p></div></li>`).join("");
 
 const s=document.getElementById("stars");
 function draw(){const W=s.clientWidth,H=s.clientHeight;let x=7,o="";
@@ -183,5 +185,6 @@ function draw(){const W=s.clientWidth,H=s.clientHeight;let x=7,o="";
 const ro=new ResizeObserver(draw);ro.observe(s);
 }
 </script>
+<script src="menu.js"></script>
 </body>
 </html>

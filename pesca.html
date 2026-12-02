@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Pesca em Terraria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE everyday: guia calmo de hobby
+   IDEA um lago visto de lado, com a linha descendo até o fundo
+   PICTURE corte de um lago em blocos; a profundidade da linha mostra o poder de pesca calculado
+   COLOUR água #1d5fa8→#0b2347, céu #8fd3ff, madeira #8a5a35, acento #ffd23f
+   TYPE Pixelify Sans + Nunito
+   LAYOUT calculadora e lago lado a lado no primeiro bloco; depois varas, iscas, caixas e o Pescador */
+:root{--bg:#0d1f33;--bg2:#12283f;--card:#173252;--acc:#ffd23f;--sh:#0b4a8a}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,36px);align-items:stretch;margin-top:22px}
+.lake{position:relative;min-height:360px;border:2px solid #000;overflow:hidden}
+.lake svg{position:absolute;inset:0;width:100%;height:100%}
+.form{display:grid;gap:12px;align-content:start}
+.form label{font-weight:800;display:grid;gap:4px}
+.form select{font:16px Nunito;padding:10px;border:2px solid #000;background:var(--card);color:#fff}
+.box{display:flex;flex-wrap:wrap;gap:6px 16px}
+.box label{display:flex;gap:8px;align-items:center;font-weight:600;min-height:36px}
+.box input{width:20px;height:20px;accent-color:#ffd23f}
+.res{background:#0b1626;border:2px solid #000;padding:14px 16px}
+.res strong{font-family:"Pixelify Sans";font-size:48px;color:var(--gold);line-height:1}
+.res p{margin:.3em 0 0;font-size:15px;color:var(--soft)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:14px}
+.it{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:2px solid #000;padding:12px}
+.it .i{width:56px;height:56px;display:grid;place-items:center;background:rgba(0,0,0,.3);border:2px solid #000}
+.it img{max-width:46px;max-height:46px;image-rendering:pixelated}
+.it b{display:block}.it span{font-size:14px;color:var(--soft)}
+.it em{font-style:normal;color:var(--gold);font-weight:800;font-size:14px}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}.lake{min-height:260px}}
+</style>
+</head>
+<body>
+<div id="menu"></div>
+
+<header class="band" style="padding-bottom:30px"><div class="wrap">
+  <h1>Pesca</h1>
+  <p class="lead">Pescar dá dinheiro, poções, caixas cheias de tesouros, mascotes e até chefes. Quanto maior o seu <strong>poder de pesca</strong>, mais raro o que vem no anzol. Monte o seu equipamento e veja quanto ele rende.</p>
+  <div class="calc">
+    <div class="lake" id="lake" role="img" aria-label="Lago com a linha de pesca; quanto mais fundo, maior o poder"><svg id="lakeSvg"></svg></div>
+    <div class="form">
+      <label>Vara<select id="vara"></select></label>
+      <label>Isca<select id="isca"></select></label>
+      <div class="box" id="extras"></div>
+      <div class="res" aria-live="polite"><strong id="poder">0%</strong><p id="dica"></p></div>
+      <p class="note" style="margin:0">Soma simplificada. No jogo, chuva, lua cheia e o horário (amanhecer e anoitecer) aumentam o valor final, e lagos pequenos diminuem.</p>
+    </div>
+  </div>
+</div></header>
+
+<section class="band alt"><div class="wrap">
+  <h2>Varas</h2>
+  <div class="items" id="varas"></div>
+  <h2 style="margin-top:44px">Iscas</h2>
+  <p>A isca é gasta de vez em quando. Iscas mais fortes aumentam muito o poder de pesca.</p>
+  <div class="items" id="iscas"></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Caixas de pesca</h2>
+    <p>As caixas (crates) vêm cheias de minérios, moedas, poções e itens raros. Cada bioma tem a sua versão, e as do Hardmode trazem minérios do Hardmode.</p>
+    <div class="items" id="caixas"></div>
+  </div>
+  <div>
+    <h2>Poções</h2>
+    <div class="items" id="pocoes"></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap two">
+  <div>
+    <h2>O Pescador</h2>
+    <p>O Pescador (Angler) aparece dormindo na praia. Todo dia ele pede um peixe específico, que só existe num bioma. Entregue o peixe para ganhar recompensas, que melhoram conforme você completa missões.</p>
+    <div class="items" id="pescador"></div>
+  </div>
+  <div class="panel">
+    <h3>Pescarias especiais</h3>
+    <ul>
+      <li><strong>Duque Peixe-Dragão:</strong> pesque no Oceano usando a Minhoca Trufa como isca.</li>
+      <li><strong>Lua de Sangue:</strong> pescar traz inimigos e minichefes exclusivos.</li>
+      <li><strong>Lava:</strong> precisa do Anzol Hotline ou de um acessório à prova de lava. Dá para pescar a Obsidian Swordfish e caixas do Submundo.</li>
+      <li><strong>Mel e Sagrado:</strong> cada líquido e bioma tem peixes próprios, inclusive peixes que viram poções ou armas.</li>
+      <li><strong>Peixe-Zéfiro:</strong> um peixe raríssimo que vira mascote.</li>
+    </ul>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic.<br><span style="font-size:12px;opacity:.75">Imagens: Terraria Wiki. © Re-Logic.</span></div>
+  <div><a href="npcs.html">NPCs</a> · <a href="https://terraria.wiki.gg/wiki/Fishing">Wiki: Pesca</a></div>
+</div></footer>
+
+<script>
+{
+const V=[["p-wood","Vara de Madeira",5,"Feita com madeira na bancada."],["p-reinforced","Vara Reforçada",10,"Vendida pelo Mercador."],["p-fisherofsouls","Fisher of Souls",20,"Feita com Minério Demoníaco."],["p-fleshcatcher","Fleshcatcher",20,"Feita com Carmesita."],["p-hotline","Anzol Hotline",45,"Recompensa do Pescador. Pesca na lava."],["p-golden","Vara Dourada",50,"Recompensa rara do Pescador. A melhor vara."]];
+const I=[["p-masterbait","Isca Mestra",50,"Recompensa do Pescador e caixas."],["p-truffleworm","Minhoca Trufa",0,"Rara, no bioma de cogumelo. Serve só para invocar o Duque."]];
+const IS=[["","Minhoca",25],["","Isca de Aprendiz",15],["","Isca de Viajante",30],["","Isca Mestra",50],["","Minhoca Dourada",50]];
+const X=[["pot","Poção de Pesca",15],["hat","Chapéu do Pescador",5],["vest","Colete do Pescador",5],["pants","Calças do Pescador",5],["ear","Brinco do Pescador / Bolsa de Pesca",10]];
+const CX=[["p-woodencrate","Caixa de Madeira","A mais comum."],["p-ironcrate","Caixa de Ferro","Mais minério e chance de itens raros."],["p-goldencrate","Caixa Dourada","A mais rara, com os melhores itens."]];
+const PO=[["p-fishingpotion","Poção de Pesca","+15 de poder de pesca."],["p-sonar","Poção de Sonar","Mostra o que está no anzol antes de puxar."],["p-cratepotion","Poção de Caixa","Aumenta a chance de pescar caixas."]];
+const PE=[["p-anglerhat","Roupa do Pescador","Chapéu, colete e calças: +5 cada."],["p-tacklebag","Bolsa de Pesca","Junta vários acessórios de pesca num só."],["p-lavaproof","Bolsa à Prova de Lava","Permite pescar na lava com qualquer vara."]];
+const card=(a)=>`<article class="it"><div class="i"><img src="img/${a[0]}.png" alt="" loading="lazy"></div><div><b>${a[1]}</b><span>${a[a.length-1]}</span>${typeof a[2]=="number"&&a[2]>0?`<br><em>Poder ${a[2]}%</em>`:""}</div></article>`;
+document.getElementById("varas").innerHTML=V.map(card).join("");
+document.getElementById("iscas").innerHTML=I.map(card).join("");
+document.getElementById("caixas").innerHTML=CX.map(card).join("");
+document.getElementById("pocoes").innerHTML=PO.map(card).join("");
+document.getElementById("pescador").innerHTML=PE.map(card).join("");
+const vara=document.getElementById("vara"),isca=document.getElementById("isca"),ex=document.getElementById("extras");
+vara.innerHTML=V.map((v,i)=>`<option value="${i}" ${i==2?"selected":""}>${v[1]} (${v[2]}%)</option>`).join("");
+isca.innerHTML=IS.map((v,i)=>`<option value="${i}" ${i==0?"selected":""}>${v[1]} (${v[2]}%)</option>`).join("");
+ex.innerHTML=X.map(([k,n,p])=>`<label><input type="checkbox" id="x-${k}" data-p="${p}" ${k=="pot"?"checked":""}>${n} (+${p})</label>`).join("");
+let total=0;
+function calc(){total=V[vara.value][2]+IS[isca.value][2]+[...ex.querySelectorAll("input:checked")].reduce((s,c)=>s+ +c.dataset.p,0);
+ document.getElementById("poder").textContent=total+"%";
+ document.getElementById("dica").textContent=total<50?"Bom para começar. Peixes comuns e caixas de madeira.":total<100?"Bom poder: já dá para completar a maioria das missões do Pescador.":total<150?"Ótimo! Caixas raras e peixes difíceis começam a aparecer com frequência.":"Excelente. Você pesca quase tudo do jogo.";
+ draw()}
+[vara,isca].forEach(e=>e.addEventListener("change",calc));ex.addEventListener("change",calc);
+const s=document.getElementById("lakeSvg");
+function draw(){const W=s.clientWidth,H=s.clientHeight;if(!W)return;const B=W<500?12:16,top=H*.3;let o=`<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b7fd9"/><stop offset="1" stop-color="#0b2347"/></linearGradient><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#d8f0ff"/></linearGradient></defs>`;
+ o+=`<rect width="${W}" height="${top}" fill="url(#cg)"/><rect y="${top}" width="${W}" height="${H-top}" fill="url(#ag)"/>`;
+ for(let x=0;x<W;x+=B){o+=`<rect x="${x}" y="${H-B}" width="${B}" height="${B}" fill="${(x/B)%3?"#c4a05a":"#a0803a"}"/>`}
+ for(let y=top-B;y<H;y+=B){o+=`<rect x="0" y="${y}" width="${B*3}" height="${B}" fill="${y<top?"#4cbf3a":"#8a5a35"}"/>`}
+ const d=Math.min(1,total/180),ly=top+(H-top-B*2.5)*d,lx=W*.62;
+ o+=`<line x1="${B*3.2}" y1="${top-B*4}" x2="${lx}" y2="${top-B*5}" stroke="#7a4a24" stroke-width="5"/><line x1="${lx}" y1="${top-B*5}" x2="${lx}" y2="${ly}" stroke="#fff" stroke-width="1.5" opacity=".8"/><circle cx="${lx}" cy="${top}" r="${B*.45}" fill="#e04848"/><rect x="${lx-B*.4}" y="${ly}" width="${B*.8}" height="${B*.8}" fill="#ffd23f"/>`;
+ o+=`<image href="img/guia.png" x="${B*.3}" y="${top-B*3.4}" width="${B*2.4}" height="${B*3.4}" preserveAspectRatio="xMidYMax meet" style="image-rendering:pixelated"/>`;
+ [[.3,.55],[.8,.7],[.45,.85]].forEach(([fx,fy],i)=>{const x=W*fx,y=top+(H-top)*fy;o+=`<path d="M${x} ${y} l${B} ${-B*.5} l${B} ${B*.5} l${-B} ${B*.5}z M${x} ${y} l${-B*.6} ${-B*.4} v${B*.8}z" fill="${["#ffb35a","#7ae0ff","#ff8ab0"][i]}" opacity=".85"/>`});
+ o+=`<text x="${W-10}" y="${ly+B*.6}" text-anchor="end" fill="#fff" font-family="Pixelify Sans" font-size="16" paint-order="stroke" stroke="#0b2347" stroke-width="4">${total}%</text>`;
+ s.innerHTML=o}
+const ro=new ResizeObserver(draw);ro.observe(s);calc();
+}
+</script>
+<script src="menu.js"></script>
+</body>
+</html>

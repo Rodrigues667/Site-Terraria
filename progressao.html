@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Progressão em Terraria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE everyday: guia passo a passo
+   IDEA um mapa de jornada: 8 paradas ligadas por uma trilha, do primeiro dia ao Senhor da Lua
+   PICTURE a trilha em blocos no topo, cada parada com o retrato do seu marco, enchendo conforme as tarefas são marcadas
+   COLOUR terra escura #1a1510, cards #2a2118, verde grama #4cbf3a, ouro #ffd23f
+   TYPE Pixelify Sans + Nunito
+   LAYOUT trilha em toda a largura; etapas em lista única, cada uma com tarefas e equipamento lado a lado */
+:root{--bg:#1a1510;--bg2:#221b14;--card:#2a2118;--acc:#4cbf3a;--sh:#1b6b2a}
+.trail{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:26px}
+.trail::before{content:"";position:absolute;left:6%;right:6%;top:38px;height:10px;background:repeating-linear-gradient(90deg,#8a5a35 0 16px,#6b4227 16px 32px);border:2px solid #000}
+.stop{position:relative;text-align:center;text-decoration:none;color:var(--ink);font-size:13px;font-weight:800}
+.stop span{display:grid;place-items:center;width:78px;height:78px;max-width:100%;margin:0 auto 6px;background:#0f0c08;border:3px solid #000;box-shadow:inset 0 0 0 2px var(--line);position:relative}
+.stop img{max-width:62px;max-height:62px;image-rendering:pixelated}
+.stop.ok span{background:#24461c;box-shadow:inset 0 0 0 3px var(--gold)}
+.stop em{display:block;font-style:normal;color:var(--gold);font-size:12px}
+.etapas{display:grid;gap:18px}
+.etapa{display:grid;grid-template-columns:110px minmax(0,1.3fr) minmax(0,1fr);gap:20px;background:var(--card);border:2px solid #000;padding:20px;box-shadow:inset 0 0 0 2px var(--line)}
+.etapa .n{display:grid;place-items:center;background:#0f0c08;border:2px solid #000;height:110px}
+.etapa .n img{max-width:90px;max-height:90px;image-rendering:pixelated}
+.etapa h3{font-size:26px}
+.etapa .obj{color:var(--soft);margin:.3em 0 .6em}
+.tasks{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.tasks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:5px 0}
+.tasks input{width:20px;height:20px;margin-top:3px;accent-color:#4cbf3a;flex:none}
+.tasks input:checked+span{color:#9aa08a;text-decoration:line-through}
+.gear{background:rgba(0,0,0,.28);border:2px solid #000;padding:14px}
+.gear h4{font-family:"Pixelify Sans";font-weight:500;font-size:18px;margin:0 0 6px;color:var(--gold)}
+.gear dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;margin:0;font-size:14px}
+.gear dt{font-weight:800}.gear dd{margin:0;color:var(--soft)}
+.count{font-size:14px;color:var(--gold);font-weight:800;margin-top:8px}
+@media(max-width:1000px){.etapa{grid-template-columns:90px minmax(0,1fr)}.gear{grid-column:1/-1}.etapa .n{height:90px}}
+@media(max-width:700px){.trail{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}.trail::before{display:none}}
+@media(max-width:520px){.etapa{grid-template-columns:minmax(0,1fr)}.etapa .n{height:80px;width:80px}}
+</style>
+</head>
+<body>
+<div id="menu"></div>
+
+<header class="band" style="padding-bottom:24px"><div class="wrap">
+  <h1>Progressão</h1>
+  <p class="lead">Um caminho do primeiro dia até o Senhor da Lua, em 8 etapas. Marque as tarefas conforme joga: o progresso fica salvo neste navegador. Não existe um jeito único de jogar, mas esta ordem funciona bem para quase todo mundo.</p>
+  <nav class="trail" id="trail" aria-label="Etapas"></nav>
+</div></header>
+
+<section class="band alt"><div class="wrap etapas" id="etapas"></div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Regras de ouro</h2>
+    <ul class="panel" style="padding-left:2.2em">
+      <li>Sempre que encontrar um Cristal de Vida, use. Mais vida vale mais que quase qualquer arma.</li>
+      <li>Reforje acessórios com o Goblin Engenheiro até o prefixo "Warding" ou "Menacing".</li>
+      <li>Antes de cada chefe, monte uma arena e beba poções: Ironskin, Regeneração, Swiftness.</li>
+      <li>Mobilidade ganha lutas: botas, ganchos e asas são prioridade.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Ferramentas do site</h3>
+    <p>Use o <a href="chefes.html">checklist de chefes</a> para acompanhar as lutas, a página de <a href="armas.html">armas</a> para escolher equipamento e a <a href="npcs.html#calc">calculadora de casa</a> para montar a vila.</p>
+    <p style="margin:0"><button type="button" id="zerar" class="btn-z" style="font:600 15px Nunito;background:#3a2a1a;color:#fff;border:2px solid #000;padding:9px 14px;cursor:pointer;min-height:44px">Recomeçar progresso</button></p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic.<br><span style="font-size:12px;opacity:.75">Imagens: Terraria Wiki. © Re-Logic.</span></div>
+  <div><a href="chefes.html">Chefes</a> · <a href="armas.html">Armas</a> · <a href="https://terraria.wiki.gg/wiki/Guide:Walkthrough">Wiki: Walkthrough</a></div>
+</div></footer>
+
+<script>
+{
+const E=[
+ ["guia","Primeiros dias","Sobreviver à primeira noite e montar a base.",["Construir uma casa para o Guia","Fazer bancada, fornalha e bigorna","Trocar as ferramentas de cobre por ferro ou chumbo","Achar 3 Cristais de Vida","Explorar as primeiras cavernas com tochas e cordas"],[["Corpo a corpo","Espada larga de ferro ou prata"],["Distância","Arco de madeira com flechas"],["Magia","Ainda não; guarde estrelas caídas"],["Armadura","Ferro ou chumbo"]]],
+ ["b-olho","Primeiros chefes","Ficar forte o bastante para o Olho de Cthulhu e o Rei Slime.",["Armadura de ouro ou platina","Atrair Mercador, Enfermeira e Comerciante de Armas","Conseguir um gancho","Derrotar o Rei Slime","Derrotar o Olho de Cthulhu"],[["Corpo a corpo","Enchanted Sword ou Ice Blade"],["Distância","Minishark ou arco de platina"],["Magia","Wand of Sparking, Water Bolt"],["Invocação","Finch Staff"]]],
+ ["b-devorador","Bioma maligno","Enfrentar o chefe da Corrupção ou do Carmim e liberar o minério escuro.",["Derrotar o Devorador de Mundos ou o Cérebro de Cthulhu","Fazer armadura de Sombra ou de Carmim","Quebrar orbes ou corações e esperar o meteoro","Fazer armadura de Meteoro (se for mago)"],[["Corpo a corpo","Light's Bane ou Blood Butcherer"],["Distância","Musket ou The Undertaker"],["Magia","Space Gun com armadura de Meteoro"],["Invocação","Imp Staff (mais tarde)"]]],
+ ["b-esqueletron","Selva e Masmorra","Abelha Rainha, Esqueletron e o tesouro da Masmorra.",["Derrotar a Abelha Rainha","Derrotar o Esqueletron","Explorar a Masmorra (Muramasa, Water Bolt, Cobalt Shield)","Resgatar a Mecânica","Derrotar o Deerclops (opcional)"],[["Corpo a corpo","Muramasa, Bee Keeper"],["Distância","Bee's Knees, Minishark"],["Magia","Water Bolt, Book of Skulls"],["Invocação","Hornet Staff, armadura de Abelha"]]],
+ ["b-parede","Rumo ao Hardmode","Equipamento de Pedra Infernal e a Parede de Carne.",["Minerar Pedra Infernal no Submundo","Fazer a armadura Fundida (ou Necro para distância)","Craftar a Night's Edge","Construir uma ponte longa no Submundo","Derrotar a Parede de Carne"],[["Corpo a corpo","Night's Edge, armadura Fundida"],["Distância","Phoenix Blaster, armadura Necro"],["Magia","Demon Scythe, Flower of Fire"],["Invocação","Imp Staff"]]],
+ ["b-rainha","Início do Hardmode","Novos minérios, asas e a Rainha Slime.",["Quebrar altares com o Pwnhammer","Subir de Cobalto até Adamantita ou Titânio","Conseguir asas (Almas do Voo das Wyverns)","Proteger a cidade da expansão do Sagrado e da Corrupção","Derrotar a Rainha Slime"],[["Corpo a corpo","Espadas de Adamantita, ioiôs"],["Distância","Megashark (depois dos mecânicos), Clockwork Assault Rifle"],["Magia","Crystal Storm, Cursed Flames"],["Invocação","Spider Staff, armadura de Aranha"]]],
+ ["b-plantera","Mecânicos, Plantera e Golem","Os três chefes mecânicos abrem caminho para a Selva profunda.",["Derrotar os Gêmeos, o Destruidor e o Esqueletron Primordial","Fazer armadura Sagrada e a True Night's Edge","Fazer armadura de Clorofita","Derrotar a Plantera","Derrotar o Golem no Templo da Selva"],[["Corpo a corpo","Terra Blade, armadura de Besouro"],["Distância","Megashark com balas de clorofita, Tsunami"],["Magia","Razorpine, armadura Espectral"],["Invocação","Raven Staff, armadura Tiki"]]],
+ ["b-lua","Fim de jogo","Eventos Lunares, os pilares e o chefe final.",["Derrotar o Duque Peixe-Dragão e a Imperatriz da Luz","Derrotar o Cultista Lunático","Quebrar os 4 Pilares Celestiais","Derrotar o Senhor da Lua","Craftar a Zenith"],[["Corpo a corpo","Meowmere, Star Wrath, armadura Solar"],["Distância","S.D.M.G., Vortex Beater, armadura Vortex"],["Magia","Last Prism, armadura Nebulosa"],["Invocação","Stardust Dragon, Terraprisma, armadura Stardust"]]]];
+const KEY="tg-prog";let ok={};
+try{ok=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){ok={}}
+const salvar=()=>{try{localStorage.setItem(KEY,JSON.stringify(ok))}catch(e){}};
+function render(){
+ document.getElementById("trail").innerHTML=E.map((e,i)=>{const n=e[3].filter((t,j)=>ok[i+"-"+j]).length;return `<a class="stop ${n==e[3].length?"ok":""}" href="#etapa-${i+1}"><span><img src="img/${e[0]}.png" alt=""></span>${i+1}. ${e[1]}<em>${n}/${e[3].length}</em></a>`}).join("");
+ document.getElementById("etapas").innerHTML=E.map((e,i)=>{const n=e[3].filter((t,j)=>ok[i+"-"+j]).length;return `<article class="etapa" id="etapa-${i+1}">
+  <div class="n"><img src="img/${e[0]}.png" alt=""></div>
+  <div><span class="chip" style="--c:${i<5?"#8bd46a":"#ff8ab0"}">${i<5?"Pré-Hardmode":"Hardmode"} · etapa ${i+1}</span><h3>${e[1]}</h3><p class="obj">${e[2]}</p>
+   <ul class="tasks">${e[3].map((t,j)=>`<li><label><input type="checkbox" data-k="${i}-${j}" ${ok[i+"-"+j]?"checked":""}><span>${t}</span></label></li>`).join("")}</ul>
+   <p class="count">${n} de ${e[3].length} tarefas</p></div>
+  <div class="gear"><h4>Equipamento sugerido</h4><dl>${e[4].map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div></article>`}).join("");
+}
+document.getElementById("etapas").addEventListener("change",ev=>{const c=ev.target.closest("input[data-k]");if(!c)return;if(c.checked)ok[c.dataset.k]=1;else delete ok[c.dataset.k];salvar();const y=window.scrollY;render();window.scrollTo(0,y)});
+const z=document.getElementById("zerar");
+z.addEventListener("click",()=>{if(z.dataset.c){ok={};salvar();render();z.textContent="Recomeçar progresso";delete z.dataset.c}else{z.dataset.c=1;z.textContent="Clique de novo para confirmar"}});
+render();
+}
+</script>
+<script src="menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Montarias e mascotes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE occasion: coleção divertida
+   IDEA um estábulo: cada montaria tem sua baia com placa, e os mascotes ficam num cercadinho
+   PICTURE fileira de baias de madeira com os itens de invocação pendurados
+   COLOUR celeiro #2a1712, madeira #8a5a35, palha #e8c66a, acento rosa #ff8ab0
+   TYPE Pixelify Sans + Nunito
+   LAYOUT baias em grade; filtros por "voa / nada / chão"; mascotes em duas listas lado a lado */
+:root{--bg:#1f1410;--bg2:#2a1a14;--card:#3a241a;--acc:#e8c66a;--sh:#7a3a1c}
+.stall{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.baia{position:relative;background:linear-gradient(#4a2e1e,#3a241a);border:3px solid #000;padding:16px;box-shadow:inset 0 0 0 3px #8a5a35}
+.baia::before{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:repeating-linear-gradient(90deg,#e8c66a 0 6px,#c9a24a 6px 12px);opacity:.6}
+.baia .i{width:76px;height:76px;display:grid;place-items:center;background:#1a0f0a;border:2px solid #000;float:right;margin:0 0 8px 10px}
+.baia img{max-width:64px;max-height:64px;image-rendering:pixelated}
+.baia h3{font-size:22px}
+.baia p{font-size:15px;color:var(--soft);margin:.4em 0 0}
+.baia .src{color:var(--acc);font-weight:800;font-size:14px;margin-bottom:18px}
+.pets{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.plist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.plist li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:2px solid #000;padding:10px 12px}
+.plist img{width:44px;height:44px;object-fit:contain;image-rendering:pixelated}
+.plist b{display:block}.plist span{font-size:14px;color:var(--soft)}
+@media(max-width:860px){.pets{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div id="menu"></div>
+
+<header class="band" style="padding-bottom:20px"><div class="wrap">
+  <h1>Montarias</h1>
+  <p class="lead">Montarias deixam você correr, voar ou nadar muito mais rápido. Cada uma é invocada por um item, que vai no espaço de montaria do equipamento. Os mascotes não lutam, mas fazem companhia e alguns iluminam o caminho.</p>
+  <div class="tabs" id="tabs" style="margin-top:18px"></div>
+  <div class="stall" id="stall"></div>
+</div></header>
+
+<section class="band alt"><div class="wrap pets">
+  <div>
+    <h2>Mascotes</h2>
+    <p>Ficam no espaço de mascote e só seguem você.</p>
+    <ul class="plist" id="pets"></ul>
+  </div>
+  <div>
+    <h2>Mascotes de luz</h2>
+    <p>Ficam num espaço separado e iluminam as cavernas.</p>
+    <ul class="plist" id="luz"></ul>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic.<br><span style="font-size:12px;opacity:.75">Imagens: Terraria Wiki. © Re-Logic.</span></div>
+  <div><a href="pesca.html">Pesca</a> · <a href="https://terraria.wiki.gg/wiki/Mounts">Wiki: Montarias</a></div>
+</div></footer>
+
+<script>
+{
+/* [img, item, montaria, tipo, como conseguir, o que faz] */
+const M=[
+ ["m-slimy","Slimy Saddle","Slime","chão","Drop do Rei Slime.","Pula muito alto, quica em inimigos e flutua sobre líquidos."],
+ ["m-carrot","Fuzzy Carrot","Coelho","chão","Recompensa da 5ª missão do Pescador.","Corre rápido, chegando a 40 mph."],
+ ["m-honey","Honeyed Goggles","Abelha","voa","Drop raro da Abelha Rainha.","Voo limitado; lenta no chão, rápida no ar."],
+ ["m-golfcart","Golf Cart Keys","Carrinho de Golfe","chão","Comprada do Golfista depois do Esqueletron.","Ilumina o caminho e atropela inimigos."],
+ ["m-turtle","Hardy Saddle","Tartaruga","nada","Drop raro da Tartaruga Gigante da Selva.","Nada rápido e permite respirar debaixo d'água."],
+ ["m-unicorn","Blessed Apple","Unicórnio","chão","Drop raro de Unicórnios.","Pulo extra e investida que causa dano."],
+ ["m-pillion","Gelatinous Pillion","Slime Alado","voa","Drop da Rainha Slime.","Versão melhorada do Slime, sem dano de queda."],
+ ["m-pigron","Scaly Truffle","Pigron","voa","Pescando nas cavernas de gelo misturadas ao Sagrado, Corrupção ou Carmim.","Voo limitado e corrida rápida."],
+ ["m-shrimpy","Shrimpy Truffle","Fishron Fofo","voa","Bolsa de Tesouro do Duque Peixe-Dragão (Expert).","Voo infinito, fica mais rápido na água."],
+ ["m-broom","Witch's Broom","Vassoura de Bruxa","voa","Mourning Wood na Lua de Abóbora (Expert).","Voo infinito em qualquer direção."],
+ ["m-reindeer","Reindeer Bells","Rudolph","voa","Rainha do Gelo na Lua de Gelo, onda 15 ou mais.","Corrida rápida e voo."],
+ ["m-ufo","Cosmic Car Key","Disco Voador","voa","Drop do Disco Marciano na Invasão Marciana.","Voo infinito e muito rápido. Uma das melhores."],
+ ["m-drill","Drill Containment Unit","Furadeira","voa","Feita no fim do jogo, depois do Senhor da Lua.","Voa e minera blocos com lasers em grande velocidade."]];
+const P=[["pt-zephyr","Peixe-Zéfiro","Pescado em qualquer água, raríssimo."],["pt-eatersbone","Osso de Comedor","Drop do Devorador de Mundos."],["pt-boneRattle","Chocalho de Osso","Drop do Cérebro de Cthulhu."],["pt-seaweed","Alga","Baús de hera na Selva subterrânea."],["pt-pumpkin","Semente de Abóbora Mágica","Colhendo abóboras no Halloween."],["pt-dog","Apito de Cachorro","Presentes de Natal."],["pt-sled","Trenó de Brinquedo","Drop do Mímico de Gelo."],["pt-parrot","Biscoito de Papagaio","Vendido pelo Pirata."]];
+const L=[["pt-shadoworb","Orbe de Sombra","Quebrando Orbes de Sombra na Corrupção."],["pt-lantern","Lanterna Mágica","Vendida pelo Mercador Esqueleto."],["pt-fairy","Sino de Fada","Hardmode, depois dos Gêmeos."],["pt-wisp","Fogo-Fátuo na Garrafa","Hardmode, depois da Plantera."],["pt-tentacle","Tentáculo Suspeito","Bolsa do Senhor da Lua (Expert). A luz mais forte."]];
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const slug=s=>"x-"+norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+let t="*";const tabs=document.getElementById("tabs");
+tabs.innerHTML=[["Todas","*"],["Voam","voa"],["Chão","chão"],["Nadam","nada"]].map(([n,v])=>`<button type="button" data-v="${v}">${n}</button>`).join("");
+function render(){tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==t));
+ document.getElementById("stall").innerHTML=M.filter(m=>t=="*"||m[3]==t).map(m=>`<article class="baia" id="${slug(m[2])}"><div class="i"><img src="img/${m[0]}.png" alt="" loading="lazy"></div><span class="chip" style="--c:${m[3]=="voa"?"#7ee0ff":m[3]=="nada"?"#5a8cff":"#e8c66a"}">${m[3]=="voa"?"Voa":m[3]=="nada"?"Nada":"Chão"}</span><h3>${m[2]}</h3><p class="src">Item: ${m[1]}</p><p>${m[5]}</p><p class="src" style="margin:8px 0 14px;font-weight:600">${m[4]}</p></article>`).join("")}
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b){t=b.dataset.v;render()}});render();
+const li=a=>`<li id="${slug(a[1])}"><img src="img/${a[0]}.png" alt="" loading="lazy"><div><b>${a[1]}</b><span>${a[2]}</span></div></li>`;
+document.getElementById("pets").innerHTML=P.map(li).join("");
+document.getElementById("luz").innerHTML=L.map(li).join("");
+}
+</script>
+<script src="menu.js"></script>
+</body>
+</html>

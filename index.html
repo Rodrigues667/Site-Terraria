@@ -106,7 +106,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 </head>
 <body>
 
-<nav><div class="wrap"><b>Terraria</b><a href="./" aria-current="page">Início</a><a href="npcs.html">NPCs</a><a href="eventos.html">Eventos</a><a href="criaturas.html">Criaturas</a><a href="fargo.html" style="color:#d9a6ff">Fargo's Souls</a><a href="calamity.html" style="color:#ff6a5a">Calamity</a></div></nav>
+<div id="menu"></div>
 
 <header class="hero" id="topo">
   <svg id="scene" aria-hidden="true"></svg>
@@ -145,11 +145,19 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 <section class="band" style="background:#1c1f2e" id="guia"><div class="wrap">
   <h2>Explore o guia</h2>
   <div class="guia">
-    <a href="npcs.html" style="--c:#7a4a8a"><b>NPCs</b><span>Todos os moradores, como atraí-los e como montar casas.</span></a>
+    <a href="progressao.html" style="--c:#4a6a1a"><b>Progressão</b><span>Do primeiro dia ao Senhor da Lua, com tarefas para marcar.</span></a>
+    <a href="chefes.html" style="--c:#7a5a10"><b>Chefes</b><span>Ficha de cada chefe e checklist do seu progresso.</span></a>
+    <a href="npcs.html" style="--c:#7a4a8a"><b>NPCs</b><span>Moradores, lojas e calculadora de casa.</span></a>
     <a href="eventos.html" style="--c:#2a3a8a"><b>Eventos</b><span>Invasões, luas amaldiçoadas e festas.</span></a>
     <a href="criaturas.html" style="--c:#2a6a3a"><b>Criaturas</b><span>Bestiário por camada do mundo, com drops.</span></a>
+    <a href="armas.html" style="--c:#4a4a6a"><b>Armas</b><span>As melhores armas e armaduras de cada classe.</span></a>
+    <a href="pesca.html" style="--c:#1d5fa8"><b>Pesca</b><span>Varas, iscas, caixas e calculadora de poder.</span></a>
+    <a href="montarias.html" style="--c:#8a5a35"><b>Montarias</b><span>Montarias que voam, nadam e correm, e mascotes.</span></a>
+    <a href="quiz.html" style="--c:#7a1a9a"><b>Quiz</b><span>Descubra sua classe e adivinhe chefes.</span></a>
     <a href="fargo.html" style="--c:#5a1f9e"><b>Fargo's Souls</b><span>O mod das almas e do Eternity Mode.</span></a>
     <a href="calamity.html" style="--c:#8a1a10"><b>Calamity</b><span>O maior mod de conteúdo do jogo.</span></a>
+    <a href="thorium.html" style="--c:#0a6a5a"><b>Thorium</b><span>Bardo, Curandeiro e 11 chefes novos.</span></a>
+    <a href="spirit.html" style="--c:#1a2a8a"><b>Spirit</b><span>Biomas novos e chefes caprichados.</span></a>
   </div>
 </div></section>
 
@@ -171,6 +179,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   <p>A progressão típica, do primeiro olho gigante até a batalha final. Derrotar a Parede de Carne transforma o mundo e libera o <strong>Hardmode</strong>.</p>
   <div class="filt cls" id="bossF"></div>
   <ol class="bosses" id="bossList"></ol>
+  <p style="margin-top:16px"><a class="btn" href="chefes.html">Ver a ficha de cada chefe e o checklist</a></p>
   <h3 style="margin-top:44px">Modos de dificuldade</h3>
   <div class="modes" id="modes"></div>
 </div></section>
@@ -334,5 +343,7 @@ function draw(){const W=s.clientWidth,H=s.clientHeight;if(!W)return;
 const ro=new ResizeObserver(draw);ro.observe(s);
 }
 </script>
+
+<script src="menu.js"></script>
 </body>
 </html>

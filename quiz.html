@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Quiz Terraria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE occasion: jogo de festa
+   IDEA um fliperama: dois gabinetes lado a lado, cada um com seu jogo
+   PICTURE a tela do gabinete da silhueta, com o chefe em preto no centro, revelado ao responder
+   COLOUR roxo arcade #1a1033, telas #0b0820, verde #4cbf3a, rosa #ff5ad1
+   TYPE Pixelify Sans + Nunito
+   LAYOUT dois gabinetes em colunas no laptop, um embaixo do outro no celular */
+:root{--bg:#1a1033;--bg2:#221544;--card:#2a1a52;--acc:#4cbf3a;--sh:#7a1a9a}
+.games{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);margin-top:24px;align-items:start}
+.cab{background:linear-gradient(#3a2470,#24164a);border:3px solid #000;padding:18px;box-shadow:inset 0 0 0 3px #5a3aa0}
+.cab h2{font-size:30px;margin-bottom:12px}
+.screen{background:#0b0820;border:3px solid #000;box-shadow:inset 0 0 24px rgba(120,80,255,.35);padding:18px;min-height:360px}
+.q{font-size:19px;font-weight:800;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opts button{font:600 16px Nunito;text-align:left;background:#22183f;color:#fff;border:2px solid #000;padding:12px 14px;min-height:48px;cursor:pointer;box-shadow:inset 0 0 0 2px var(--line)}
+.opts button:hover{background:#2e2155}
+.opts button.right{background:#2a6a2a}
+.opts button.wrong{background:#7a1a2a}
+.opts button:disabled{cursor:default}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-bottom:10px;font-weight:800}
+.sil{height:190px;display:grid;place-items:center;margin-bottom:14px;background:radial-gradient(circle,#3a2a7a,transparent 70%)}
+.sil img{max-width:85%;max-height:180px;image-rendering:pixelated;filter:brightness(0) drop-shadow(0 0 8px #9a7aff);transition:filter .5s}
+.sil img.show{filter:none}
+.result{text-align:center}
+.result img{height:110px;image-rendering:pixelated;object-fit:contain;margin:8px auto}
+.result h3{font-size:34px;color:var(--c,#fff)}
+.go{font:700 17px "Pixelify Sans";background:var(--acc);color:#08210a;border:3px solid #08210a;box-shadow:4px 4px 0 #08210a;padding:10px 18px;cursor:pointer;margin-top:10px;min-height:44px}
+.bar{height:8px;background:#22183f;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+@media(max-width:900px){.games{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div id="menu"></div>
+
+<header class="band"><div class="wrap">
+  <h1>Quiz</h1>
+  <p class="lead">Dois jogos rápidos para testar o que você sabe e descobrir o seu estilo.</p>
+  <div class="games">
+    <section class="cab" aria-labelledby="t1"><h2 id="t1">Qual classe combina com você?</h2><div class="screen" id="classe"></div></section>
+    <section class="cab" aria-labelledby="t2"><h2 id="t2">Adivinhe o chefe pela silhueta</h2><div class="screen" id="sil"></div></section>
+  </div>
+</div></header>
+
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic.<br><span style="font-size:12px;opacity:.75">Imagens: Terraria Wiki e wikis dos mods. © Re-Logic e autores dos mods.</span></div>
+  <div><a href="armas.html">Armas por classe</a> · <a href="chefes.html">Chefes</a></div>
+</div></footer>
+
+<script>
+{
+/* ---------- Quiz de classe ---------- */
+const CL={m:["Guerreiro","#ff6a5a","w-terrablade","Você gosta de ação de perto e aguenta pancada. Espadas, ioiôs e lanças são o seu lugar, com as armaduras mais resistentes do jogo."],
+ r:["Atirador","#8bd46a","w-megashark","Você prefere manter distância e mirar bem. Arcos e armas de fogo dão muito dano, e você só precisa cuidar da munição."],
+ g:["Mago","#7a9aff","w-lastprism","Você adora efeitos chamativos e dano alto, mesmo com pouca vida. Cajados e tomos consomem mana, então poções de mana são suas amigas."],
+ s:["Invocador","#c07aff","w-stardustdragon","Você gosta de estratégia e de ver um exército trabalhando por você. Lacaios e chicotes fazem o serviço enquanto você desvia."]};
+const QS=[["Um monstro aparece. O que você faz?",[["Corro pra cima com a espada","m"],["Recuo e atiro de longe","r"],["Lanço uma bola de fogo","g"],["Chamo meus aliados","s"]]],
+ ["Qual destas coisas você mais gosta num jogo?",[["Aguentar muito dano","m"],["Mirar com precisão","r"],["Efeitos especiais","g"],["Ter companheiros","s"]]],
+ ["Escolha um bioma para morar:",[["Submundo","m"],["Deserto","r"],["Sagrado","g"],["Selva","s"]]],
+ ["O que você faria com 10 moedas de ouro?",[["Armadura nova","m"],["Mais munição","r"],["Poções de mana","g"],["Um cajado novo","s"]]],
+ ["Qual chefe você queria enfrentar?",[["Esqueletron, cara a cara","m"],["Os Gêmeos, no céu","r"],["A Imperatriz da Luz","g"],["A Abelha Rainha e suas abelhas","s"]]]];
+const cx=document.getElementById("classe");let qi=0,pts={};
+function qClasse(){if(qi>=QS.length){const k=Object.keys(pts).sort((a,b)=>pts[b]-pts[a])[0],c=CL[k];
+  cx.innerHTML=`<div class="result" style="--c:${c[1]}"><p class="meta" style="justify-content:center">Resultado</p><img src="img/${c[2]}.png" alt=""><h3>${c[0]}</h3><p>${c[3]}</p><p><a href="armas.html">Ver as armas de ${c[0].toLowerCase()}</a></p><button type="button" class="go" id="re1">Jogar de novo</button></div>`;
+  document.getElementById("re1").onclick=()=>{qi=0;pts={};qClasse()};return}
+ const [q,o]=QS[qi];
+ cx.innerHTML=`<div class="meta"><span>Pergunta ${qi+1} de ${QS.length}</span></div><div class="bar"><i style="width:${qi/QS.length*100}%"></i></div><p class="q">${q}</p><div class="opts">${o.map(([t,k])=>`<button type="button" data-k="${k}">${t}</button>`).join("")}</div>`}
+cx.addEventListener("click",e=>{const b=e.target.closest(".opts button");if(!b)return;pts[b.dataset.k]=(pts[b.dataset.k]||0)+1;qi++;qClasse()});
+qClasse();
+
+/* ---------- Quiz de silhueta ---------- */
+const BS=[["b-rei","Rei Slime"],["b-olho","Olho de Cthulhu"],["b-devorador","Devorador de Mundos"],["b-abelha","Abelha Rainha"],["b-esqueletron","Esqueletron"],["b-deerclops","Deerclops"],["b-rainha","Rainha Slime"],["b-destruidor","O Destruidor"],["b-prime","Esqueletron Primordial"],["b-plantera","Plantera"],["b-golem","Golem"],["b-duque","Duque Peixe-Dragão"],["b-imperatriz","Imperatriz da Luz"],["b-cultista","Cultista Lunático"],["b-lua","Senhor da Lua"],["c-yharon","Yharon (Calamity)"],["c-crabulon","Crabulon (Calamity)"],["f-esquilo","Trojan Squirrel (Fargo's)"],["f-mutante","Mutante (Fargo's)"],["h-borean","Borean Strider (Thorium)"],["s-scarabeus","Scarabeus (Spirit)"]];
+const RODADAS=8,sx=document.getElementById("sil");let ronda=[],ri=0,acertos=0,best=0;
+try{best=+localStorage.getItem("tg-sil")||0}catch(e){}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function novo(){ronda=shuf(BS).slice(0,RODADAS);ri=0;acertos=0;qSil()}
+function qSil(){if(ri>=RODADAS){if(acertos>best){best=acertos;try{localStorage.setItem("tg-sil",best)}catch(e){}}
+  sx.innerHTML=`<div class="result"><p class="meta" style="justify-content:center">Fim de jogo</p><h3 style="--c:#ffd23f">${acertos} de ${RODADAS}</h3><p>${acertos==RODADAS?"Perfeito! Você conhece todos.":acertos>=5?"Mandou bem!":"Continue explorando a página de chefes."}</p><p class="note">Seu recorde: ${best} de ${RODADAS}</p><button type="button" class="go" id="re2">Jogar de novo</button></div>`;
+  document.getElementById("re2").onclick=novo;return}
+ const cur=ronda[ri],ops=shuf([cur,...shuf(BS.filter(b=>b!==cur)).slice(0,3)]);
+ sx.innerHTML=`<div class="meta"><span>Rodada ${ri+1} de ${RODADAS}</span><span>Acertos: ${acertos}</span></div><div class="sil"><img id="silimg" src="img/${cur[0]}.png" alt="Silhueta de um chefe"></div><div class="opts">${ops.map(o=>`<button type="button" data-k="${o[0]}">${o[1]}</button>`).join("")}</div>`}
+sx.addEventListener("click",e=>{const b=e.target.closest(".opts button");if(!b||b.disabled)return;const cur=ronda[ri];
+ sx.querySelectorAll(".opts button").forEach(x=>{x.disabled=true;if(x.dataset.k==cur[0])x.classList.add("right")});
+ if(b.dataset.k==cur[0])acertos++;else b.classList.add("wrong");
+ document.getElementById("silimg").classList.add("show");
+ const nx=document.createElement("button");nx.type="button";nx.className="go";nx.textContent=ri+1<RODADAS?"Próximo":"Ver resultado";nx.onclick=()=>{ri++;qSil()};sx.appendChild(nx)});
+novo();
+}
+</script>
+<script src="menu.js"></script>
+</body>
+</html>

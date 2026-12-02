@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Armas e equipamentos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE occasion: arsenal de fã
+   IDEA uma vitrine de armeiro: cada classe tem sua prateleira, da arma mais simples à mais lendária
+   PICTURE a Zenith grande no topo, com as espadas que a formam em leque ao redor
+   COLOUR aço escuro #12141c, cards #1e2230, cor de cada classe como destaque
+   TYPE Pixelify Sans + Nunito
+   LAYOUT vitrine da Zenith ao lado do título; abas por classe; prateleiras por fase; tabela de armaduras */
+:root{--bg:#12141c;--bg2:#181b26;--card:#1e2230;--acc:#ffd23f;--sh:#3a2a8a}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.zen{position:relative;min-height:320px;background:radial-gradient(circle,#3a2a6a,transparent 65%);border:2px solid #000}
+.zen img{position:absolute;image-rendering:pixelated}
+.zen .big{width:42%;left:29%;top:22%;filter:drop-shadow(0 0 18px #9a7aff)}
+.cls{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}
+.cls button{font:700 16px Nunito;border:2px solid #000;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--card);color:#fff;box-shadow:inset 0 0 0 2px var(--line)}
+.cls button[aria-pressed=true]{background:var(--c);color:#111}
+.shelf{margin-bottom:26px}
+.shelf h3{font-size:22px;margin-bottom:10px;color:var(--c,#fff)}
+.weps{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.wep{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:2px solid #000;padding:12px;box-shadow:inset 0 0 0 2px var(--line)}
+.wep .i{width:64px;height:64px;display:grid;place-items:center;background:rgba(0,0,0,.35);border:2px solid #000}
+.wep img{max-width:54px;max-height:54px;image-rendering:pixelated}
+.wep b{display:block}
+.wep span{font-size:14px;color:var(--soft)}
+.arm td img{width:28px;height:28px;object-fit:contain;image-rendering:pixelated;vertical-align:middle;margin-right:6px}
+.arm td{white-space:nowrap}
+.acc{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px;list-style:none;padding:0;margin:14px 0 0}
+.acc li{background:var(--card);border:2px solid #000;padding:12px 14px}
+.acc b{color:var(--gold)}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.zen{min-height:240px}}
+@media(max-width:600px){.arm td{white-space:normal}}
+</style>
+</head>
+<body>
+<div id="menu"></div>
+
+<header class="band"><div class="wrap top">
+  <div>
+    <h1>Armas</h1>
+    <p class="lead">Em Terraria, a sua arma define a sua classe. Aqui estão as armas mais marcantes de cada estilo, da primeira caverna ao último chefe, e as armaduras que combinam com cada uma.</p>
+    <p style="margin:0">A mais famosa de todas é a <strong>Zenith</strong>: ela é feita juntando várias espadas lendárias, incluindo a humilde Espada Curta de Cobre do começo do jogo.</p>
+  </div>
+  <div class="zen" id="zen" aria-label="A Zenith e algumas espadas que a formam" role="img"></div>
+</div></header>
+
+<section class="band alt" id="arsenal"><div class="wrap">
+  <h2>Arsenal por classe</h2>
+  <div class="cls" id="cls"></div>
+  <div id="shelves"></div>
+</div></section>
+
+<section class="band" id="armaduras"><div class="wrap">
+  <h2>Armaduras por fase</h2>
+  <p>A armadura dá bônus para uma classe. Use a da sua arma principal.</p>
+  <div class="scroll"><table class="arm stack">
+    <thead><tr><th>Classe</th><th>Pré-Hardmode</th><th>Hardmode</th><th>Fim de jogo</th></tr></thead>
+    <tbody id="arm"></tbody>
+  </table></div>
+  <h3 style="margin-top:36px">Acessórios que todo mundo usa</h3>
+  <ul class="acc">
+    <li><b>Botas de Hermes</b> e suas melhorias: correr rápido muda tudo.</li>
+    <li><b>Nuvem na Garrafa</b>: pulo duplo desde o começo do jogo.</li>
+    <li><b>Escudo de Cobalto</b> e depois o <b>Escudo Ankh</b>: sem empurrão e imunidade a vários efeitos.</li>
+    <li><b>Asas</b>: no Hardmode, o acessório mais importante de todos.</li>
+    <li><b>Emblemas</b> da Parede de Carne: +15% de dano para a sua classe.</li>
+    <li><b>Mapa Celular</b>: junta relógio, GPS, radar e mais informações numa coisa só.</li>
+  </ul>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic.<br><span style="font-size:12px;opacity:.75">Imagens: Terraria Wiki. © Re-Logic.</span></div>
+  <div><a href="progressao.html">Progressão</a> · <a href="https://terraria.wiki.gg/wiki/Weapons">Wiki: Armas</a></div>
+</div></footer>
+
+<script>
+{
+const C=[["melee","Corpo a corpo","#ff6a5a"],["ranged","Distância","#8bd46a"],["magic","Magia","#7a9aff"],["summon","Invocação","#c07aff"]];
+/* [classe, fase 0/1/2, img, nome, como conseguir] */
+const W=[
+ ["melee",0,"w-copper","Espada Curta de Cobre","Você começa com ela. Faz parte da receita da Zenith."],
+ ["melee",0,"w-starfury","Starfury","Baús das ilhas flutuantes. Chama estrelas do céu."],
+ ["melee",0,"w-muramasa","Muramasa","Baús dourados da Masmorra. Muito rápida."],
+ ["melee",0,"w-nightsedge","Night's Edge","Combinando 4 espadas do pré-Hardmode."],
+ ["melee",1,"w-excalibur","True Excalibur","Excalibur melhorada com Clorofita."],
+ ["melee",1,"w-terrablade","Terra Blade","True Night's Edge + True Excalibur + Espada do Herói Quebrada."],
+ ["melee",2,"w-meowmere","Meowmere","Drop do Senhor da Lua. Atira gatos arco-íris."],
+ ["melee",2,"w-starwrath","Star Wrath","Drop do Senhor da Lua."],
+ ["melee",2,"w-zenith","Zenith","Combinando várias espadas lendárias. A melhor arma do jogo."],
+ ["ranged",0,"w-minishark","Minishark","Vendida pelo Comerciante de Armas."],
+ ["ranged",0,"w-phoenix","Phoenix Blaster","Revólver melhorado com Pedra Infernal."],
+ ["ranged",1,"w-megashark","Megashark","Minishark + Almas do Poder + barbatanas de tubarão."],
+ ["ranged",1,"w-tsunami","Tsunami","Drop do Duque Peixe-Dragão. Arco que dispara 5 flechas."],
+ ["ranged",2,"w-phantasm","Phantasm","Feito com Fragmentos de Vórtice."],
+ ["ranged",2,"w-vortexbeater","Vortex Beater","Feito com Fragmentos de Vórtice. Lança foguetes junto."],
+ ["magic",0,"w-magicmissile","Míssil Mágico","Baús das cavernas. Você controla o míssil com o mouse."],
+ ["magic",0,"w-waterbolt","Water Bolt","Masmorra. Pode ser pego antes do Esqueletron."],
+ ["magic",0,"w-spacegun","Space Gun","Feita com Meteorito. Com a armadura de Meteoro, não gasta mana."],
+ ["magic",1,"w-razorpine","Razorpine","Drop do Everscream na Lua de Gelo."],
+ ["magic",2,"w-lastprism","Último Prisma","Drop do Senhor da Lua. Um laser arco-íris devastador."],
+ ["magic",2,"w-nebulablaze","Nebula Blaze","Feito com Fragmentos Nebulosos."],
+ ["magic",2,"w-lunarflare","Lunar Flare","Drop do Senhor da Lua."],
+ ["summon",0,"w-hornet","Cajado de Vespa","Feito com materiais da Selva."],
+ ["summon",0,"w-impstaff","Cajado de Diabrete","Feito com Pedra Infernal. Diabretes que atiram fogo."],
+ ["summon",1,"w-xeno","Xeno Staff","Drop da Invasão Marciana. Invoca mini discos voadores."],
+ ["summon",2,"w-kaleidoscope","Kaleidoscope","Chicote da Imperatriz da Luz."],
+ ["summon",2,"w-terraprisma","Terraprisma","Imperatriz da Luz derrotada de dia."],
+ ["summon",2,"w-stardustdragon","Stardust Dragon","Feito com Fragmentos Stardust. Um dragão que cresce a cada invocação."]];
+const A={melee:[["a-molten","Fundida"],["a-hallowed","Sagrada, depois Besouro"],["a-solar","Solar"]],ranged:[["a-necro","Necro"],["a-shroomite","Clorofita ou Shroomite"],["a-vortex","Vortex"]],magic:[["a-meteor","Meteoro ou Selva"],["a-spectre","Espectral"],["a-nebula","Nebulosa"]],summon:[["a-bee","Abelha ou Obsidiana"],["a-tiki","Aranha, depois Tiki"],["a-stardust","Stardust"]]};
+const F=["Pré-Hardmode","Hardmode","Fim de jogo"];
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const slug=s=>"x-"+norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+let atual=location.hash?"all":"melee";const cls=document.getElementById("cls");
+cls.innerHTML=C.map(([k,n,c])=>`<button type="button" data-k="${k}" style="--c:${c}">${n}</button>`).join("")+`<button type="button" data-k="all" style="--c:#ffd23f">Todas</button>`;
+function render(){cls.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k==atual));
+ const lista=C.filter(c=>atual=="all"||c[0]==atual);
+ document.getElementById("shelves").innerHTML=lista.map(([k,n,c])=>F.map((f,i)=>{const ws=W.filter(w=>w[0]==k&&w[1]==i);return ws.length?`<div class="shelf" style="--c:${c}"><h3>${n} · ${f}</h3><div class="weps">${ws.map(w=>`<article class="wep" id="${slug(w[3])}"><div class="i"><img src="img/${w[2]}.png" alt="" loading="lazy"></div><div><b>${w[3]}</b><span>${w[4]}</span></div></article>`).join("")}</div></div>`:""}).join("")).join("");}
+cls.addEventListener("click",e=>{const b=e.target.closest("button");if(b){atual=b.dataset.k;render()}});
+render();
+document.getElementById("arm").innerHTML=C.map(([k,n,c])=>`<tr><td data-l="Classe" style="color:${c};font-weight:800">${n}</td>${A[k].map((a,i)=>`<td data-l="${F[i]}"><img src="img/${a[0]}.png" alt="">${a[1]}</td>`).join("")}</tr>`).join("");
+const z=document.getElementById("zen");
+const ring=["w-copper","w-starfury","w-muramasa","w-terrablade","w-meowmere","w-starwrath","w-excalibur","w-nightsedge"];
+function zen(){const W2=z.clientWidth,H=z.clientHeight;let o=`<img class="big" src="img/w-zenith.png" alt="">`;
+ ring.forEach((k,i)=>{const a=i/ring.length*Math.PI*2-Math.PI/2,r=Math.min(W2,H)*.38,s=Math.min(W2,H)*.13;o+=`<img src="img/${k}.png" alt="" style="width:${s}px;left:${W2/2+Math.cos(a)*r-s/2}px;top:${H/2+Math.sin(a)*r-s/2}px">`});z.innerHTML=o}
+const ro=new ResizeObserver(zen);ro.observe(z);
+}
+</script>
+<script src="menu.js"></script>
+</body>
+</html>

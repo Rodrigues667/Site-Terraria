@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Chefes de Terraria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE occasion: guia de fã com ferramenta de acompanhamento
+   IDEA um diário de caçador: cada chefe tem sua ficha e um selo de "derrotado"
+   PICTURE barra de progresso grande com os retratos dos 17 chefes em fila, acesos quando derrotados
+   COLOUR noite #14121f, cards #221f35, ouro #ffd23f para derrotados, rosa #ff8ab0 para Hardmode
+   TYPE Pixelify Sans + Nunito
+   LAYOUT título e fila de retratos; fichas em grade de 2 colunas no laptop, 1 no celular */
+:root{--bg:#14121f;--bg2:#1b1830;--card:#221f35;--acc:#ffd23f;--sh:#5a3a10}
+.track{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:4px;margin-top:22px}
+.track button{background:#0b0a14;border:2px solid #000;padding:4px;height:clamp(44px,5.5vw,68px);cursor:pointer;display:grid;place-items:center;overflow:hidden}
+.track img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:grayscale(1) brightness(.45)}
+.track button.ok{background:#3a2e0a;box-shadow:inset 0 0 0 2px var(--acc)}
+.track button.ok img{filter:none}
+.bar{height:22px;background:#0b0a14;border:2px solid #000;margin-top:14px;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(90deg,var(--acc) 0 12px,#ffb347 12px 24px);transition:width .4s}
+.prog{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;font-weight:800}
+.prog button{font:600 14px Nunito;background:none;color:var(--soft);border:0;text-decoration:underline;cursor:pointer;min-height:32px}
+.fichas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ficha{background:var(--card);border:2px solid #000;box-shadow:inset 0 0 0 2px var(--line);display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:16px}
+.ficha.h{background:linear-gradient(135deg,#341a2e,var(--card) 60%)}
+.ficha.ok{box-shadow:inset 0 0 0 3px var(--acc)}
+.pic{background:rgba(0,0,0,.35);border:2px solid #000;display:grid;place-items:center;min-height:120px;padding:6px}
+.pic img{max-width:118px;max-height:118px;image-rendering:pixelated;object-fit:contain}
+.ficha h3{font-size:24px}
+.ficha dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0;font-size:15px}
+.ficha dt{font-weight:800;color:var(--acc);white-space:nowrap}
+.ficha dd{margin:0}
+.tip{font-size:15px;color:var(--soft);border-left:4px solid #ff8ab0;padding-left:10px;margin:0}
+.chk{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:800;cursor:pointer;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:#ffd23f}
+@media(max-width:1000px){.fichas{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.track{grid-template-columns:repeat(9,minmax(0,1fr))}}
+@media(max-width:520px){.ficha{grid-template-columns:minmax(0,1fr)}.pic{min-height:100px}}
+</style>
+</head>
+<body>
+<div id="menu"></div>
+
+<header class="band" style="padding-bottom:20px"><div class="wrap">
+  <h1>Chefes</h1>
+  <p class="lead">A ficha de todos os chefes do jogo base: como invocar, vida, drops e uma dica para cada luta. Marque os que você já derrotou: o progresso fica salvo neste navegador.</p>
+  <div class="track" id="track"></div>
+  <div class="bar"><i id="barra" style="width:0"></i></div>
+  <div class="prog"><span id="txt">0 de 17 chefes derrotados</span><button type="button" id="zerar">Recomeçar checklist</button></div>
+</div></header>
+
+<section class="band alt"><div class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <div class="fichas" id="fichas"></div>
+  <p class="note" style="margin-top:18px">Vida no modo Clássico, aproximada. No Expert e no Master os chefes têm bem mais vida e ataques extras.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic.<br><span style="font-size:12px;opacity:.75">Imagens: Terraria Wiki. © Re-Logic.</span></div>
+  <div><a href="progressao.html">Guia de progressão</a> · <a href="https://terraria.wiki.gg/wiki/Bosses">Wiki: Chefes</a></div>
+</div></footer>
+
+<script>
+{
+/* [img, nome, hardmode, vida, invocação, drops, dica] */
+const B=[
+ ["b-rei","Rei Slime",0,"2.000","Coroa de Slime, ou derrotar slimes na Chuva de Slimes.","Equipamento Ninja, Slime Hook, Slime Gun, Solidificador.","Plataformas no alto e uma arma à distância resolvem: ele só pula."],
+ ["b-olho","Olho de Cthulhu",0,"2.800","Olho Suspeito à noite, ou aparece sozinho.","Minério Demoníaco ou Carmesita, sementes e flechas.","Na segunda fase ele dá investidas rápidas: corra em linha reta e use botas."],
+ ["b-devorador","Devorador de Mundos / Cérebro de Cthulhu","0","cerca de 10.000 / 1.000","Comida de Verme ou Espinha Sangrenta no bioma maligno, ou quebrar 3 orbes/corações.","Escamas de Sombra ou Amostras de Tecido, minério e o Osso de Comedor.","Armas que atravessam inimigos são ótimas contra o verme; contra o Cérebro, acerte os Creepers primeiro."],
+ ["b-abelha","Abelha Rainha",0,"3.400","Abeemination na Selva, ou quebrar a larva na colmeia.","Bee Gun, Bee Keeper, Bees Knees, Favo de Mel e cera para a armadura de abelha.","Lute fora da colmeia: no espaço aberto fica fácil desviar das investidas."],
+ ["b-esqueletron","Esqueletron",0,"4.400","Falar com o Velho na porta da Masmorra à noite.","Mão do Esqueletron, Livro de Crânios e acesso à Masmorra.","Destrua as mãos primeiro e fuja das cabeçadas giratórias."],
+ ["b-deerclops","Deerclops",0,"7.000","Coisa de Cervo na Neve, ou aparece sozinho em mundos de neve.","Machado Lucy, Houndius Shootius, Pew-matic Horn e Weather Pain.","Pule sobre as ondas de gelo e fique longe quando ele grita."],
+ ["b-parede","Parede de Carne",0,"8.000","Jogar a Boneca Vodu do Guia na lava do Submundo.","Pwnhammer, Emblemas e início do Hardmode.","Construa uma ponte longa de um lado ao outro do Submundo antes de lutar."],
+ ["b-rainha","Rainha Slime",1,"18.000","Cristal Gelatinoso no Sagrado subterrâneo.","Blade Staff e a montaria Gelatinous Pillion.","Fique em movimento: na fase dois ela voa e chove gel."],
+ ["b-gemeos","Os Gêmeos",1,"20.000 + 23.000","Olho Mecânico à noite.","Almas da Visão e Barras Sagradas.","Uma pista longa com plataformas e asas faz toda a diferença."],
+ ["b-destruidor","O Destruidor",1,"80.000","Verme Mecânico à noite.","Almas do Poder e Barras Sagradas.","Armas que perfuram, como a Daedalus Stormbow com flechas sagradas, derretem ele."],
+ ["b-prime","Esqueletron Primordial",1,"28.000","Crânio Mecânico à noite.","Almas do Medo e Barras Sagradas.","Foque a cabeça e evite os braços; é o mais perigoso dos três."],
+ ["b-plantera","Plantera",1,"30.000","Quebrar o bulbo rosa na Selva subterrânea, depois dos 3 mecânicos.","Chave do Templo, Lança-Granadas, Seedler e Leaf Blower.","Cave túneis longos na Selva antes da luta para ter espaço."],
+ ["b-golem","Golem",1,"39.000","Célula de Energia Lihzahrd no altar do Templo da Selva.","Picksaw, Stynger, Sun Stone e Casca de Besouro.","Bloqueie os dardos do templo e lute numa arena plana."],
+ ["b-duque","Duque Peixe-Dragão",1,"60.000","Pescar no Oceano com a Minhoca Trufa.","Tsunami, Flairon, Razorblade Typhoon e Asas de Fishron.","Não saia do Oceano, ou ele fica furioso."],
+ ["b-imperatriz","Imperatriz da Luz",1,"70.000","Matar a Borboleta Prismática no Sagrado à noite.","Nightglow, Starlight, Kaleidoscope e Terraprisma (só de dia).","À noite ela é mais fácil; de dia mata com um toque."],
+ ["b-cultista","Cultista Lunático",1,"32.000","Matar os cultistas na porta da Masmorra, depois do Golem.","Manipulador Antigo e início dos Eventos Lunares.","Ataque o clone verdadeiro: ele é o único que se mexe diferente."],
+ ["b-lua","Senhor da Lua",1,"cerca de 145.000","Derrotar os 4 Pilares Celestiais ou usar o Selo Celestial.","Meowmere, Star Wrath, Last Prism, Terrarian, Luminita e mais.","Uma arena enorme com plataformas, buffs e muita mobilidade é obrigatória."]];
+const KEY="tg-chefes";let feito={};
+try{feito=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){feito={}}
+const salvar=()=>{try{localStorage.setItem(KEY,JSON.stringify(feito))}catch(e){}};
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const slug=s=>"x-"+norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+let f=-1;const tabs=document.getElementById("tabs");
+tabs.innerHTML=[["Todos",-1],["Pré-Hardmode",0],["Hardmode",1],["Faltando",2]].map(([n,v])=>`<button type="button" data-v="${v}">${n}</button>`).join("");
+function render(){
+ const n=B.filter(b=>feito[b[0]]).length;
+ document.getElementById("barra").style.width=(n/B.length*100)+"%";
+ document.getElementById("txt").textContent=`${n} de ${B.length} chefes derrotados`+(n==B.length?". Você zerou o jogo base!":"");
+ document.getElementById("track").innerHTML=B.map(b=>`<button type="button" data-k="${b[0]}" class="${feito[b[0]]?"ok":""}" title="${b[1]}" aria-label="${b[1]}${feito[b[0]]?", derrotado":""}"><img src="img/${b[0]}.png" alt=""></button>`).join("");
+ tabs.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.v==f));
+ const L=B.filter(b=>f<0||(f<2&&+b[2]==f)||(f==2&&!feito[b[0]]));
+ document.getElementById("fichas").innerHTML=L.map(b=>`<article class="ficha ${+b[2]?"h":""} ${feito[b[0]]?"ok":""}" id="${slug(b[1])}">
+  <div class="pic"><img src="img/${b[0]}.png" alt="" loading="lazy"></div>
+  <div><span class="chip" style="--c:${+b[2]?"#ff8ab0":"#8bd46a"}">${+b[2]?"Hardmode":"Pré-Hardmode"}</span><h3>${b[1]}</h3>
+  <dl><dt>Vida</dt><dd>${b[3]}</dd><dt>Invocação</dt><dd>${b[4]}</dd><dt>Drops</dt><dd>${b[5]}</dd></dl>
+  <p class="tip">${b[6]}</p>
+  <label class="chk"><input type="checkbox" data-k="${b[0]}" ${feito[b[0]]?"checked":""}> Já derrotei</label></div></article>`).join("")||`<p class="empty">Nenhum chefe faltando. Parabéns!</p>`;
+}
+function toggle(k,v){if(v)feito[k]=1;else delete feito[k];salvar();render()}
+document.getElementById("fichas").addEventListener("change",e=>{const c=e.target.closest("input[data-k]");if(c)toggle(c.dataset.k,c.checked)});
+document.getElementById("track").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b)toggle(b.dataset.k,!feito[b.dataset.k])});
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b){f=+b.dataset.v;render()}});
+document.getElementById("zerar").addEventListener("click",()=>{if(document.getElementById("zerar").dataset.c){feito={};salvar();document.getElementById("zerar").textContent="Recomeçar checklist";delete document.getElementById("zerar").dataset.c;render()}else{document.getElementById("zerar").dataset.c=1;document.getElementById("zerar").textContent="Clique de novo para confirmar"}});
+render();
+}
+</script>
+<script src="menu.js"></script>
+</body>
+</html>

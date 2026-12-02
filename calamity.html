@@ -79,7 +79,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-bet
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Calamity</b><a href="./">Início</a><a href="npcs.html">NPCs</a><a href="eventos.html">Eventos</a><a href="criaturas.html">Criaturas</a><a href="fargo.html">Fargo's Souls</a><a href="calamity.html" aria-current="page" style="color:var(--gold)">Calamity</a></div></nav>
+<div id="menu"></div>
 
 <header class="hero band">
   <svg class="fire" id="fire" aria-hidden="true"></svg>
@@ -191,12 +191,14 @@ const B=[
  [2,"Yharon","O dragão fênix de Yharim."],
  [2,"Exo Mechs","As máquinas de Draedon: Ares, Thanatos, Artemis e Apollo."],
  [2,"Supreme Witch, Calamitas","A batalha final da história."]];
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const slug=s=>"x-"+norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const BI=["img/c-scourge.png", "img/c-crabulon.png", "img/c-hive.png", "img/c-slimegod.png", "img/c-cryogen.png", "img/c-aquatic.png", "img/c-brimstone.png", "img/c-clone.png", "img/c-leviathan.png", "img/c-aureus.png", "img/c-plague.png", "img/c-ravager.png", "img/c-deus.png", "img/c-guardians.png", "img/c-folly.png", "img/c-providence.png", "img/c-void.png", "img/c-polter.png", "img/c-oldduke.png", "img/c-dog.png", "img/c-yharon.png", "img/c-exo.png", "img/c-scal.png"];B.forEach((b,i)=>b.img=BI[i]);
 const T=[["Todos",-1],["Pré-Hardmode",0],["Hardmode",1],["Pós-Senhor da Lua",2]],C=["#8bd46a","#ff8a1f","#ff3b2f"];
 const tabs=document.getElementById("tabs");
 tabs.innerHTML=T.map(([n,v])=>`<button type="button" data-v="${v}">${n}</button>`).join("");
 function show(v){tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==v));
- document.getElementById("bosses").innerHTML=B.filter(b=>v<0||b[0]==v).map(x=>{const [p,n,d]=x;return `<li style="--c:${C[p]}" class="${n.startsWith("Supreme")?"end":""}"><img src="${x.img}" alt="" loading="lazy"><div><b>${n}</b><span>${d}</span></div></li>`}).join("");}
+ document.getElementById("bosses").innerHTML=B.filter(b=>v<0||b[0]==v).map(x=>{const [p,n,d]=x;return `<li id="${slug(n)}" style="--c:${C[p]}" class="${n.startsWith("Supreme")?"end":""}"><img src="${x.img}" alt="" loading="lazy"><div><b>${n}</b><span>${d}</span></div></li>`}).join("");}
 tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.v)});
 show(-1);
 
@@ -208,5 +210,6 @@ function draw(){const W=s.clientWidth,H=s.clientHeight;if(!W)return;const Bk=W<6
 const ro=new ResizeObserver(draw);ro.observe(s);
 }
 </script>
+<script src="menu.js"></script>
 </body>
 </html>

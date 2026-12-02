@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Thorium Mod</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE occasion: página de fã do mod, mesma família do site
+   IDEA uma forja de tório: metal azul-esverdeado e o som de instrumentos de bardo
+   PICTURE galeria dos chefes do mod em fila no topo, sobre um brilho na cor do mod
+   COLOUR azul-petróleo #0c1c24, cards #15303b, tório #4ad6c0
+   TYPE Pixelify Sans + Nunito
+   LAYOUT título, galeria e fatos; seções em faixas; chefes em lista com retrato */
+:root{--bg:#0c1c24;--bg2:#11262f;--card:#15303b;--acc:#4ad6c0;--sh:#0a5a50}
+.hero{background:radial-gradient(ellipse at 70% 0%,rgba(74,214,192,.45),transparent 60%),var(--bg)}
+.gal{display:flex;gap:clamp(8px,2vw,22px);align-items:flex-end;flex-wrap:wrap;margin-top:20px}
+.gal img{height:clamp(56px,8.5vw,100px);max-width:28vw;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 0 12px rgba(74,214,192,.45))}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:2px;background:#000;border:2px solid #000;margin-top:22px}
+.facts div{background:var(--card);padding:14px}
+.facts strong{display:block;font-family:"Pixelify Sans";font-size:clamp(24px,3vw,32px);color:var(--acc);white-space:nowrap}
+.facts span{font-size:14px;color:var(--soft)}
+.bosses{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.bosses li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:2px solid #000;padding:12px;box-shadow:inset 0 0 0 2px var(--line)}
+.bosses li.end{box-shadow:inset 0 0 0 3px var(--acc)}
+.bosses img{width:84px;height:72px;object-fit:contain;image-rendering:pixelated}
+.bosses b{display:block;font-size:17px}.bosses p{margin:.2em 0 0;font-size:14px;color:var(--soft)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px;margin-top:16px}
+.feat .panel img{width:48px;height:48px;object-fit:contain;image-rendering:pixelated;float:right;margin-left:10px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px}
+.steps li{counter-increment:s;background:var(--card);border:2px solid #000;padding:16px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;background:var(--acc);color:#111;font-family:"Pixelify Sans";font-size:19px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div id="menu"></div>
+<header class="band hero"><div class="wrap">
+  <h1>Thorium Mod</h1>
+  <p class="lead">Um dos maiores mods de conteúdo de Terraria, com mais de mil itens, duas classes inteiramente novas e chefes espalhados pelo jogo inteiro, do começo até depois do Senhor da Lua. É um mod que expande o jogo sem deixá-lo absurdamente difícil.</p>
+  <div class="gal"><img src="img/h-primordials.png" alt="" title="The Primordials"><img src="img/h-abyssion.png" alt="" title="Abyssion"><img src="img/h-lich.png" alt="" title="The Lich"><img src="img/h-borean.png" alt="" title="Borean Strider"><img src="img/h-jellyfish.png" alt="" title="Queen Jellyfish"><img src="img/h-thunderbird.png" alt="" title="The Grand Thunder Bird"></div>
+  <div class="facts"><div><strong>11</strong><span>chefes (6 pré-Hardmode e 5 Hardmode)</span></div><div><strong>3</strong><span>minichefes</span></div><div><strong>2</strong><span>classes novas: Bardo e Curandeiro</span></div><div><strong>Tório</strong><span>novo minério do pré-Hardmode</span></div></div>
+</div></header>
+<section class="band alt"><div class="wrap">
+  <h2>Classes novas</h2>
+  <p>Além das quatro classes do jogo base, o Thorium adiciona duas e melhora o Arremessador.</p>
+  <div class="feat"><div class="panel"><img src="img/h-bard.png" alt=""><h3>Bardo</h3><p style="margin-bottom:0">Usa instrumentos musicais. Em vez de mana, gasta <strong>Inspiração</strong>, e as músicas dão bônus para você e para os aliados por perto.</p></div><div class="panel"><img src="img/h-healer.png" alt=""><h3>Curandeiro</h3><p style="margin-bottom:0">Cura aliados e causa dano radiante. Ótimo no multijogador. Os Fragmentos Profanos, essenciais para a classe, caem de inimigos da Lua de Sangue.</p></div><div class="panel"><h3>Arremessador</h3><p style="margin-bottom:0">O Thorium dá uma progressão completa para armas de arremesso, como facas, lanças e bombas.</p></div></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>Chefes</h2>
+  <p>Ordem aproximada de progressão. Os chefes do jogo base continuam no meio dessa lista.</p>
+  <ul class="bosses"><li id="x-the-grand-thunder-bird" class=""><img src="img/h-thunderbird.png" alt="" loading="lazy"><div><span class="chip" style="--c:#8bd46a">Pré-Hardmode</span><b>The Grand Thunder Bird</b><p>Uma ave elétrica gigante. Geralmente o primeiro chefe do mod.</p></div></li><li id="x-queen-jellyfish" class=""><img src="img/h-jellyfish.png" alt="" loading="lazy"><div><span class="chip" style="--c:#8bd46a">Pré-Hardmode</span><b>Queen Jellyfish</b><p>Uma água-viva rainha que luta no Oceano.</p></div></li><li id="x-viscount" class=""><img src="img/h-viscount.png" alt="" loading="lazy"><div><span class="chip" style="--c:#8bd46a">Pré-Hardmode</span><b>Viscount</b><p>Um morcego vampiro enorme das cavernas.</p></div></li><li id="x-granite-energy-storm" class=""><img src="img/h-granite.png" alt="" loading="lazy"><div><span class="chip" style="--c:#8bd46a">Pré-Hardmode</span><b>Granite Energy Storm</b><p>Uma tempestade de energia das cavernas de granito.</p></div></li><li id="x-buried-champion" class=""><img src="img/h-champion.png" alt="" loading="lazy"><div><span class="chip" style="--c:#8bd46a">Pré-Hardmode</span><b>Buried Champion</b><p>Um campeão antigo das cavernas de mármore.</p></div></li><li id="x-star-scouter" class=""><img src="img/h-scouter.png" alt="" loading="lazy"><div><span class="chip" style="--c:#8bd46a">Pré-Hardmode</span><b>Star Scouter</b><p>Uma nave alienígena que patrulha o céu.</p></div></li><li id="x-borean-strider" class=""><img src="img/h-borean.png" alt="" loading="lazy"><div><span class="chip" style="--c:#ff8ab0">Hardmode</span><b>Borean Strider</b><p>Uma aranha de gelo gigante.</p></div></li><li id="x-coznix-the-fallen-beholder" class=""><img src="img/h-coznix.png" alt="" loading="lazy"><div><span class="chip" style="--c:#ff8ab0">Hardmode</span><b>Coznix, the Fallen Beholder</b><p>Um olho demoníaco caído no Submundo.</p></div></li><li id="x-the-lich" class=""><img src="img/h-lich.png" alt="" loading="lazy"><div><span class="chip" style="--c:#ff8ab0">Hardmode</span><b>The Lich</b><p>Um feiticeiro morto-vivo que luta à noite.</p></div></li><li id="x-abyssion-the-forgotten-one" class=""><img src="img/h-abyssion.png" alt="" loading="lazy"><div><span class="chip" style="--c:#ff8ab0">Hardmode</span><b>Abyssion, the Forgotten One</b><p>Um ser esquecido das profundezas do oceano.</p></div></li><li id="x-the-primordials" class="end"><img src="img/h-primordials.png" alt="" loading="lazy"><div><span class="chip" style="--c:#7ee0ff">Pós-Senhor da Lua</span><b>The Primordials</b><p>O chefe final: três entidades primordiais de uma vez. Invocado à noite com a Doom Sayer's Coin.</p></div></li></ul>
+</div></section>
+<section class="band alt"><div class="wrap">
+  <h2>Como instalar</h2>
+  <ol class="steps">
+    <li>Tenha o <strong>Terraria</strong> e o <strong>tModLoader</strong> (gratuito) na Steam.</li>
+    <li>No tModLoader, abra <em>Workshop → Download Mods</em> e procure <strong>Thorium Mod</strong>.</li>
+    <li>Ative o mod em <em>Workshop → Manage Mods</em>, recarregue e crie um mundo novo.</li>
+  </ol>
+  <p class="note" style="margin-top:18px">O Thorium muda com frequência, e alguns chefes já foram refeitos mais de uma vez. Para informações atualizadas, veja a <a href="https://thoriummod.wiki.gg/">wiki do mod</a>.</p>
+</div></section>
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic nem com os autores do mod.<br><span style="font-size:12px;opacity:.75">Imagens: Thorium Mod Wiki. © autores do mod.</span></div>
+  <div><a href="fargo.html">Fargo's Souls</a> · <a href="calamity.html">Calamity</a> · <a href="https://thoriummod.wiki.gg/">Wiki do mod</a></div>
+</div></footer>
+<script src="menu.js"></script>
+</body>
+</html>
