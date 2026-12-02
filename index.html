@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Guia Terraria</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: fan site de jogo, alegre mas legível
+   IDEA o site é um corte vertical de um mundo: rola-se da superfície até o Submundo
+   PICTURE paisagem em blocos gerada ao vivo (céu, grama, terra, pedra, cavernas)
+   COLOUR céu #5fa8ff, grama #4cbf3a, terra #8a5a35, pedra #3b3f52, lava #ff5a1f; texto claro sobre fundos escuros
+   TYPE Pixelify Sans (títulos) + Nunito (texto)
+   LAYOUT hero com cena em tela cheia e título no canto do céu; faixas que escurecem com a profundidade; no celular tudo empilha */
+:root{color-scheme:dark;--sky:#5fa8ff;--sky2:#bfe3ff;--grass:#4cbf3a;--dirt:#8a5a35;--dirtd:#5c3a22;--stone:#3b3f52;--cave:#1c1f2e;--hell:#2a0d0a;--lava:#ff5a1f;--gold:#ffd23f;--ink:#fff;--soft:#e7e2d8;--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cave);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Pixelify Sans",Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(32px,5vw,48px);margin-bottom:.4em}
+h3{font-size:22px}
+p{margin:.4em 0 1em;max-width:68ch}
+a{color:var(--gold)}
+.band{padding-block:clamp(40px,6vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(20,22,34,.92);backdrop-filter:blur(6px);border-bottom:2px solid #000}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#141622;z-index:10}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:10px max(5vw,16px)}
+nav b{font-family:"Pixelify Sans";font-size:22px;color:var(--grass);margin-right:auto}
+nav a{color:var(--soft);text-decoration:none;font-weight:600;font-size:15px;padding:6px 0}
+nav a:hover{color:var(--gold)}
+.hero{position:relative;height:min(86svh,760px);min-height:520px;background:linear-gradient(var(--sky),var(--sky2))}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.hero .t{position:relative;z-index:2;padding-top:clamp(28px,6vw,72px);color:#0d2340;max-width:620px}
+.hero h1{font-size:clamp(56px,10vw,112px);color:#fff;text-shadow:4px 4px 0 #1b6b2a,8px 8px 0 #0d2340}
+.hero p{font-size:clamp(17px,2vw,20px);font-weight:600}
+.btn{display:inline-block;font-family:"Pixelify Sans";font-size:19px;background:var(--grass);color:#08210a;padding:10px 20px;border:3px solid #08210a;box-shadow:4px 4px 0 #08210a;text-decoration:none;margin-top:8px}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #08210a}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:2px;background:#000;border:2px solid #000;margin-top:28px}
+.facts div{background:var(--dirtd);padding:16px}
+.facts strong{display:block;font-family:"Pixelify Sans";font-size:clamp(26px,3vw,34px);color:var(--gold);white-space:nowrap}
+.facts span{color:var(--soft);font-size:15px}
+.dirt{background:var(--dirt);background-image:radial-gradient(#7a4e2d 15%,transparent 16%),radial-gradient(#9b6940 12%,transparent 13%);background-size:32px 32px,48px 48px;background-position:0 0,16px 20px}
+.two{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
+.panel{background:rgba(0,0,0,.35);border:2px solid #000;padding:20px;box-shadow:inset 0 0 0 2px var(--line)}
+.time{list-style:none;padding:0;margin:0}
+.time li{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.time li:last-child{border:0}
+.time b{font-family:"Pixelify Sans";color:var(--gold);font-size:20px;white-space:nowrap}
+.time span{font-size:15px}
+.stone{background:var(--stone)}
+.cls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.cls button{font:600 16px Nunito;background:rgba(0,0,0,.3);color:var(--ink);border:2px solid #000;padding:10px 16px;min-height:44px;cursor:pointer;box-shadow:inset 0 0 0 2px var(--line)}
+.cls button[aria-pressed=true]{background:var(--gold);color:#221a00}
+.clsbox{display:grid;grid-template-columns:140px 1fr;gap:24px;align-items:center}
+.clsbox svg{width:140px;height:140px;image-rendering:pixelated}
+.clsbox ul{margin:.4em 0;padding-left:1.2em}
+.biomes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:20px}
+.bio{border:2px solid #000;background:rgba(0,0,0,.28);overflow:hidden}
+.bio i{display:block;height:44px;background:var(--c)}
+.bio div{padding:12px 14px 14px}
+.bio h3{font-size:20px}
+.bio p{font-size:15px;margin:.3em 0 0}
+.cave{background:var(--cave)}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.bosses{list-style:none;padding:0;margin:0;counter-reset:b;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.bosses li{display:grid;grid-template-columns:44px 64px minmax(0,1fr);gap:12px;align-items:center;padding:12px;border:2px solid #000;background:#262a3d}
+.bosses li.h{background:#3a1c2c}
+.bosses img{width:64px;height:56px;object-fit:contain;image-rendering:pixelated}
+.bosses li::before{counter-increment:b;content:counter(b);font-family:"Pixelify Sans";font-size:22px;width:44px;height:44px;display:grid;place-items:center;background:#000;color:var(--gold)}
+.bosses b{display:block;font-size:17px}
+.bosses span{font-size:14px;color:#c9c6d6}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:14px;margin-top:20px}
+.hell{background:linear-gradient(var(--hell),#140504);position:relative}
+.tips{counter-reset:t;list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:14px}
+.tips li{border-left:6px solid var(--lava);background:rgba(255,90,31,.08);padding:12px 16px}
+.tips b{color:#ffb38f}
+.lavaline{height:24px;background:repeating-linear-gradient(90deg,var(--lava) 0 24px,#ff8a3d 24px 48px);border-top:2px solid #000}
+footer{background:#000;color:#bbb;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.hero{min-height:680px}.clsbox{grid-template-columns:minmax(0,1fr)}.clsbox svg{width:110px;height:110px}nav b{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.guia{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px}
+.guia a{display:block;text-decoration:none;color:var(--ink);background:var(--c);border:2px solid #000;box-shadow:4px 4px 0 #000;padding:16px 18px;min-height:120px}
+.guia a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000}
+.guia b{display:block;font-family:"Pixelify Sans";font-size:24px}
+.guia span{font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Pixelify Sans";font-weight:500;font-size:16px;color:var(--gold)}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ore{display:inline-block;width:12px;height:12px;border:2px solid #000;margin-right:8px;vertical-align:-1px;background:var(--c)}
+.seeds{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:18px}
+.seeds div{background:rgba(0,0,0,.3);border:2px solid #000;padding:14px 16px}
+.seeds code{font-family:"Pixelify Sans";font-size:18px;color:var(--gold);overflow-wrap:anywhere}
+.seeds p{font-size:15px;margin:.3em 0 0}
+.hm{background:linear-gradient(#262a3d,#3a1c2c)}
+.trivia{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.trivia li{border-left:4px solid var(--gold);padding:4px 0 4px 12px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><b>Terraria</b><a href="./" aria-current="page">Início</a><a href="npcs.html">NPCs</a><a href="eventos.html">Eventos</a><a href="criaturas.html">Criaturas</a><a href="fargo.html" style="color:#d9a6ff">Fargo's Souls</a><a href="calamity.html" style="color:#ff6a5a">Calamity</a></div></nav>
+
+<header class="hero" id="topo">
+  <svg id="scene" aria-hidden="true"></svg>
+  <div class="t band" style="padding-block:0">
+    <h1>Terraria</h1>
+    <p>Cave, lute, explore e construa. Um mundo 2D inteiro em blocos, gerado só para você, com centenas de chefes, itens e segredos esperando lá embaixo.</p>
+    <a class="btn" href="https://store.steampowered.com/app/105600/Terraria/">Ver na Steam</a>
+  </div>
+</header>
+
+<section class="band dirt" id="sobre"><div class="wrap two">
+  <div>
+    <h2>O que é Terraria?</h2>
+    <p>Terraria é um jogo de ação, aventura e sandbox em 2D criado pelo estúdio independente <strong>Re-Logic</strong> e lançado no PC em 16 de maio de 2011. Cada partida começa num mundo gerado aleatoriamente, com florestas, desertos, selvas, cavernas e um inferno de lava no fundo.</p>
+    <p>No começo você tem só uma espada curta, uma picareta e um machado de cobre. Daí em diante, tudo depende de você: minerar minérios, criar armaduras melhores, construir casas para atrair moradores (os NPCs) e enfrentar chefes cada vez mais fortes. Dá para jogar sozinho ou com amigos no multijogador.</p>
+    <div class="facts">
+      <div><strong>2011</strong><span>lançamento no PC</span></div>
+      <div><strong>Re-Logic</strong><span>desenvolvedora e editora</span></div>
+      <div><strong>58 mi+</strong><span>cópias vendidas (cerca de, 2024)</span></div>
+      <div><strong>1–8</strong><span>jogadores por mundo</span></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h3 style="margin-bottom:8px">Grandes atualizações</h3>
+    <ul class="time">
+      <li><b>2011</b><span>Lançamento e a 1.1, que trouxe o Hardmode</span></li>
+      <li><b>2013</b><span>1.2: centenas de itens novos, Plantera e Golem</span></li>
+      <li><b>2015</b><span>1.3: Modo Expert, Eventos Lunares e o Senhor da Lua</span></li>
+      <li><b>2020</b><span>1.4 Journey's End: Modo Jornada, Modo Mestre e Imperatriz da Luz</span></li>
+      <li><b>2022</b><span>1.4.4 Labor of Love: atualização de “carinho” com mundos secretos</span></li>
+    </ul>
+    <p style="font-size:14px;margin:12px 0 0;color:var(--soft)">Todas as atualizações foram gratuitas para quem já tinha o jogo.</p>
+  </div>
+</div></section>
+
+<section class="band" style="background:#1c1f2e" id="guia"><div class="wrap">
+  <h2>Explore o guia</h2>
+  <div class="guia">
+    <a href="npcs.html" style="--c:#7a4a8a"><b>NPCs</b><span>Todos os moradores, como atraí-los e como montar casas.</span></a>
+    <a href="eventos.html" style="--c:#2a3a8a"><b>Eventos</b><span>Invasões, luas amaldiçoadas e festas.</span></a>
+    <a href="criaturas.html" style="--c:#2a6a3a"><b>Criaturas</b><span>Bestiário por camada do mundo, com drops.</span></a>
+    <a href="fargo.html" style="--c:#5a1f9e"><b>Fargo's Souls</b><span>O mod das almas e do Eternity Mode.</span></a>
+    <a href="calamity.html" style="--c:#8a1a10"><b>Calamity</b><span>O maior mod de conteúdo do jogo.</span></a>
+  </div>
+</div></section>
+
+<section class="band stone" id="classes"><div class="wrap">
+  <h2>Escolha seu estilo</h2>
+  <p>Não há classes fixas: o seu equipamento decide como você luta. Os jogadores costumam seguir quatro caminhos.</p>
+  <div class="cls" id="clsBtns"></div>
+  <div class="panel clsbox"><svg id="clsIcon" viewBox="0 0 16 16" shape-rendering="crispEdges"></svg><div id="clsText"></div></div>
+</div></section>
+
+<section class="band stone" id="biomas" style="background:#30344a"><div class="wrap">
+  <h2>Biomas</h2>
+  <p>Cada região do mundo tem inimigos, materiais e músicas próprias.</p>
+  <div class="biomes" id="bioList"></div>
+</div></section>
+
+<section class="band cave" id="chefes"><div class="wrap">
+  <h2>Ordem dos chefes</h2>
+  <p>A progressão típica, do primeiro olho gigante até a batalha final. Derrotar a Parede de Carne transforma o mundo e libera o <strong>Hardmode</strong>.</p>
+  <div class="filt cls" id="bossF"></div>
+  <ol class="bosses" id="bossList"></ol>
+  <h3 style="margin-top:44px">Modos de dificuldade</h3>
+  <div class="modes" id="modes"></div>
+</div></section>
+
+<section class="band hm" id="hardmode"><div class="wrap two">
+  <div>
+    <h2>Hardmode e minérios</h2>
+    <p>Quando você derrota a Parede de Carne, o mundo entra no <strong>Hardmode</strong>: faixas de Sagrado e de Corrupção ou Carmim se espalham em forma de V, inimigos novos aparecem e minérios mais fortes surgem conforme você quebra Altares Demoníacos com o Pwnhammer.</p>
+    <p>A regra de ouro: cada minério precisa de uma picareta com <strong>poder</strong> suficiente, e a picareta de um minério abre caminho para o próximo.</p>
+    <ul class="trivia">
+      <li>Os Altares Demoníacos só quebram com o Pwnhammer, que cai da Parede de Carne.</li>
+      <li>Depois dos três chefes mecânicos, a Clorofita começa a crescer na Selva subterrânea.</li>
+      <li>A Luminita só aparece depois do Senhor da Lua.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <div class="scroll"><table>
+      <thead><tr><th>Minério</th><th>Onde</th><th>Poder mínimo</th></tr></thead>
+      <tbody id="ores"></tbody>
+    </table></div>
+    <p class="note" style="font-size:14px;margin:10px 0 0;color:var(--soft)">Onde há uma barra (/), cada mundo gera só um dos dois minérios.</p>
+  </div>
+</div></section>
+
+<section class="band dirt" id="seeds"><div class="wrap">
+  <h2>Mundos secretos</h2>
+  <p>Ao criar um mundo, digitar certas sementes (seeds) gera versões especiais e bem diferentes do jogo.</p>
+  <div class="seeds" id="seedList"></div>
+</div></section>
+
+<div class="lavaline"></div>
+<section class="band hell" id="dicas"><div class="wrap">
+  <h2>Dicas para iniciantes</h2>
+  <p>Sobreviva à primeira noite e o resto fica muito mais divertido.</p>
+  <ol class="tips">
+    <li><b>Construa antes de escurecer.</b> Uma casa simples com paredes de fundo, porta, mesa, cadeira e tocha já protege e atrai o primeiro NPC.</li>
+    <li><b>Converse com o Guia.</b> Mostre um item a ele e veja tudo que dá para fabricar com aquilo.</li>
+    <li><b>Aumente sua vida.</b> Procure Cristais de Vida (corações vermelhos) nas cavernas: cada um soma 20 de vida.</li>
+    <li><b>Use cordas e plataformas.</b> Descer é fácil; voltar à superfície é que é difícil. Poções de Recall ajudam muito.</li>
+    <li><b>Guarde tudo em baús.</b> No modo Clássico você derruba moedas ao morrer, mas seus itens ficam com você.</li>
+    <li><b>Consulte a wiki.</b> A <a href="https://terraria.wiki.gg/">wiki oficial</a> tem receitas e drops de tudo.</li>
+  </ol>
+</div></section>
+
+<section class="band" style="background:#141418" id="curiosidades"><div class="wrap two">
+  <div>
+    <h2>Curiosidades</h2>
+    <ul class="trivia">
+      <li>O Journey's End (1.4) saiu em 16 de maio de 2020, exatamente 9 anos depois do lançamento original.</li>
+      <li>A Zenith, espada mais forte do jogo, é feita combinando várias espadas famosas, incluindo a primeira Espada Curta de Cobre.</li>
+      <li>O jogo tem um crossover com Don't Starve: o chefe Deerclops e o mundo secreto The Constant.</li>
+      <li>Terraria tem uma das avaliações mais altas de toda a Steam, com a nota "Extremamente positivas".</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Onde jogar</h3>
+    <p>PC (Windows, Mac e Linux), PlayStation, Xbox, Nintendo Switch, Android e iOS. Os mods (como Fargo's Souls e Calamity) funcionam só no PC, pelo tModLoader.</p>
+    <a class="btn" href="https://store.steampowered.com/app/105600/Terraria/">Ver na Steam</a>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:var(--grass)">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic. Terraria é marca da Re-Logic.<br><span style="font-size:12px;opacity:.75">Imagens: Terraria Wiki, Calamity Mod Wiki e Fargo's Mods Wiki. © Re-Logic e autores dos mods.</span></div>
+  <div>Disponível em PC, consoles e celulares.<br><a href="https://store.steampowered.com/app/105600/Terraria/">Página na Steam</a> · <a href="https://terraria.org/">Site oficial</a></div>
+</div></footer>
+
+<script>
+{
+const CLASSES=[
+ {n:"Guerreiro",c:"#e04848",d:"Combate corpo a corpo com espadas, lanças, ioiôs e martelos. Tem a melhor defesa e aguenta pancada de perto.",i:["Armas: Espada de Luz, Terra Blade, Zenith","Armaduras com muita defesa","Bom para quem está começando"],p:"sword"},
+ {n:"Atirador",c:"#5fc24a",d:"Arcos, armas de fogo e lançadores. Ataca de longe e depende de munição como flechas e balas.",i:["Armas: Minishark, Megashark, S.D.M.G.","Muito dano contra chefes que voam","Exige atenção ao estoque de munição"],p:"bow"},
+ {n:"Mago",c:"#5a8cff",d:"Usa mana para lançar feitiços: cajados, tomos e armas mágicas com efeitos chamativos.",i:["Armas: Míssil Mágico, Raio Arco-Íris, Último Prisma","Dano alto, vida baixa","Poções de mana são essenciais"],p:"staff"},
+ {n:"Invocador",c:"#c06bff",d:"Convoca lacaios e sentinelas que lutam por você enquanto você usa chicotes para comandá-los.",i:["Armas: Cajado de Vespa, Chicote de Durendal, Dragão Estelar","Muitos lacaios ao mesmo tempo","Estilo mais tático"],p:"orb"}];
+const ICON={sword:"M12 1h3v3h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H8v1H6v-1H5V9h1V8h1V7h1V6h1V5h1V4h1V3h1V2h1zM3 10h1v1h1v1h1v1H5v1H4v1H2v-1H1v-2h1v-1h1z",
+ bow:"M3 1h3v1h2v1h1v1h1v2h1v4h-1v2H9v1H8v1H6v1H3v-1h2v-1h2v-1h1v-1h1V6H8V5H7V4H5V3H3zM3 2h1v12H3z",
+ staff:"M11 1h3v1h1v3h-1v1h-3V5h-1V2h1zM10 6h1v1h-1v1H9v1H8v1H7v1H6v1H5v1H4v1H3v1H2v-1H1v-1h1v-1h1v-1h1v-1h1V9h1V8h1V7h1V6h1z",
+ orb:"M6 2h4v1h2v2h1v4h-1v2h-2v1H6v-1H4V9H3V5h1V3h2zM6 13h4v1h1v1H5v-1h1z"};
+const btns=document.getElementById("clsBtns");
+btns.innerHTML=CLASSES.map((c,i)=>`<button type="button" data-i="${i}">${c.n}</button>`).join("");
+function showCls(i){const c=CLASSES[i];
+ btns.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j==i));
+ document.getElementById("clsIcon").innerHTML=`<rect width="16" height="16" fill="#00000055"/><path d="${ICON[c.p]}" fill="${c.c}" stroke="#000" stroke-width=".3"/>`;
+ document.getElementById("clsText").innerHTML=`<h3 style="color:${c.c}">${c.n}</h3><p>${c.d}</p><ul>${c.i.map(x=>`<li>${x}</li>`).join("")}</ul>`;}
+btns.addEventListener("click",e=>{const b=e.target.closest("button");if(b)showCls(+b.dataset.i)});
+showCls(0);
+
+const BIOMES=[
+ ["Floresta","#4cbf3a","Onde todo mundo nasce. Árvores, slimes de dia e zumbis à noite."],
+ ["Deserto","#e8c66a","Areia movediça, antlions e uma pirâmide escondida de vez em quando."],
+ ["Neve","#cfe9ff","Gelo escorregadio, pinguins e baús congelados no subsolo."],
+ ["Selva","#2f8f3c","Perigosa e rica: abelhas, plantas carnívoras e o Templo da Selva."],
+ ["Corrupção / Carmim","#7a4fb5","Um bioma maligno que se espalha. Cada mundo tem um dos dois."],
+ ["Sagrado","#ff9ad5","Surge no Hardmode: unicórnios, fadas e cristais coloridos."],
+ ["Oceano","#2b7fd9","Nas bordas do mundo: tubarões, conchas e o Duque Peixe-Dragão."],
+ ["Masmorra","#4a4f7a","Labirinto de tijolos guardado pelo Esqueletron, cheio de tesouros."],
+ ["Cogumelo brilhante","#3a6bff","Cavernas azuis brilhantes onde mora a Trufa."],
+ ["Submundo","#ff5a1f","O fundo do mapa: lava, demônios e a Parede de Carne."]];
+document.getElementById("bioList").innerHTML=BIOMES.map(([n,c,d])=>`<article class="bio"><i style="--c:${c}"></i><div><h3>${n}</h3><p>${d}</p></div></article>`).join("");
+
+const BOSSES=[
+ ["Rei Slime","Um slime gigante coroado. Ótimo primeiro desafio.",0],
+ ["Olho de Cthulhu","Aparece à noite e avisa: “Você sente uma presença maligna…”",0],
+ ["Devorador de Mundos / Cérebro de Cthulhu","Chefe do bioma maligno; libera o minério demoníaco.",0],
+ ["Abelha Rainha","Vive numa colmeia na Selva.",0],
+ ["Esqueletron","Guarda a entrada da Masmorra.",0],
+ ["Deerclops","Monstro das terras geladas, vindo de um crossover.",0],
+ ["Parede de Carne","Chefe do Submundo. Ao vencê-la, começa o Hardmode.",0],
+ ["Rainha Slime","A rainha brilhante do bioma Sagrado.",1],
+ ["Os Gêmeos","Dois olhos mecânicos que lutam juntos.",1],
+ ["O Destruidor","Um verme mecânico enorme.",1],
+ ["Esqueletron Primordial","A versão mecânica e furiosa do Esqueletron.",1],
+ ["Plantera","Uma flor gigante enterrada na Selva.",1],
+ ["Golem","O ídolo de pedra do Templo da Selva.",1],
+ ["Duque Peixe-Dragão","Pescado no Oceano com uma isca especial.",1],
+ ["Imperatriz da Luz","Uma fada luminosa do bioma Sagrado, muito rápida.",1],
+ ["Cultista Lunático","Seita na frente da Masmorra que inicia os Eventos Lunares.",1],
+ ["Senhor da Lua","O chefe final. Derrotá-lo é o grande objetivo do jogo.",1]];
+const BI=["img/b-rei.png", "img/b-olho.png", "img/b-devorador.png", "img/b-abelha.png", "img/b-esqueletron.png", "img/b-deerclops.png", "img/b-parede.png", "img/b-rainha.png", "img/b-gemeos.png", "img/b-destruidor.png", "img/b-prime.png", "img/b-plantera.png", "img/b-golem.png", "img/b-duque.png", "img/b-imperatriz.png", "img/b-cultista.png", "img/b-lua.png"];
+const F=[["Todos",-1],["Pré-Hardmode",0],["Hardmode",1]];
+const bf=document.getElementById("bossF");
+bf.innerHTML=F.map(([n,v])=>`<button type="button" data-v="${v}">${n}</button>`).join("");
+function showB(v){bf.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==v));
+ BOSSES.forEach((b,i)=>b.img=BI[i]);document.getElementById("bossList").innerHTML=BOSSES.filter(b=>v<0||b[2]==v).map(x=>{const [n,d,h]=x;return `<li class="${h?"h":""}"><img src="${x.img}" alt="" loading="lazy"><div><b>${n}</b><span>${d}</span></div></li>`}).join("");}
+bf.addEventListener("click",e=>{const b=e.target.closest("button");if(b)showB(+b.dataset.v)});
+showB(-1);
+
+document.getElementById("modes").innerHTML=[
+ ["Jornada","#7ee0ff","Modo criativo: duplique itens, controle o tempo e a dificuldade."],
+ ["Clássico","#8bd46a","A experiência padrão, ideal para a primeira vez."],
+ ["Expert","#ffb347","Inimigos mais fortes, chefes com novos ataques e a Bolsa de Tesouro."],
+ ["Mestre","#ff5a5a","O desafio máximo, com relíquias e mascotes exclusivos."]]
+ .map(([n,c,d])=>`<div class="panel" style="border-top:6px solid ${c}"><h3 style="color:${c}">${n}</h3><p style="font-size:15px;margin-bottom:0">${d}</p></div>`).join("");
+
+const ORES=[["Cobre / Estanho","#d68a4a","Superfície e subsolo",0],["Ferro / Chumbo","#a0a0a8","Subsolo",0],["Prata / Tungstênio","#d0d8e0","Subsolo e cavernas",0],["Ouro / Platina","#ffd23f","Cavernas",0],["Meteorito","#a04a3a","Onde o meteoro caiu",50],["Demonita / Carmesita","#7a4fb5","Do chefe do bioma maligno",55],["Pedra Infernal","#ff5a1f","Submundo",65],["Cobalto / Paládio","#3a8aff","Cavernas, Hardmode",100],["Mitrilo / Oricalco","#4ad6a0","Cavernas, Hardmode",110],["Adamantita / Titânio","#e04848","Cavernas profundas, Hardmode",150],["Clorofita","#7ae04a","Selva subterrânea",200],["Luminita","#5ff0d0","Depois do Senhor da Lua",225]];
+document.getElementById("ores").innerHTML=ORES.map(([n,c,w,p])=>`<tr><td><i class="ore" style="--c:${c}"></i>${n}</td><td>${w}</td><td class="n">${p?p+"%":"qualquer"}</td></tr>`).join("");
+const SEEDS=[["for the worthy","Uma versão muito mais difícil, com chefes e inimigos turbinados."],["drunk world","Corrupção e Carmim no mesmo mundo, e a Festeira bem animada."],["not the bees","O mundo inteiro é uma grande colmeia da Selva."],["celebrationmk10","Mundo de aniversário de 10 anos, com festas e surpresas."],["the constant","Inspirado em Don't Starve: escuridão perigosa e fome."],["no traps","Ironicamente, o mundo fica lotado de armadilhas."],["don't dig up","Mundo invertido: você começa embaixo e precisa subir."],["get fixed boi","Junta quase todas as sementes secretas num só mundo."]];
+document.getElementById("seedList").innerHTML=SEEDS.map(([k,d])=>`<div><code>${k}</code><p>${d}</p></div>`).join("");
+/* cena em blocos */
+const s=document.getElementById("scene");
+function rnd(seed){let x=seed;return()=>(x=x*16807%2147483647)/2147483647}
+function draw(){const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const B=W<600?14:18,cols=Math.ceil(W/B)+1,rows=Math.ceil(H/B)+1,r=rnd(42),base=Math.floor(rows*(W<600?.72:.6));
+ let o=`<circle cx="${W*.82}" cy="${H*.16}" r="${B*2.6}" fill="#fff6a8"/><circle cx="${W*.82}" cy="${H*.16}" r="${B*3.6}" fill="#fff6a8" opacity=".25"/>`;
+ for(let k=0;k<3;k++){const cx=W*(.5+r()*.42),cy=H*(.06+r()*.2);o+=`<g fill="#fff" opacity=".9"><rect x="${cx}" y="${cy}" width="${B*6}" height="${B}"/><rect x="${cx+B}" y="${cy-B}" width="${B*3}" height="${B}"/><rect x="${cx-B}" y="${cy+B}" width="${B*8}" height="${B}"/></g>`}
+ // colinas ao fundo
+ o+=`<path d="M0 ${H*.62} Q${W*.2} ${H*.45} ${W*.42} ${H*.6} T${W} ${H*.52} V${H} H0Z" fill="#7cc4a0" opacity=".55"/>`;
+ const h=[];let y=base;
+ for(let c=0;c<cols;c++){y+=Math.round((r()-.5)*2.2);y=Math.max(base-4,Math.min(base+3,y));h.push(y)}
+ for(let c=0;c<cols;c++){const x=c*B,t=h[c];
+  for(let rr=t;rr<rows;rr++){const d=rr-t;let f=d==0?"#4cbf3a":d<4?(r()<.12?"#6b4227":"#8a5a35"):(r()<.1?"#6d7186":r()<.04?"#d98b3a":"#4b4f63");
+   if(d>4&&Math.sin(c*.35)+Math.cos(rr*.5)>1.25)f="#1c1f2e";
+   if(rr>=rows-2)f=r()<.5?"#ff5a1f":"#ff8a3d";
+   o+=`<rect x="${x}" y="${rr*B}" width="${B}" height="${B}" fill="${f}"/>`}
+  if(d0(c)){const th=4+Math.floor(r()*4);for(let k=1;k<=th;k++)o+=`<rect x="${x+B*.25}" y="${(t-k)*B}" width="${B*.5}" height="${B}" fill="#7a4a24"/>`;
+   o+=`<rect x="${x-B}" y="${(t-th-2)*B}" width="${B*3}" height="${B*2.4}" fill="#2f8f3c"/><rect x="${x-B*.5}" y="${(t-th-2.8)*B}" width="${B*2}" height="${B}" fill="#3fae3a"/>`}}
+ function d0(c){return c%9==2&&!(W>=600&&c*B<W*.48)}
+ // personagem
+ const pc=Math.floor(cols*.62),py=h[pc]*B;
+ o+=`<g transform="translate(${pc*B},${py-B*3})"><rect width="${B}" height="${B}" fill="#f2c39a"/><rect y="0" width="${B}" height="${B*.3}" fill="#5a3418"/><rect y="${B}" width="${B}" height="${B}" fill="#3a74c9"/><rect y="${B*2}" width="${B}" height="${B}" fill="#2a2f45"/><rect x="${B}" y="${B*.9}" width="${B*.25}" height="${B*1.3}" fill="#c47a3a" transform="rotate(-30 ${B} ${B})"/></g>`;
+ s.innerHTML=o}
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>

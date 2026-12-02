@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Criaturas de Terraria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE occasion: bestiário de fã, aventureiro
+   IDEA o Bestiário: um caderno de campo organizado por profundidade
+   PICTURE um corte do mundo em faixas (céu, superfície, subsolo, cavernas, Submundo) com criaturas em pixel em cada uma; clicar numa faixa filtra a lista
+   COLOUR as cores de cada camada; fundo #15171f; acento verde #8bd46a
+   TYPE Pixelify Sans + Nunito
+   LAYOUT corte do mundo em toda a largura sob o título; lista filtrável; minichefes e bichinhos em duas colunas */
+:root{--bg:#15171f;--bg2:#1d2030;--card:#262a3d;--acc:#8bd46a;--sh:#1b6b2a}
+.strata{display:grid;border:2px solid #000;margin-top:24px}
+.layer{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:12px;padding:10px 14px;background:var(--c);border:0;border-bottom:2px solid #000;color:var(--t,#fff);text-align:left;font:inherit;cursor:pointer;min-height:84px}
+.layer:last-child{border-bottom:0}
+.layer b{font-family:"Pixelify Sans";font-size:22px;line-height:1.1}
+.layer small{display:block;font-size:13px;opacity:.85}
+.layer[aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--gold)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.sp{width:52px;height:52px;image-rendering:pixelated;object-fit:contain}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.bix{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px}
+.bix .sp{width:56px;height:56px;background:rgba(0,0,0,.35);padding:4px}
+.drop{font-size:14px;color:var(--acc);margin-top:6px}
+.mini{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.mini li{background:var(--card);border:2px solid #000;padding:10px 14px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}
+.mini img{width:64px;height:64px;image-rendering:pixelated;object-fit:contain}
+.mini b{color:var(--gold)}
+@media(max-width:600px){.layer{grid-template-columns:minmax(0,1fr)}.sp{width:40px;height:40px}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap"><b><a href="./">Terraria</a></b><a href="./">Início</a><a href="npcs.html">NPCs</a><a href="eventos.html">Eventos</a><a href="criaturas.html" aria-current="page">Criaturas</a><a href="fargo.html">Fargo's Souls</a><a href="calamity.html">Calamity</a></div></nav>
+
+<header class="band" style="padding-bottom:20px"><div class="wrap">
+  <h1>Criaturas</h1>
+  <p class="lead">O mundo de Terraria tem centenas de inimigos e bichinhos, e cada camada tem os seus. Clique numa faixa para ver quem mora lá.</p>
+  <div class="strata" id="strata"></div>
+</div></header>
+
+<section class="band alt" id="bestiario"><div class="wrap">
+  <h2 id="titulo">Bestiário</h2>
+  <div class="ctrl"><div class="tabs" id="tabs"></div><input class="search" id="busca" type="search" placeholder="Buscar criatura…" aria-label="Buscar criatura"></div>
+  <div class="cards" id="lista"></div>
+  <p class="empty" id="vazio" hidden>Nenhuma criatura encontrada.</p>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Minichefes</h2>
+    <p>Inimigos raros, mais fortes que o normal, que não chegam a ser chefes mas dropam itens valiosos.</p>
+    <ul class="mini">
+      <li><img src="img/mimico.png" alt=""><span><b>Mímico</b>: parece um baú comum nas cavernas. No Hardmode existem versões de Corrupção, Carmim, Sagrado e Gelo, que você pode invocar com uma Chave de bioma.</span></li>
+      <li><img src="img/guardiao.png" alt=""><span><b>Guardião da Masmorra</b>: um crânio gigante que mata quase na hora quem entra na Masmorra antes de derrotar o Esqueletron.</span></li>
+      <li><img src="img/golemgelo.png" alt=""><span><b>Golem de Gelo</b>: aparece na Neve em dias de chuva no Hardmode e dropa o Frost Core.</span></li>
+      <li><img src="img/sandel.png" alt=""><span><b>Elemental de Areia</b>: surge nas tempestades de areia do Hardmode.</span></li>
+      <li><img src="img/palhaco.png" alt=""><span><b>Palhaço</b>: aparece na Lua de Sangue do Hardmode e joga bombas.</span></li>
+      <li><img src="img/tim.png" alt=""><span><b>Tim</b>: um esqueleto mago raro do subsolo que dropa o Chapéu de Mago.</span></li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3 style="display:flex;gap:10px;align-items:center"><img src="img/coelho.png" alt="" style="width:40px;height:40px;image-rendering:pixelated;object-fit:contain">Bichinhos e o Bestiário</h3>
+    <p>Coelhos, pássaros, borboletas, minhocas, vagalumes e sapos são <strong>bichinhos</strong> inofensivos. Use uma <strong>Rede de Insetos</strong> para pegá-los: alguns viram isca de pesca, outros podem ir para gaiolas e terrários.</p>
+    <p style="margin-bottom:0">O <strong>Bestiário</strong> (o livro no inventário) registra cada criatura que você encontra ou derrota, mostrando drops e onde vive. Preencher 10% dele faz a Zoóloga se mudar, e quanto mais completo, mais itens ela vende.</p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic. <br><span style="font-size:12px;opacity:.75">Imagens: Terraria Wiki, Calamity Mod Wiki e Fargo's Mods Wiki. © Re-Logic e autores dos mods.</span></div>
+  <div><a href="./">Início</a> · <a href="npcs.html">NPCs</a> · <a href="eventos.html">Eventos</a> · <a href="https://terraria.wiki.gg/wiki/Enemies">Wiki: Inimigos</a></div>
+</div></footer>
+
+<script>
+{
+/* sprites 8x8 originais e simplificados: . vazio, a cor principal, b cor escura, w branco, k preto */
+const S={
+ slime:["........","..aaaa..",".aaaaaa.","aawkawka","aaaaaaaa","aaaaaaaa",".bbbbbb.","........"],
+ eye:["..aaaa..",".awwwwa.","awwkkwwa","awkkkkwa","awwkkwwa",".awwwwa.","..aaaa..",".b.b.b.."],
+ zombie:["..aaaa..","..akak..","..aaaa..",".bbbbbbb","..bbbb..","..bbbb..","..k..k..","..k..k.."],
+ bat:["........","a..bb..a","aa.bb.aa","aaabbaaa","a.awwa.a","...bb...","........","........"],
+ skel:["..wwww..","..wkwk..","..wwww..","...ww...",".wwwwww.","...ww...","..w..w..","..w..w.."],
+ worm:["........","........","aaa.....","abaa....","..aaa..a","...aabaa","....aaa.","........"],
+ bunny:["..w.w...","..w.w...","..wwww..",".wwkwwk.",".wwwwww.","..wwwww.","..wwwww.","..w..w.."],
+ bird:["........","...aa...","..aaka..",".aaaab..","aaaaa...",".aaa....","..b.....","........"],
+ demon:["a......a","aa.bb.aa",".abbbba.",".bwbbwb.","..bbbb..","aabbbbaa","a.b..b.a","..k..k.."],
+ fish:["........","....a...","..aaaa.a",".awaaaaa",".aaaaaaa","..aaaa.a","....a...","........"],
+ ghost:["..wwww..",".wwwwww.",".wkwwkw.",".wwwwww.",".wwwwww.",".wwwwww.",".w.ww.w.","........"],
+ bee:["........","..w..w..","..wwww..",".akakaa.","akakaka.",".akakaa.","........","........"],
+ chest:["........",".bbbbbb.",".baaaab.",".bbwwbb.",".baaaab.",".baaaab.",".bbbbbb.","........"]};
+function sprite(k,a,b){const m=S[k];let o="";m.forEach((row,y)=>[...row].forEach((ch,x)=>{const f=ch=="a"?a:ch=="b"?b:ch=="w"?"#f4f0e8":ch=="k"?"#111":null;if(f)o+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${f}"/>`}));
+ return `<svg class="sp" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">${o}</svg>`}
+
+const L=[["ceu","Céu","Ilhas flutuantes","#6aa8ff","#0d2340"],["sup","Superfície","Floresta, Deserto, Neve, Selva, Oceano","#4cbf3a","#08210a"],["sub","Subsolo","Terra e as primeiras cavernas","#8a5a35"],["cav","Cavernas","Pedra, minérios e biomas subterrâneos","#3b3f52"],["mas","Masmorra","Labirinto de tijolos","#2f3463"],["inf","Submundo","Lava e cinzas no fundo do mapa","#7a1a0a"]];
+/* [camada, nome, fase 0/1, sprite, cor a, cor b, onde, descrição, drop] */
+const C=[
+ ["ceu","Harpia",0,"bird","#7aa0ff","#3a5ad6","Céu e ilhas flutuantes","Atira penas em quem passa perto das ilhas flutuantes.","Pena (usada nas Asas de Anjo)"],
+ ["ceu","Wyvern",1,"worm","#f4f0e8","#5a8cff","Céu, no Hardmode","Um dragão comprido e branco que serpenteia pelo céu.","Alma do Voo"],
+ ["sup","Slime Verde",0,"slime","#4cd64c","#1b7a2a","Superfície, de dia","O primeiro inimigo que todo jogador encontra.","Gel"],
+ ["sup","Slime Azul",0,"slime","#4a8aff","#1a3a9a","Superfície, de dia","Um pouco mais forte que o verde.","Gel"],
+ ["sup","Zumbi",0,"zombie","#7ab07a","#3a5ad6","Superfície, à noite","Anda devagar em direção às casas e tenta abrir portas na Lua de Sangue.","Raramente, Zombie Arm e Shackle"],
+ ["sup","Olho Demoníaco",0,"eye","#d64a4a","#7a1a1a","Superfície, à noite","Voa em linha reta e quica quando bate em você.","Lente (para o Olho Suspeito)"],
+ ["sup","Abutre",0,"bird","#7a5a3a","#3a2a1a","Deserto","Espera parado e mergulha quando você chega perto.","Penas"],
+ ["sup","Formiga-leão",0,"worm","#c4a05a","#7a5a2a","Deserto","Fica enterrada e atira areia para cima.","Mandíbula de Formiga-leão"],
+ ["sup","Vespa",0,"bee","#ffd23f","#3a2a10","Selva","Atira ferrões venenosos.","Ferrão"],
+ ["sup","Piranha",0,"fish","#d64a4a","#7a1a1a","Água da Selva","Ataca em grupo quem entra na água.","Raramente, Robot Hat"],
+ ["sup","Tubarão",0,"fish","#8a9aaa","#4a5a6a","Oceano","Persegue você na água e morde forte.","Barbatana de Tubarão"],
+ ["sup","Comedor de Almas",0,"bee","#7a4fb5","#3a1a5a","Corrupção","Voa em direção ao jogador, vindo de qualquer lado.","Pedaço Podre"],
+ ["sup","Crimera",0,"bee","#c43a3a","#5a0a0a","Carmim","A versão do Carmim do Comedor de Almas.","Vértebra"],
+ ["sup","Lobisomem",1,"zombie","#7a6a5a","#3a2a1a","Superfície, lua cheia no Hardmode","Rápido e forte nas noites de lua cheia.","Moon Charm"],
+ ["sup","Unicórnio",1,"bunny","#ffe0f4","#d64ab0","Sagrado","Galopa em alta velocidade e atravessa você.","Chifre de Unicórnio"],
+ ["sup","Pixie",1,"bee","#ff9ad5","#ffd23f","Sagrado","Pequena e rápida, deixa um rastro brilhante.","Pó de Pixie"],
+ ["sub","Verme Gigante",0,"worm","#d68a6a","#7a4a3a","Subsolo","Atravessa a terra e ataca por baixo.","Raramente, Almofada de Pum"],
+ ["sub","Salamandra",0,"bird","#e08a4a","#7a3a1a","Subsolo e cavernas","Fica nas paredes e cospe ácido.","Raramente, Rally"],
+ ["sub","Morcego da Caverna",0,"bat","#5a4a6a","#2a1a3a","Subsolo e cavernas","Voa em zigue-zague e surge de surpresa.","Raramente, Chain Knife"],
+ ["cav","Esqueleto",0,"skel","#f4f0e8","#bbb","Cavernas","Anda em grupos e aparece com frequência perto dos minérios.","Raramente, Bone Sword e Skull"],
+ ["cav","Mineiro Morto-Vivo",0,"skel","#c4a05a","#7a5a2a","Cavernas","Um esqueleto com capacete de mineiro.","Capacete de Mineiro e Bone Pickaxe"],
+ ["cav","Mímico",0,"chest","#c47a3a","#5a3a1a","Cavernas","Finge ser um baú até você chegar perto.","Acessórios raros de baú"],
+ ["cav","Esqueleto Armado",1,"skel","#c8d0dc","#6a7a8a","Cavernas, no Hardmode","Um esqueleto de armadura que bate forte e aguenta muito dano.","Beam Sword e Armor Polish"],
+ ["cav","Elemental do Caos",1,"ghost","#ff9ad5","#7a3a9a","Cavernas do Sagrado","Teleporta para perto de você.","Bastão da Discórdia (raro)"],
+ ["mas","Ossos Raivosos",0,"skel","#a0b0c8","#5a6a8a","Masmorra","O esqueleto mais comum da Masmorra.","Bone Wand e Clothier's Voodoo Doll"],
+ ["mas","Crânio Amaldiçoado",0,"ghost","#e8e0c0","#7a7a5a","Masmorra","Uma cabeça flutuante que amaldiçoa quem toca.","Nazar"],
+ ["mas","Paladino",1,"skel","#ffd23f","#7a5a10","Masmorra, depois da Plantera","Um cavaleiro morto-vivo com martelo enorme.","Paladin's Shield e Paladin's Hammer"],
+ ["inf","Diabrete de Fogo",0,"demon","#e04820","#5a1a0a","Submundo","Teleporta e lança bolas de fogo.","Obsidian Rose e Plumber's Hat (raros)"],
+ ["inf","Demônio",0,"demon","#7a2a8a","#3a0a3a","Submundo","Voa e atira foices roxas.","Demon Scythe"],
+ ["inf","Demônio Vodu",0,"demon","#9a2a2a","#3a0a0a","Submundo","Carrega a boneca usada para invocar a Parede de Carne.","Boneca Vodu do Guia"],
+ ["inf","Morcego do Inferno",0,"bat","#ff5a1f","#7a1a0a","Submundo","Rápido e deixa você em chamas.","Raramente, Magma Stone"],
+ ["inf","Slime de Lava",0,"slime","#ff7a1f","#7a2a0a","Submundo","Deixa lava no chão quando morre (no Expert).","Gel"]];
+const CI=["img/harpia.png", "img/wyvern.png", "img/slimeverde.png", "img/slimeazul.png", "img/zumbi.png", "img/olho.png", "img/abutre.png", "img/antlion.png", "img/vespa.png", "img/piranha.png", "img/tubarao.png", "img/comedor.png", "img/crimera.png", "img/lobisomem.png", "img/unicornio.png", "img/pixie.png", "img/verme.png", "img/salamandra.png", "img/morcego.png", "img/esqueleto.png", "img/mineiro.png", "img/mimico.png", "img/esqarmado.png", "img/caos.png", "img/ossos.png", "img/cranio.png", "img/paladino.png", "img/diabrete.png", "img/demonio.png", "img/vodu.png", "img/hellbat.png", "img/slimelava.png"];C.forEach((c,i)=>c.img=CI[i]);
+const pic=c=>`<img class="sp" src="${c.img}" alt="" loading="lazy">`;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cam="*",fase=-1;
+const strata=document.getElementById("strata"),tabs=document.getElementById("tabs"),busca=document.getElementById("busca");
+strata.innerHTML=L.map(([id,n,d,c,t])=>{const vs=C.filter(x=>x[0]==id).slice(0,7);
+ return `<button type="button" class="layer" data-c="${id}" style="--c:${c};--t:${t||"#fff"}"><span><b>${n}</b><small>${d}</small></span><span class="row">${vs.map(pic).join("")}</span></button>`}).join("");
+tabs.innerHTML=[["Todas",-1],["Pré-Hardmode",0],["Hardmode",1]].map(([n,v])=>`<button type="button" data-v="${v}">${n}</button>`).join("")+`<button type="button" data-all="1">Todas as camadas</button>`;
+function lista(){const q=busca.value.trim().toLowerCase();
+ strata.querySelectorAll(".layer").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c==cam));
+ tabs.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v==fase));
+ const nome=cam=="*"?"":" · "+L.find(l=>l[0]==cam)[1];
+ document.getElementById("titulo").textContent="Bestiário"+nome;
+ const R=C.filter(c=>(cam=="*"||c[0]==cam)&&(fase<0||c[2]==fase)&&(c[1]+c[6]+c[7]+c[8]).toLowerCase().includes(q));
+ document.getElementById("lista").innerHTML=R.map(c=>`<article class="card bix">${pic(c)}<div><span class="chip" style="--c:${c[2]?"#ff8ab0":"#8bd46a"}">${c[2]?"Hardmode":"Pré-Hardmode"}</span><h3>${esc(c[1])}</h3><p>${esc(c[7])}</p><p class="note" style="margin:4px 0 0">Onde: ${esc(c[6])}</p><p class="drop">Drop: ${esc(c[8])}</p></div></article>`).join("");
+ document.getElementById("vazio").hidden=R.length>0}
+strata.addEventListener("click",e=>{const b=e.target.closest(".layer");if(!b)return;cam=cam==b.dataset.c?"*":b.dataset.c;lista();document.getElementById("bestiario").scrollIntoView({behavior:"smooth"})});
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.all){cam="*"}else fase=+b.dataset.v;lista()});
+busca.addEventListener("input",lista);lista();
+}
+</script>
+</body>
+</html>

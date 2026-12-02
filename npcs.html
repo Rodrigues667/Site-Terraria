@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>NPCs de Terraria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE occasion: página de fã, aconchegante
+   IDEA a vila: cada morador tem sua casa
+   PICTURE uma rua de casinhas em blocos ao entardecer, com moradores na porta
+   COLOUR céu de fim de tarde #ff9a5a→#6a4cff, madeira #8a5a35, grama #4cbf3a, fundo #1d1a2b
+   TYPE Pixelify Sans + Nunito
+   LAYOUT título sobre o céu, vila embaixo; depois regras da casa com desenho ao lado; lista filtrável */
+:root{--bg:#1d1a2b;--bg2:#262238;--card:#302a46;--acc:#ffb35a;--sh:#8a3a1c}
+.hero{position:relative;background:linear-gradient(#5a46d6,#ff9a5a 75%);min-height:min(70svh,600px);overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;z-index:2}
+.hero .lead{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.house{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.fig{position:relative;min-height:300px;background:#141222;border:2px solid #000}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.req{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.req li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:var(--card);border:2px solid #000;padding:10px 12px}
+.req i{width:28px;height:28px;display:grid;place-items:center;background:var(--c);color:#111;font-style:normal;font-weight:800}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.npc{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px}
+.av{width:56px;height:64px;image-rendering:pixelated;object-fit:contain;background:rgba(0,0,0,.3);padding:4px}
+.npc b{font-size:17px;display:block}
+.npc .how{font-size:14px;color:var(--gold);margin-top:4px}
+.mood td:first-child{white-space:nowrap}
+@media(max-width:860px){.house{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap"><b><a href="./">Terraria</a></b><a href="./">Início</a><a href="npcs.html" aria-current="page">NPCs</a><a href="eventos.html">Eventos</a><a href="criaturas.html">Criaturas</a><a href="fargo.html">Fargo's Souls</a><a href="calamity.html">Calamity</a></div></nav>
+
+<header class="hero band">
+  <svg id="vila" aria-hidden="true"></svg>
+  <div class="wrap">
+    <h1>Os moradores</h1>
+    <p class="lead">Os NPCs (personagens não jogáveis) se mudam para o seu mundo quando você cumpre certas condições e tem uma casa livre. Eles vendem itens, curam, reforjam armas e deixam a cidade viva.</p>
+  </div>
+</header>
+
+<section class="band" id="casa"><div class="wrap house">
+  <div class="fig"><svg id="casaSvg" role="img" aria-label="Desenho de uma casa válida com porta, tocha, mesa, cadeira e paredes de fundo"></svg></div>
+  <div>
+    <h2>Como fazer uma casa válida</h2>
+    <p>Um NPC só se muda para um cômodo fechado que cumpra todas estas regras. Use o menu de <strong>Moradia</strong> (o ícone de casa no inventário) para testar o cômodo.</p>
+    <ul class="req">
+      <li><i style="--c:#9aa3b5">1</i><span><strong>Fechado</strong> por blocos e com <strong>paredes de fundo</strong> colocadas por você, sem buracos.</span></li>
+      <li><i style="--c:#c47a3a">2</i><span>Pelo menos uma <strong>entrada</strong>: porta, alçapão ou plataforma.</span></li>
+      <li><i style="--c:#ffd23f">3</i><span>Uma <strong>fonte de luz</strong>, como uma tocha.</span></li>
+      <li><i style="--c:#4cbf3a">4</i><span>Um <strong>móvel de conforto</strong> (cadeira, cama) e uma <strong>superfície plana</strong> (mesa, bancada).</span></li>
+      <li><i style="--c:#5a8cff">5</i><span>Tamanho: no mínimo 60 blocos de área interna e no máximo 750. Uma casa de 10 × 6 blocos por dentro é o padrão mais usado.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band alt" id="lista"><div class="wrap">
+  <h2>Todos os NPCs da cidade</h2>
+  <div class="ctrl">
+    <div class="tabs" id="tabs"></div>
+    <input class="search" id="busca" type="search" placeholder="Buscar NPC…" aria-label="Buscar NPC">
+  </div>
+  <div class="cards" id="npcs"></div>
+  <p class="empty" id="vazio" hidden>Nenhum NPC encontrado.</p>
+</div></section>
+
+<section class="band" id="felicidade"><div class="wrap two">
+  <div>
+    <h2>Felicidade e pilones</h2>
+    <p>Desde a versão 1.4, cada NPC tem um bioma e vizinhos de que gosta ou não gosta. NPCs felizes cobram <strong>preços menores</strong> e, quando há dois ou mais morando perto e felizes, vendem o <strong>Pilone</strong> do bioma.</p>
+    <p>Os pilones são teletransportadores: coloque um em cada bioma e viaje entre eles pelo mapa. NPCs também ficam infelizes quando a vila está lotada, então espalhe as casas.</p>
+  </div>
+  <div class="panel">
+    <h3>Exemplos de biomas preferidos</h3>
+    <div class="scroll"><table class="mood">
+      <thead><tr><th>NPC</th><th>Bioma favorito</th><th>Bioma que não gosta</th></tr></thead>
+      <tbody>
+        <tr><td>Guia</td><td>Floresta</td><td>Oceano</td></tr>
+        <tr><td>Enfermeira</td><td>Sagrado</td><td>Neve</td></tr>
+        <tr><td>Dríade</td><td>Selva</td><td>Deserto</td></tr>
+        <tr><td>Pescador</td><td>Oceano</td><td>Deserto</td></tr>
+        <tr><td>Mecânica</td><td>Neve</td><td>Subsolo</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" style="margin:10px 0 0">As preferências completas estão no próprio jogo: fale com o NPC e veja o que ele diz sobre a casa e os vizinhos.</p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic.<br><span style="font-size:12px;opacity:.75">Imagens: Terraria Wiki, Calamity Mod Wiki e Fargo's Mods Wiki. © Re-Logic e autores dos mods.</span></div>
+  <div><a href="./">Início</a> · <a href="eventos.html">Eventos</a> · <a href="criaturas.html">Criaturas</a> · <a href="https://terraria.wiki.gg/wiki/NPCs">Wiki: NPCs</a></div>
+</div></footer>
+
+<script>
+{
+const N=[
+ [0,"Guia","#b07a4a","Já está no mundo desde o início.","Mostra receitas de qualquer item que você mostrar a ele."],
+ [0,"Mercador","#7a8a9a","Ter 50 moedas de prata ou mais.","Vende tochas, cordas, picaretas e itens básicos."],
+ [0,"Enfermeira","#ff8ab0","Mercador na cidade e você com mais de 100 de vida máxima.","Cura você e remove efeitos negativos, cobrando moedas."],
+ [0,"Demolidor","#c4a05a","Ter um explosivo no inventário.","Vende bombas, dinamite e granadas."],
+ [0,"Dríade","#4cbf3a","Derrotar um chefe pré-Hardmode.","Vende sementes e pó purificador, e diz quanto do mundo está corrompido."],
+ [0,"Comerciante de Armas","#5a5f7a","Ter uma arma de fogo ou balas.","Vende armas, balas e o Minishark."],
+ [0,"Pintor","#e04848","Ter pelo menos 8 outros moradores.","Vende tintas, pincéis e quadros."],
+ [0,"Alfaiate","#9a5ad6","Derrotar o Esqueletron.","Vende roupas e itens de vaidade."],
+ [0,"Goblin Engenheiro","#5a9ad6","Derrotar o Exército Goblin e achá-lo amarrado nas cavernas.","Reforja itens e vende a Mochila Rocket."],
+ [0,"Mecânica","#e05a8a","Resgatá-la na Masmorra, depois do Esqueletron.","Vende fios, alavancas e ferramentas de fiação."],
+ [0,"Médico Bruxo","#7ab04a","Derrotar a Abelha Rainha.","Vende frascos de veneno e itens da Selva."],
+ [0,"Estilista","#ff6ad5","Encontrá-la presa em teias de aranha no subsolo.","Muda o cabelo do personagem."],
+ [0,"Pescador","#4aa0e0","Encontrá-lo dormindo na praia.","Dá missões diárias de pesca com recompensas."],
+ [0,"Comerciante de Tinturas","#d6a04a","Ter um ingrediente de tintura no inventário.","Vende tinturas e a Cuba de Tintura."],
+ [0,"Barman","#a0703a","Encontrá-lo no mundo depois de derrotar o Devorador de Mundos ou o Cérebro.","Inicia o evento do Velho Exército."],
+ [0,"Golfista","#5ad66a","Encontrá-lo no Deserto Subterrâneo.","Vende tacos e bolas de golfe."],
+ [0,"Zoóloga","#d6a07a","Preencher 10% do Bestiário.","Vende mascotes, licenças e itens de animais."],
+ [0,"Festeira","#ff5ad1","Chance de chegar com 14 moradores ou mais.","Vende confetes e itens de festa, e às vezes inicia uma Festa."],
+ [0,"Princesa","#ffc0e0","Chega quando a cidade já tem vários moradores (1.4.4).","Vende itens decorativos e de vaidade."],
+ [1,"Mago","#5a5ad6","Encontrá-lo amarrado nas cavernas no Hardmode.","Vende itens mágicos, como a bola de cristal."],
+ [1,"Coletor de Impostos","#5a5a5a","Purificar uma Alma Atormentada no Submundo jogando Pó de Purificação.","Recolhe impostos dos moradores para você."],
+ [1,"Trufa","#3a6bff","Ter uma casa num bioma de cogumelo brilhante na superfície.","Vende itens de cogumelo e a Autohammer."],
+ [1,"Pirata","#b04a3a","Derrotar a Invasão Pirata.","Vende canhões, papagaio e decorações."],
+ [1,"Steampunker","#d6904a","Derrotar um chefe mecânico.","Vende o Clentaminator, soluções e jetpack."],
+ [1,"Ciborgue","#8a9aaa","Derrotar a Plantera.","Vende foguetes e itens de tecnologia."],
+ [1,"Papai Noel","#e04848","Derrotar a Legião de Gelo, durante o Natal.","Vende decorações de Natal."],
+ [2,"Mercador Viajante","#c4a05a","Visita de vez em quando durante o dia.","Traz itens raros que mudam a cada visita."],
+ [2,"Mercador Esqueleto","#d6d6c0","Aparece às vezes no subsolo.","Vende itens raros, como o Magic Lantern."],
+ [2,"Velho","#9a8a7a","Fica na porta da Masmorra antes do Esqueletron.","Fale com ele à noite para invocar o Esqueletron."],
+ [3,"Gato, Cachorro e Coelho","#e0a05a","Usar a licença comprada da Zoóloga.","Moram na vila e podem ser acariciados."],
+ [3,"Slimes da cidade","#5ad6d6","Cumprir condições especiais de cada slime (1.4.4).","Vários slimes coloridos que moram nas casas."]];
+const T=[["Todos",-1],["Pré-Hardmode",0],["Hardmode",1],["Visitantes",2],["Mascotes",3]];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const IMG=["img/guia.png", "img/mercador.png", "img/enfermeira.png", "img/demolidor.png", "img/driade.png", "img/armas.png", "img/pintor.png", "img/alfaiate.png", "img/goblin.png", "img/mecanica.png", "img/bruxo.png", "img/estilista.png", "img/pescador.png", "img/tinturas.png", "img/barman.png", "img/golfista.png", "img/zoologa.png", "img/festeira.png", "img/princesa.png", "img/mago.png", "img/impostos.png", "img/trufa.png", "img/pirata.png", "img/steampunker.png", "img/ciborgue.png", "img/noel.png", "img/viajante.png", "img/esqmerc.png", "img/velho.png", "img/gato.png", "img/slimes.png"];
+const avOld=c=>`<svg class="av" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="2" y="1" width="4" height="3" fill="#f2c39a"/><rect x="2" y="1" width="4" height="1" fill="#5a3418"/><rect x="3" y="2" width="1" height="1" fill="#111"/><rect x="5" y="2" width="1" height="1" fill="#111"/><rect x="2" y="4" width="4" height="3" fill="${c}"/><rect x="1" y="4" width="1" height="2" fill="${c}"/><rect x="6" y="4" width="1" height="2" fill="${c}"/><rect x="2" y="7" width="1" height="1" fill="#222"/><rect x="5" y="7" width="1" height="1" fill="#222"/></svg>`;
+let cat=-1;
+const tabs=document.getElementById("tabs"),busca=document.getElementById("busca");
+tabs.innerHTML=T.map(([n,v])=>`<button type="button" data-v="${v}">${n}</button>`).join("");
+function show(){const q=busca.value.trim().toLowerCase();
+ tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==cat));
+ const L=N.map((n,i)=>(n.img=IMG[i],n)).filter(n=>(cat<0||n[0]==cat)&&(n[1]+n[3]+n[4]).toLowerCase().includes(q));
+ document.getElementById("npcs").innerHTML=L.map(x=>{const [p,n,c,h,d]=x;return `<article class="card npc"><img class="av" src="${x.img}" alt="" loading="lazy"><div><b>${esc(n)}</b><p>${esc(d)}</p><p class="how">Como chega: ${esc(h)}</p></div></article>`}).join("");
+ document.getElementById("vazio").hidden=L.length>0}
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b){cat=+b.dataset.v;show()}});
+busca.addEventListener("input",show);show();
+
+const v=document.getElementById("vila");
+function vila(){const W=v.clientWidth,H=v.clientHeight;if(!W)return;const B=W<600?10:14,g=H-B*3;let o="",x=12345;
+ const r=()=>(x=x*16807%2147483647)/2147483647;
+ for(let i=0;i<W/B;i++)o+=`<rect x="${i*B}" y="${g}" width="${B}" height="${B}" fill="#4cbf3a"/><rect x="${i*B}" y="${g+B}" width="${B}" height="${B*2}" fill="#8a5a35"/>`;
+ const cols=["#c47a3a","#9aa3b5","#b0503a","#8a5a35","#d6b070"],hw=B*9;let px=W<700?W*.02:W*.35;
+ for(let k=0;px+hw<W;k++){const hh=B*(6+Math.floor(r()*3)),y=g-hh,c=cols[k%5];
+  o+=`<rect x="${px}" y="${y}" width="${hw}" height="${hh}" fill="#3a2a1e"/><rect x="${px}" y="${y}" width="${hw}" height="${B}" fill="${c}"/><rect x="${px}" y="${y}" width="${B}" height="${hh}" fill="${c}"/><rect x="${px+hw-B}" y="${y}" width="${B}" height="${hh}" fill="${c}"/>`;
+  o+=`<path d="M${px-B} ${y} L${px+hw/2} ${y-B*3} L${px+hw+B} ${y}Z" fill="#7a2a2a"/>`;
+  o+=`<rect x="${px+B*2}" y="${y+B*2}" width="${B*2}" height="${B*2}" fill="#ffd77a"/><rect x="${px+hw-B*2}" y="${g-B*3}" width="${B}" height="${B*3}" fill="#6b4227"/>`;
+  const sp=["guia","mercador","enfermeira","driade","mago","pescador","pirata","festeira"][k%8];
+  o+=`<image href="img/${sp}.png" x="${px+B*4.3}" y="${g-B*4.2}" width="${B*3}" height="${B*4.2}" style="image-rendering:pixelated" preserveAspectRatio="xMidYMax meet"/>`;
+  px+=hw+B*3}
+ v.innerHTML=o}
+const ro1=new ResizeObserver(vila);ro1.observe(v);
+
+const cs=document.getElementById("casaSvg");
+function casa(){const W=cs.clientWidth,H=cs.clientHeight;if(!W)return;
+ const B=Math.floor(Math.min(W/16,H/11)),ox=(W-B*12)/2,oy=(H-B*8)/2-B*.3;let o="";
+ const R=(x,y,w,h,f)=>`<rect x="${ox+x*B}" y="${oy+y*B}" width="${w*B}" height="${h*B}" fill="${f}"/>`;
+ o+=R(1,1,10,6,"#4a3626");
+ for(let i=1;i<11;i++)for(let j=1;j<7;j++)if((i+j)%2)o+=R(i,j,1,1,"#56402e");
+ o+=R(0,0,12,1,"#9aa3b5")+R(0,7,12,1,"#9aa3b5")+R(0,0,1,4,"#9aa3b5")+R(11,0,1,8,"#9aa3b5");
+ o+=R(0,4,1,3,"#c47a3a")+R(0.2,4.2,.6,2.6,"#8a5a35");
+ o+=R(5,2,.4,1,"#8a5a35")+R(4.9,1.5,.6,.6,"#ffd23f");
+ o+=R(7,5,3,.5,"#c47a3a")+R(7.2,5.5,.4,1.5,"#8a5a35")+R(9.4,5.5,.4,1.5,"#8a5a35");
+ o+=R(5,5.5,.4,1.5,"#4cbf3a")+R(5,4.5,.4,1,"#4cbf3a")+R(5,5.5,1.3,.4,"#4cbf3a")+R(6,5.9,.3,1.1,"#4cbf3a");
+ const lab=(x,y,t,c)=>`<text x="${ox+x*B}" y="${oy+y*B}" fill="${c}" font-size="14" font-family="Nunito" font-weight="800" paint-order="stroke" stroke="#141222" stroke-width="4">${t}</text>`;
+ o+=lab(5.8,2.1,"3 tocha","#ffd23f")+lab(0.2,9,"2 porta","#c47a3a")+lab(7,4.6,"4 mesa","#4cbf3a")+lab(3,4.4,"4 cadeira","#4cbf3a")+lab(2.5,-0.4,"1 blocos e paredes","#cfd6e6");
+ cs.innerHTML=o}
+const ro2=new ResizeObserver(casa);ro2.observe(cs);
+}
+</script>
+</body>
+</html>
