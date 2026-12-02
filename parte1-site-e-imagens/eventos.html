@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Eventos de Terraria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE occasion: página de fã, noturna e dramática
+   IDEA o céu avisa: cada evento muda a cor do céu e da lua
+   PICTURE um céu noturno em blocos com a lua grande, que muda de cor ao escolher o evento
+   COLOUR noite #0f1330, lua por evento, acento #7ee0ff
+   TYPE Pixelify Sans + Nunito
+   LAYOUT céu à esquerda e ficha do evento à direita no laptop; no celular céu em cima, ficha embaixo */
+:root{--bg:#0f1330;--bg2:#161b40;--card:#1f2652;--acc:#7ee0ff;--sh:#2a3a8a}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start;margin-top:20px}
+.sky{position:relative;min-height:380px;border:2px solid #000;overflow:hidden;transition:background .6s}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pick button{font:600 14px Nunito;background:var(--card);color:#fff;border:2px solid #000;padding:8px 12px;min-height:40px;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--acc);color:#111}
+.ficha h3{font-size:30px;margin-bottom:6px}
+.ficha dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 0;font-size:15px}
+.ficha dt{font-weight:800;color:var(--gold);white-space:nowrap}
+.ficha dd{margin:0}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.ev h3{display:flex;gap:8px;align-items:center}
+.ev i{width:14px;height:14px;flex:none;background:var(--c);border:2px solid #000}
+.ev .q{font-size:14px;color:var(--acc);margin-top:6px}
+.year{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-top:16px}
+.year div{background:var(--card);border:2px solid #000;padding:8px 2px;text-align:center;font-size:13px;font-weight:800}
+.year .hal{background:#ff8a1f;color:#111}
+.year .nat{background:#e04848}
+.year .half{background:linear-gradient(90deg,var(--card) 30%,#ff8a1f 30%);color:#111}
+.year .halfx{background:linear-gradient(90deg,var(--card) 45%,#e04848 45%)}
+.leg{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-size:14px}
+.leg span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;background:var(--c);vertical-align:-1px}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.sky{min-height:300px}}
+@media(max-width:600px){.year{grid-template-columns:repeat(6,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap"><b><a href="./">Terraria</a></b><a href="./">Início</a><a href="npcs.html">NPCs</a><a href="eventos.html" aria-current="page">Eventos</a><a href="criaturas.html">Criaturas</a><a href="fargo.html">Fargo's Souls</a><a href="calamity.html">Calamity</a></div></nav>
+
+<header class="band" style="padding-bottom:24px"><div class="wrap">
+  <h1>Eventos</h1>
+  <p class="lead">Invasões, luas amaldiçoadas, tempestades e festas. Os eventos mudam o mundo por algumas horas e trazem inimigos e itens que não aparecem em nenhum outro momento. Escolha um para ver o céu mudar.</p>
+  <div class="top">
+    <div>
+      <div class="sky" id="sky"><svg id="skySvg" aria-hidden="true"></svg></div>
+      <div class="pick" id="pick"></div>
+    </div>
+    <div class="panel ficha" id="ficha" aria-live="polite"></div>
+  </div>
+</div></header>
+
+<section class="band alt"><div class="wrap">
+  <h2>Todos os eventos</h2>
+  <div class="ctrl"><div class="tabs" id="tabs"></div><input class="search" id="busca" type="search" placeholder="Buscar evento…" aria-label="Buscar evento"></div>
+  <div class="cards" id="lista"></div>
+  <p class="empty" id="vazio" hidden>Nenhum evento encontrado.</p>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Luas de ondas</h2>
+    <p>A Lua de Abóbora e a Lua de Gelo são eventos de pontuação: cada inimigo derrotado soma pontos, e ao completar a barra começa a próxima onda, com inimigos e chefes mais fortes. A noite acaba às 4h30 da manhã, então o desafio é chegar o mais longe possível.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Evento</th><th>Ondas</th><th>Chefes</th><th>Item que invoca</th></tr></thead>
+      <tbody>
+        <tr><td>Lua de Abóbora</td><td>15</td><td>Mourning Wood, Pumpking</td><td>Medalhão de Abóbora</td></tr>
+        <tr><td>Lua de Gelo</td><td>20</td><td>Everscream, Santa-NK1, Rainha do Gelo</td><td>Presente Travesso</td></tr>
+        <tr><td>Velho Exército</td><td>3 níveis</td><td>Dark Mage, Ogre, Betsy</td><td>Cristal de Etérnia</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="panel">
+    <h3>Eventos de temporada</h3>
+    <p style="margin-bottom:0">O jogo segue o relógio do seu computador. Em certas épocas do ano, inimigos usam fantasias e alguns itens só caem nesse período.</p>
+    <div class="year" id="year"></div>
+    <div class="leg"><span style="--c:#ff8a1f">Halloween: 10 de out. a 1º de nov.</span><span style="--c:#e04848">Natal: 15 a 31 de dez.</span></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic.<br><span style="font-size:12px;opacity:.75">Imagens: Terraria Wiki. © Re-Logic.</span></div>
+  <div><a href="./">Início</a> · <a href="npcs.html">NPCs</a> · <a href="criaturas.html">Criaturas</a> · <a href="https://terraria.wiki.gg/wiki/Events">Wiki: Eventos</a></div>
+</div></footer>
+
+<script>
+{
+/* [fase 0=pré 1=hard, tipo, nome, cor do céu topo, base, lua, como começa, o que acontece, destaque] */
+const E=[
+ [0,"Céu","Lua de Sangue","#3a0610","#8a1020","#ff3030","Aleatório à noite, ou usando a Lágrima Sangrenta.","Zumbis e olhos ficam mais fortes, a água fica vermelha e monstros abrem portas.","Pescar na Lua de Sangue traz criaturas e minichefes exclusivos."],
+ [0,"Invasão","Exército Goblin","#1a1d3a","#3a3060","#f4f0d0","Aleatório depois de destruir um Orbe de Sombra ou Coração de Carmim, ou com o Estandarte de Batalha Goblin.","Ondas de goblins atacam a sua cidade vindo das bordas do mapa.","Libera o Goblin Engenheiro e dropa a Bola Espinhosa e o Arpão."],
+ [0,"Clima","Chuva de Slimes","#2a3a7a","#5a8ad6","#7ae07a","Aleatório durante o dia.","Slimes caem do céu. Derrotando 150 (ou 75 depois da primeira vez), o Rei Slime aparece.","Ótimo para juntar gel e tentar o Rei Slime cedo."],
+ [0,"Céu","Chuva de Meteoros","#0a0d24","#1a2050","#f4f0d0","Pode acontecer à noite depois de destruir um Orbe ou Coração.","Um meteorito cai em algum lugar do mapa, cheio de minério de meteorito.","Com ele você faz a armadura de Meteoro e a Arma Espacial."],
+ [0,"Invasão","Velho Exército","#1a1240","#5a2a8a","#c07aff","Compre o Cristal de Etérnia e o suporte com o Barman e ative.","Defenda o cristal de ondas de inimigos usando sentinelas especiais.","Dá Medalhas do Defensor para comprar armas e sentinelas."],
+ [0,"Clima","Tempestade de Areia","#5a4020","#c49a4a","#f4e0b0","Aleatório no Deserto com vento forte.","A visão fica ruim e aparecem elementais de areia e espíritos.","Os inimigos dropam itens para armas do Deserto."],
+ [0,"Clima","Chuva e Tempestade","#20283a","#4a5a70","#c0c8d6","Aleatório.","Zumbis com guarda-chuva, slimes flutuantes e peixes melhores.","Pescar na chuva aumenta a sorte de pesca."],
+ [0,"Celebração","Festa","#3a1a5a","#d64a9a","#ffd23f","Aleatório quando a Festeira e outros moradores estão na cidade.","Balões, confetes e NPCs com chapéus de festa.","Compre itens de festa e jogue confete à vontade."],
+ [0,"Celebração","Noite das Lanternas","#1a1a3a","#5a3a2a","#ffb35a","Aleatório, com mais chance depois de derrotar certos chefes do Hardmode.","Lanternas flutuam até o céu durante toda a noite.","Aumenta a sorte dos jogadores durante a noite."],
+ [1,"Invasão","Legião de Gelo","#2a3a5a","#7aa0c8","#e8f4ff","Usar o Globo de Neve, no Hardmode.","Bonecos de neve armados invadem a cidade.","Libera o Papai Noel durante o Natal."],
+ [1,"Invasão","Invasão Pirata","#1a2a3a","#2a5a7a","#f4f0d0","Aleatório no Hardmode ou com o Mapa Pirata.","Piratas atacam e, no fim, chega o Holandês Voador.","Libera o NPC Pirata e dropa itens como a Moeda da Sorte, o Cartão de Desconto e a Coin Gun."],
+ [1,"Céu","Eclipse Solar","#1a0a0a","#3a2a10","#000000","Aleatório de dia depois de derrotar um chefe mecânico.","O sol escurece e monstros de filmes de terror aparecem: Frankenstein, Ceifador, Mothron.","Mothron (depois de Plantera) dropa as asas e itens raros."],
+ [1,"Céu","Lua de Abóbora","#2a1206","#8a3a10","#ff8a1f","Usar o Medalhão de Abóbora à noite, depois da Plantera.","15 ondas de criaturas de Halloween com os chefes Mourning Wood e Pumpking.","Armas como o Horseman's Blade e o Raven Staff."],
+ [1,"Céu","Lua de Gelo","#0a1a2a","#3a6a8a","#c8f0ff","Usar o Presente Travesso à noite, depois da Plantera.","20 ondas de criaturas de Natal com Everscream, Santa-NK1 e a Rainha do Gelo.","Armas como a Razorpine e o North Pole."],
+ [1,"Invasão","Invasão Marciana","#0a1a1a","#1a4a3a","#7affb0","Depois do Golem, uma Sonda Marciana encontra você e foge.","Discos voadores e soldados marcianos com armas a laser.","O Disco Marciano dropa a montaria UFO e armas de laser."],
+ [1,"Céu","Eventos Lunares","#0a0614","#3a1a5a","#7ee0ff","Derrotar o Cultista Lunático na porta da Masmorra.","Surgem 4 Pilares Celestiais: Solar, Vortex, Nebula e Stardust. Derrote os guardiões de cada um para quebrar o escudo.","Cada pilar dropa fragmentos. Depois dos quatro, chega o Senhor da Lua."]];
+const EI=["img/ev-sangue.png", "img/ev-goblin.png", "img/ev-slime.png", "img/ev-meteoro.png", "img/ev-velho.png", "img/ev-areia.png", "img/ev-chuva.png", "img/ev-festa.png", "", "img/ev-gelo.png", "img/ev-pirata.png", "img/ev-eclipse.png", "img/ev-abobora.png", "img/ev-lua-gelo.png", "img/ev-marciano.png", "img/ev-lunar.png"];
+const TIP={"Invasão":"#ff6a5a","Céu":"#c07aff","Clima":"#7ee0ff","Celebração":"#ffd23f"};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sky=document.getElementById("sky"),svg=document.getElementById("skySvg"),pick=document.getElementById("pick"),ficha=document.getElementById("ficha");
+const destaque=[0,1,11,12,13,15];let atual=0;
+pick.innerHTML=destaque.map(i=>`<button type="button" data-i="${i}">${E[i][2]}</button>`).join("");
+function desenha(){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const e=E[atual],B=W<500?10:14;let x=99,o="";
+ const r=()=>(x=x*16807%2147483647)/2147483647;
+ for(let i=0;i<60;i++)o+=`<rect x="${(r()*W)|0}" y="${(r()*H*.6)|0}" width="2" height="2" fill="#fff" opacity="${.3+r()*.6}"/>`;
+ const mx=W*.68,my=H*.3,mr=Math.min(W,H)*.17;
+ o+=`<circle cx="${mx}" cy="${my}" r="${mr*1.6}" fill="${e[5]}" opacity=".18"/><circle cx="${mx}" cy="${my}" r="${mr}" fill="${e[5]}" ${e[5]=="#000000"?'stroke="#ffd23f" stroke-width="6"':""}/>`;
+ if(e[5]!="#000000")o+=`<circle cx="${mx-mr*.3}" cy="${my-mr*.2}" r="${mr*.18}" fill="#000" opacity=".12"/><circle cx="${mx+mr*.35}" cy="${my+mr*.3}" r="${mr*.12}" fill="#000" opacity=".12"/>`;
+ let y=H*.78;for(let c=0;c*B<W;c++){y+=(r()-.5)*B*1.4;y=Math.max(H*.7,Math.min(H*.85,y));const t=Math.round(y/B)*B;
+  o+=`<rect x="${c*B}" y="${t}" width="${B}" height="${H-t}" fill="#000" opacity=".85"/>`;
+  if(c%11==4)o+=`<rect x="${c*B}" y="${t-B*4}" width="${B}" height="${B*4}" fill="#000" opacity=".85"/><rect x="${c*B-B}" y="${t-B*6}" width="${B*3}" height="${B*2.5}" fill="#000" opacity=".85"/>`}
+ const im=EI[atual];if(im){const ih=Math.min(H*.3,130),iw=Math.min(W*.34,ih*1.8);o+=`<image href="${im}" x="${W*.08}" y="${H*.84-ih}" width="${iw}" height="${ih}" preserveAspectRatio="xMidYMax meet" style="image-rendering:pixelated"/>`}
+ svg.innerHTML=o}
+function escolhe(i){atual=i;const e=E[i];
+ sky.style.background=`linear-gradient(${e[3]},${e[4]})`;
+ pick.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.i==i));
+ ficha.innerHTML=`<span class="chip" style="--c:${TIP[e[1]]}">${e[1]}</span><span class="chip" style="--c:${e[0]?"#ff8ab0":"#8bd46a"}">${e[0]?"Hardmode":"Pré-Hardmode"}</span><h3>${e[2]}</h3>${EI[i]?`<img src="${EI[i]}" alt="" style="float:right;width:96px;height:96px;margin:0 0 8px 12px;image-rendering:pixelated;object-fit:contain">`:""}<p>${e[7]}</p><dl><dt>Como começa</dt><dd>${e[6]}</dd><dt>Vale a pena</dt><dd>${e[8]}</dd></dl>`;
+ desenha()}
+pick.addEventListener("click",ev=>{const b=ev.target.closest("button");if(b)escolhe(+b.dataset.i)});
+const ro=new ResizeObserver(desenha);ro.observe(svg);escolhe(0);
+
+const T=[["Todos","*"],["Pré-Hardmode",0],["Hardmode",1],["Invasão","Invasão"],["Céu","Céu"],["Clima","Clima"],["Celebração","Celebração"]];
+let f="*";const tabs=document.getElementById("tabs"),busca=document.getElementById("busca");
+tabs.innerHTML=T.map(([n,v])=>`<button type="button" data-v="${v}">${n}</button>`).join("");
+function lista(){const q=busca.value.trim().toLowerCase();
+ tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==String(f)));
+ const L=E.map((e,i)=>[e,i]).filter(([e])=>(f=="*"||e[0]===f||e[1]===f)&&(e[2]+e[6]+e[7]).toLowerCase().includes(q));
+ document.getElementById("lista").innerHTML=L.map(([e,i])=>`<article class="card ev">${EI[i]?`<img src="${EI[i]}" alt="" loading="lazy" style="float:right;width:72px;height:72px;margin:0 0 6px 10px;image-rendering:pixelated;object-fit:contain">`:""}<span class="chip" style="--c:${TIP[e[1]]}">${e[1]}</span><span class="chip" style="--c:${e[0]?"#ff8ab0":"#8bd46a"}">${e[0]?"Hardmode":"Pré-Hardmode"}</span><h3><i style="--c:${e[5]=="#000000"?"#222":e[5]}"></i>${esc(e[2])}</h3><p>${esc(e[7])}</p><p class="q">${esc(e[6])}</p></article>`).join("");
+ document.getElementById("vazio").hidden=L.length>0}
+tabs.addEventListener("click",ev=>{const b=ev.target.closest("button");if(b){const v=b.dataset.v;f=v=="0"?0:v=="1"?1:v;lista()}});
+busca.addEventListener("input",lista);lista();
+
+const M=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+document.getElementById("year").innerHTML=M.map((m,i)=>`<div class="${i==9?"half":i==11?"halfx":""}">${m}</div>`).join("");
+}
+</script>
+</body>
+</html>
