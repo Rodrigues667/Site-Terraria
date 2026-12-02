@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Pesca em Terraria</title>
+<meta name="description" content="Pesca em Terraria: calculadora de poder de pesca, varas, iscas, caixas e as 41 missões do Pescador.">
+<meta property="og:title" content="Pesca em Terraria">
+<meta property="og:description" content="Pesca em Terraria: calculadora de poder de pesca, varas, iscas, caixas e as 41 missões do Pescador.">
+<meta property="og:image" content="thumb.png">
+<link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="comum.css">
@@ -93,6 +98,14 @@
   </div>
 </div></section>
 
+<section class="band" id="missoes"><div class="wrap">
+  <h2>Missões do Pescador</h2>
+  <p>Os 41 peixes que o Pescador pode pedir e onde pescar cada um. Ele pede um por dia, e o pedido muda às 4h30 da manhã.</p>
+  <div class="ctrl" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center"><div class="tabs" id="qtabs"></div><input class="search" id="qbusca" type="search" placeholder="Buscar peixe ou bioma…" aria-label="Buscar peixe de missão"></div>
+  <div class="scroll"><table class="stack qt"><thead><tr><th>Peixe</th><th>Altura</th><th>Bioma</th></tr></thead><tbody id="qlist"></tbody></table></div>
+  <p class="note" style="margin-top:10px">Nomes dos peixes no original em inglês, como aparecem na wiki. Dados: Terraria Wiki.</p>
+</div></section>
+
 <footer class="band"><div class="wrap">
   <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic.<br><span style="font-size:12px;opacity:.75">Imagens: Terraria Wiki. © Re-Logic.</span></div>
   <div><a href="npcs.html">NPCs</a> · <a href="https://terraria.wiki.gg/wiki/Fishing">Wiki: Pesca</a></div>
@@ -100,7 +113,7 @@
 
 <script>
 {
-const V=[["p-wood","Vara de Madeira",5,"Feita com madeira na bancada."],["p-reinforced","Vara Reforçada",10,"Vendida pelo Mercador."],["p-fisherofsouls","Fisher of Souls",20,"Feita com Minério Demoníaco."],["p-fleshcatcher","Fleshcatcher",20,"Feita com Carmesita."],["p-hotline","Anzol Hotline",45,"Recompensa do Pescador. Pesca na lava."],["p-golden","Vara Dourada",50,"Recompensa rara do Pescador. A melhor vara."]];
+const V=[["p-wood","Vara de Madeira",5,"Feita com madeira na bancada."],["p-reinforced","Vara Reforçada",15,"Vendida pelo Mercador."],["p-fisherofsouls","Fisher of Souls",20,"Feita com Minério Demoníaco."],["p-fleshcatcher","Fleshcatcher",22,"Feita com Carmesita."],["p-hotline","Anzol Hotline",45,"Recompensa do Pescador. Pesca na lava."],["p-golden","Vara Dourada",50,"Recompensa rara do Pescador. A melhor vara."]];
 const I=[["p-masterbait","Isca Mestra",50,"Recompensa do Pescador e caixas."],["p-truffleworm","Minhoca Trufa",0,"Rara, no bioma de cogumelo. Serve só para invocar o Duque."]];
 const IS=[["","Minhoca",25],["","Isca de Aprendiz",15],["","Isca de Viajante",30],["","Isca Mestra",50],["","Minhoca Dourada",50]];
 const X=[["pot","Poção de Pesca",15],["hat","Chapéu do Pescador",5],["vest","Colete do Pescador",5],["pants","Calças do Pescador",5],["ear","Brinco do Pescador / Bolsa de Pesca",10]];
@@ -136,6 +149,14 @@ function draw(){const W=s.clientWidth,H=s.clientHeight;if(!W)return;const B=W<50
  s.innerHTML=o}
 const ro=new ResizeObserver(draw);ro.observe(s);calc();
 }
+
+{const Q=[["Amanita Fungifin", "img/q-amanitafungifin.png", "Qualquer", "Cogumelo Brilhante", false], ["Angelfish", "img/q-angelfish.png", "Céu", "Floresta (bioma puro) (depois de derrotar qualquer chefe)", false], ["Batfish", "img/q-batfish.png", "Subsolo e abaixo", "Floresta (bioma puro)", false], ["Bloody Manowar", "img/q-bloodymanowar.png", "Qualquer", "Carmim", false], ["Bonefish", "img/q-bonefish.png", "Subsolo e abaixo", "Floresta (bioma puro)", false], ["Bumblebee Tuna", "img/q-bumblebeetuna.png", "Qualquer", "Qualquer um, pescando no mel", false], ["Bunnyfish", "img/q-bunnyfish.png", "Superfície", "Floresta", false], ["Cap'n Tunabeard", "img/q-capntunabeard.png", "Céu, Superfície", "Oceano (Hardmode)", true], ["Catfish", "img/q-catfish.png", "Superfície", "Selva", false], ["Cloudfish", "img/q-cloudfish.png", "Céu", "Floresta (bioma puro) (depois de derrotar qualquer chefe)", false], ["Clownfish", "img/q-clownfish.png", "Céu, Superfície", "Oceano", false], ["Cursedfish", "img/q-cursedfish.png", "Qualquer", "Corrupção (Hardmode)", true], ["Demonic Hellfish", "img/q-demonichellfish.png", "Cavernasas e abaixo", "Floresta (bioma puro)", false], ["Derpfish", "img/q-derpfish.png", "Superfície", "Selva (Hardmode)", true], ["Dirtfish", "img/q-dirtfish.png", "Superfície, Subsolo", "Floresta (bioma puro)", false], ["Dynamite Fish", "img/q-dynamitefish.png", "Superfície", "Floresta (bioma puro)", false], ["Eater of Plankton", "img/q-eaterofplankton.png", "Qualquer", "Corrupção", false], ["Fallen Starfish", "img/q-fallenstarfish.png", "Céu, Superfície", "Floresta (bioma puro)", false], ["Fishotron", "img/q-fishotron.png", "Cavernasas e abaixo", "Floresta (bioma puro)", false], ["Fishron", "img/q-fishron.png", "Subsolo e abaixo", "Gelo (Hardmode)", true], ["Guide Voodoo Fish", "img/q-guidevoodoofish.png", "Cavernasas e abaixo", "Floresta (bioma puro)", false], ["Harpyfish", "img/q-harpyfish.png", "Céu, Superfície", "Floresta (bioma puro)", false], ["Hungerfish", "img/q-hungerfish.png", "Cavernasas e abaixo", "Floresta (bioma puro) (Hardmode)", true], ["Ichorfish", "img/q-ichorfish.png", "Qualquer", "Carmim (Hardmode)", true], ["Infected Scabbardfish", "img/q-infectedscabbardfish.png", "Qualquer", "Corrupção", false], ["Jewelfish", "img/q-jewelfish.png", "Subsolo e abaixo", "Floresta (bioma puro)", false], ["Mirage Fish", "img/q-miragefish.png", "Subsolo, Cavernas", "Sagrado (Hardmode)", true], ["Mudfish", "img/q-mudfish.png", "Qualquer", "Selva", false], ["Mutant Flinxfin", "img/q-mutantflinxfin.png", "Subsolo e abaixo", "Gelo", false], ["Pengfish", "img/q-pengfish.png", "Céu, Superfície", "Neve", false], ["Pixiefish", "img/q-pixiefish.png", "Céu, Superfície", "Sagrado (Hardmode)", true], ["Scarab Fish", "img/q-scarabfish.png", "Qualquer", "Deserto", false], ["Scorpio Fish", "img/q-scorpiofish.png", "Qualquer", "Deserto", false], ["Slimefish", "img/q-slimefish.png", "Superfície", "Floresta", false], ["Spiderfish", "img/q-spiderfish.png", "Subsolo e abaixo", "Floresta (bioma puro)", false], ["The Fish of Cthulhu", "img/q-thefishofcthulhu.png", "Céu, Superfície", "Floresta (bioma puro)", false], ["Tropical Barracuda", "img/q-tropicalbarracuda.png", "Superfície", "Selva", false], ["Tundra Trout", "img/q-tundratrout.png", "Superfície", "Neve", false], ["Unicorn Fish", "img/q-unicornfish.png", "Qualquer", "Sagrado (Hardmode)", true], ["Wyverntail", "img/q-wyverntail.png", "Céu", "Floresta (bioma puro) (Hardmode)", true], ["Zombie Fish", "img/q-zombiefish.png", "Superfície", "Floresta", false]];const qt=document.getElementById("qtabs"),qb=document.getElementById("qbusca");let qf="*";
+ const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+ qt.innerHTML=[["Todos","*"],["Pré-Hardmode","0"],["Hardmode","1"]].map(([n,v])=>`<button type="button" data-v="${v}">${n}</button>`).join("");
+ function qr(){const t=norm(qb.value.trim());qt.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==qf));
+  const L=Q.filter(x=>(qf=="*"||(qf=="1")==x[4])&&norm(x.join(" ")).includes(t));
+  document.getElementById("qlist").innerHTML=L.length?L.map(x=>`<tr><td data-l="Peixe"><img src="${x[1]}" alt="" loading="lazy" style="width:32px;height:32px;object-fit:contain;image-rendering:pixelated;vertical-align:middle;margin-right:8px">${x[0]}</td><td data-l="Altura">${x[2]}</td><td data-l="Bioma">${x[3]}</td></tr>`).join(""):`<tr><td colspan="3" class="empty">Nenhum peixe encontrado.</td></tr>`}
+ qt.addEventListener("click",e=>{const b=e.target.closest("button");if(b){qf=b.dataset.v;qr()}});qb.addEventListener("input",qr);qr();}
 </script>
 <script src="menu.js"></script>
 </body>

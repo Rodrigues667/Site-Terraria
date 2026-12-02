@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Poções e buffs</title>
+<meta name="description" content="Poções de Terraria: receitas, efeitos, ervas e uma lista de compras de ingredientes.">
+<meta property="og:title" content="Poções e buffs">
+<meta property="og:description" content="Poções de Terraria: receitas, efeitos, ervas e uma lista de compras de ingredientes.">
+<meta property="og:image" content="thumb.png">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE everyday: bancada de alquimista
+   IDEA a mesa de alquimia: prateleira de frascos e uma lista de compras de ingredientes
+   PICTURE a prateleira com os frascos do "kit antes do chefe" acesos; clicar adiciona à lista
+   COLOUR roxo alquímico #170f22, madeira #5a3a22, vidro #7ee0ff, acento verde #8bd46a
+   TYPE Pixelify Sans + Nunito
+   LAYOUT prateleira + lista de compras lado a lado; depois o catálogo filtrável e as ervas */
+:root{--bg:#170f22;--bg2:#1f142e;--card:#2a1c3d;--acc:#8bd46a;--sh:#5a1a8a}
+.lab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;margin-top:22px}
+.shelf{background:linear-gradient(#24183a,#1a1128);border:3px solid #000;padding:16px 16px 0}
+.shelf .row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;padding-bottom:10px;border-bottom:12px solid #5a3a22;margin-bottom:16px;box-shadow:0 2px 0 #000}
+.fl{position:relative;width:62px;height:70px;display:grid;place-items:end center;background:none;border:0;cursor:pointer;padding:0}
+.fl img{width:44px;height:52px;object-fit:contain;image-rendering:pixelated;transition:transform .15s}
+.fl:hover img{transform:translateY(-4px)}
+.fl b{position:absolute;top:0;right:2px;background:var(--acc);color:#111;font-size:12px;min-width:20px;padding:0 4px;border:2px solid #000}
+.list{background:#0f0a18;border:3px solid #000;padding:16px}
+.list h3{margin-bottom:6px}
+.list ul{list-style:none;padding:0;margin:8px 0;display:grid;gap:4px}
+.list li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:4px 0}
+.list li b{color:var(--gold);white-space:nowrap}
+.sel{display:grid;gap:6px;margin:8px 0}
+.sel div{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--card);border:2px solid #000;padding:6px 8px}
+.sel img{width:28px;height:32px;object-fit:contain;image-rendering:pixelated}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:32px;height:32px;font:800 16px Nunito;background:#3a2a52;color:#fff;border:2px solid #000;cursor:pointer}
+.qty span{min-width:26px;text-align:center;font-weight:800}
+.small{font:600 14px Nunito;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:32px;padding:0}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.pots{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.pot{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;background:var(--card);border:2px solid #000;padding:12px;box-shadow:inset 0 0 0 2px var(--line)}
+.pot img{width:44px;height:52px;object-fit:contain;image-rendering:pixelated}
+.pot b{display:block;font-size:16px}.pot .ef{font-size:15px;color:var(--acc);margin:2px 0}
+.pot .rec{font-size:13px;color:var(--soft)}
+.pot button{font:700 13px Nunito;background:#3a2a52;color:#fff;border:2px solid #000;padding:5px 10px;margin-top:6px;cursor:pointer;min-height:34px}
+.herbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:14px}
+.herb{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border:2px solid #000;padding:10px 12px}
+.herb img{width:36px;height:36px;object-fit:contain;image-rendering:pixelated}
+.herb span{font-size:14px;color:var(--soft)}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div id="menu"></div>
+
+<header class="band"><div class="wrap">
+  <h1>Poções</h1>
+  <p class="lead">Poções dão buffs que decidem lutas difíceis. Todas são feitas numa <strong>Garrafa</strong> colocada sobre uma mesa; a <strong>Mesa de Alquimia</strong> da Masmorra às vezes economiza ingredientes. Clique nos frascos para montar sua lista de compras.</p>
+  <div class="lab">
+    <div class="shelf">
+      <h3 style="margin-bottom:10px">Kit antes de um chefe</h3>
+      <div class="row" id="kit"></div>
+      <p class="note" style="margin:-6px 0 14px">Some também uma poção da sua classe (Arqueiro, Poder Mágico ou Invocação), comida para o buff "Bem Alimentado", uma fogueira e uma lanterna de coração perto da arena.</p>
+    </div>
+    <aside class="list" aria-live="polite">
+      <h3>Lista de compras</h3>
+      <div class="sel" id="sel"></div>
+      <div id="tot"></div>
+      <button type="button" class="small" id="limpar">Limpar lista</button>
+    </aside>
+  </div>
+</div></header>
+
+<section class="band alt"><div class="wrap">
+  <h2>Todas as poções</h2>
+  <div class="ctrl"><div class="tabs" id="tabs"></div><input class="search" id="busca" type="search" placeholder="Buscar poção ou ingrediente…" aria-label="Buscar poção"></div>
+  <div class="pots" id="pots"></div>
+  <p class="empty" id="vazio" hidden>Nenhuma poção encontrada.</p>
+  <p class="note" style="margin-top:14px">Receitas da versão atual do jogo. Peixes ficam com o nome original em inglês para facilitar a busca na wiki.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Ervas</h2>
+  <p>As sete ervas da alquimia crescem em biomas diferentes e só podem ser colhidas com sementes quando estão florescendo. Plante-as em vasos de argila perto de casa para ter um jardim sempre pronto.</p>
+  <div class="herbs" id="herbs"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic.<br><span style="font-size:12px;opacity:.75">Receitas e imagens: Terraria Wiki. © Re-Logic.</span></div>
+  <div><a href="chefes.html">Chefes</a> · <a href="https://terraria.wiki.gg/wiki/Potions">Wiki: Poções</a></div>
+</div></footer>
+
+<script>
+{
+const P=[{"id": "ironskinpotion", "nome": "Poção de Pele de Ferro", "cat": "Combate", "ef": "+8 de defesa.", "img": "img/po-ironskinpotion.png", "rec": [[["Garrafa de Água", 1], ["Flor-do-dia", 1], ["Minério de Ferro", 1]], [["Garrafa de Água", 1], ["Flor-do-dia", 1], ["Minério de Chumbo", 1]]]}, {"id": "regenerationpotion", "nome": "Poção de Regeneração", "cat": "Combate", "ef": "Regenera vida.", "img": "img/po-regenerationpotion.png", "rec": [[["Garrafa de Água", 1], ["Flor-do-dia", 1], ["Cogumelo", 1]]]}, {"id": "swiftnesspotion", "nome": "Poção de Rapidez", "cat": "Combate", "ef": "+25% de velocidade.", "img": "img/po-swiftnesspotion.png", "rec": [[["Garrafa de Água", 1], ["Raiz-pisca", 1], ["Cacto", 1]]]}, {"id": "endurancepotion", "nome": "Poção de Resistência", "cat": "Combate", "ef": "-10% de dano recebido.", "img": "img/po-endurancepotion.png", "rec": [[["Garrafa de Água", 1], ["Armored Cavefish (peixe)", 1], ["Raiz-pisca", 1]]]}, {"id": "lifeforcepotion", "nome": "Poção de Força Vital", "cat": "Combate", "ef": "+20% de vida máxima.", "img": "img/po-lifeforcepotion.png", "rec": [[["Garrafa de Água", 1], ["Prismite (peixe)", 1], ["Brilho-lunar", 1], ["Espinho-gelado", 1], ["Folha-d'água", 1]]]}, {"id": "ragepotion", "nome": "Poção de Fúria", "cat": "Combate", "ef": "+10% de chance de crítico.", "img": "img/po-ragepotion.png", "rec": [[["Garrafa de Água", 1], ["Hemopiranha (peixe)", 1], ["Erva-da-morte", 1]]]}, {"id": "wrathpotion", "nome": "Poção de Ira", "cat": "Combate", "ef": "+10% de dano.", "img": "img/po-wrathpotion.png", "rec": [[["Garrafa de Água", 1], ["Ebonkoi (peixe)", 1], ["Erva-da-morte", 1]]]}, {"id": "archerypotion", "nome": "Poção de Arqueiro", "cat": "Combate", "ef": "+10% de dano com arcos e flechas mais rápidas.", "img": "img/po-archerypotion.png", "rec": [[["Garrafa de Água", 1], ["Flor-do-dia", 1], ["Lente", 1]]]}, {"id": "magicpowerpotion", "nome": "Poção de Poder Mágico", "cat": "Combate", "ef": "+20% de dano mágico.", "img": "img/po-magicpowerpotion.png", "rec": [[["Garrafa de Água", 1], ["Brilho-lunar", 1], ["Erva-da-morte", 1], ["Estrela Caída", 1]]]}, {"id": "manaregenerationpotion", "nome": "Poção de Regeneração de Mana", "cat": "Combate", "ef": "Regenera mana mais rápido.", "img": "img/po-manaregenerationpotion.png", "rec": [[["Garrafa de Água", 1], ["Brilho-lunar", 1], ["Flor-do-dia", 1], ["Estrela Caída", 1]]]}, {"id": "summoningpotion", "nome": "Poção de Invocação", "cat": "Combate", "ef": "+1 lacaio.", "img": "img/po-summoningpotion.png", "rec": [[["Garrafa de Água", 1], ["Variegated Lardfish (peixe)", 1], ["Brilho-lunar", 1]]]}, {"id": "heartreachpotion", "nome": "Poção de Alcance de Coração", "cat": "Combate", "ef": "Aumenta o alcance para pegar corações.", "img": "img/po-heartreachpotion.png", "rec": [[["Garrafa de Água", 1], ["Crimson Tigerfish (peixe)", 1], ["Flor-do-dia", 1]]]}, {"id": "thornspotion", "nome": "Poção de Espinhos", "cat": "Combate", "ef": "Quem ataca você também se machuca.", "img": "img/po-thornspotion.png", "rec": [[["Garrafa de Água", 1], ["Erva-da-morte", 1], ["Cacto", 1]]]}, {"id": "titanpotion", "nome": "Poção de Titã", "cat": "Combate", "ef": "Aumenta o empurrão.", "img": "img/po-titanpotion.png", "rec": [[["Garrafa de Água", 1], ["Osso", 1], ["Erva-da-morte", 1], ["Espinho-gelado", 1]]]}, {"id": "infernopotion", "nome": "Poção de Inferno", "cat": "Combate", "ef": "Queima inimigos por perto.", "img": "img/po-infernopotion.png", "rec": [[["Garrafa de Água", 1], ["Flarefin Koi (peixe)", 1], ["Obsidifish (peixe)", 2], ["Flor-de-fogo", 1]]]}, {"id": "spelunkerpotion", "nome": "Poção de Espeleólogo", "cat": "Exploração", "ef": "Mostra minérios e tesouros.", "img": "img/po-spelunkerpotion.png", "rec": [[["Garrafa de Água", 1], ["Raiz-pisca", 1], ["Brilho-lunar", 1], ["Minério de Ouro", 1]], [["Garrafa de Água", 1], ["Raiz-pisca", 1], ["Brilho-lunar", 1], ["Minério de Platina", 1]]]}, {"id": "hunterpotion", "nome": "Poção de Caçador", "cat": "Exploração", "ef": "Mostra inimigos.", "img": "img/po-hunterpotion.png", "rec": [[["Garrafa de Água", 1], ["Flor-do-dia", 1], ["Raiz-pisca", 1], ["Barbatana de Tubarão", 1]]]}, {"id": "shinepotion", "nome": "Poção de Brilho", "cat": "Exploração", "ef": "Emite luz.", "img": "img/po-shinepotion.png", "rec": [[["Garrafa de Água", 1], ["Flor-do-dia", 1], ["Cogumelo Brilhante", 1]]]}, {"id": "nightowlpotion", "nome": "Poção de Coruja Noturna", "cat": "Exploração", "ef": "Melhora a visão no escuro.", "img": "img/po-nightowlpotion.png", "rec": [[["Garrafa de Água", 1], ["Flor-do-dia", 1], ["Raiz-pisca", 1]]]}, {"id": "dangersensepotion", "nome": "Poção de Sentido de Perigo", "cat": "Exploração", "ef": "Mostra perigos por perto.", "img": "img/po-dangersensepotion.png", "rec": [[["Garrafa de Água", 1], ["Espinho-gelado", 1], ["Teia", 10]]]}, {"id": "featherfallpotion", "nome": "Poção de Queda de Pena", "cat": "Exploração", "ef": "Cai devagar.", "img": "img/po-featherfallpotion.png", "rec": [[["Garrafa de Água", 1], ["Flor-do-dia", 1], ["Raiz-pisca", 1], ["Pena", 1]]]}, {"id": "gravitationpotion", "nome": "Poção de Gravitação", "cat": "Exploração", "ef": "Inverte a gravidade.", "img": "img/po-gravitationpotion.png", "rec": [[["Garrafa de Água", 1], ["Flor-de-fogo", 1], ["Erva-da-morte", 1], ["Raiz-pisca", 1], ["Pena", 1]]]}, {"id": "obsidianskinpotion", "nome": "Poção de Pele de Obsidiana", "cat": "Exploração", "ef": "Imunidade à lava.", "img": "img/po-obsidianskinpotion.png", "rec": [[["Garrafa de Água", 1], ["Flor-de-fogo", 1], ["Folha-d'água", 1], ["Obsidiana", 1]]]}, {"id": "gillspotion", "nome": "Poção de Guelras", "cat": "Exploração", "ef": "Respira debaixo d'água.", "img": "img/po-gillspotion.png", "rec": [[["Garrafa de Água", 1], ["Folha-d'água", 1], ["Coral", 1]]]}, {"id": "waterwalkingpotion", "nome": "Poção de Andar na Água", "cat": "Exploração", "ef": "Anda sobre a água.", "img": "img/po-waterwalkingpotion.png", "rec": [[["Garrafa de Água", 1], ["Folha-d'água", 1], ["Barbatana de Tubarão", 1]]]}, {"id": "flipperpotion", "nome": "Poção de Nadadeira", "cat": "Exploração", "ef": "Nada rápido.", "img": "img/po-flipperpotion.png", "rec": [[["Garrafa de Água", 1], ["Espinho-gelado", 1], ["Folha-d'água", 1]]]}, {"id": "warmthpotion", "nome": "Poção de Calor", "cat": "Exploração", "ef": "Reduz o efeito do frio.", "img": "img/po-warmthpotion.png", "rec": [[["Garrafa de Água", 1], ["Frost Minnow (peixe)", 1], ["Espinho-gelado", 1]]]}, {"id": "invisibilitypotion", "nome": "Poção de Invisibilidade", "cat": "Exploração", "ef": "Fica invisível e aparecem menos inimigos.", "img": "img/po-invisibilitypotion.png", "rec": [[["Garrafa de Água", 1], ["Raiz-pisca", 1], ["Brilho-lunar", 1]]]}, {"id": "builderpotion", "nome": "Poção de Construtor", "cat": "Utilidade", "ef": "Coloca blocos mais rápido e mais longe.", "img": "img/po-builderpotion.png", "rec": [[["Garrafa de Água", 1], ["Raiz-pisca", 1], ["Espinho-gelado", 1], ["Brilho-lunar", 1]]]}, {"id": "miningpotion", "nome": "Poção de Mineração", "cat": "Utilidade", "ef": "+25% de velocidade de mineração.", "img": "img/po-miningpotion.png", "rec": [[["Garrafa de Água", 1], ["Mandíbula de Formiga-leão", 1], ["Raiz-pisca", 1]]]}, {"id": "battlepotion", "nome": "Poção de Batalha", "cat": "Utilidade", "ef": "Aparecem mais inimigos.", "img": "img/po-battlepotion.png", "rec": [[["Garrafa de Água", 1], ["Erva-da-morte", 1], ["Pedaço Podre", 1]], [["Garrafa de Água", 1], ["Erva-da-morte", 1], ["Vértebra", 1]]]}, {"id": "calmingpotion", "nome": "Poção de Calmaria", "cat": "Utilidade", "ef": "Aparecem menos inimigos.", "img": "img/po-calmingpotion.png", "rec": [[["Garrafa de Água", 1], ["Damselfish (peixe)", 1], ["Flor-do-dia", 1]]]}, {"id": "recallpotion", "nome": "Poção de Retorno", "cat": "Utilidade", "ef": "Teletransporta para casa.", "img": "img/po-recallpotion.png", "rec": [[["Garrafa de Água", 1], ["Specular Fish (peixe)", 1], ["Flor-do-dia", 1]]]}, {"id": "wormholepotion", "nome": "Poção de Buraco de Minhoca", "cat": "Utilidade", "ef": "Teletransporta até um amigo no multijogador.", "img": "img/po-wormholepotion.png", "rec": [[["Garrafa de Água", 3], ["Specular Fish (peixe)", 1], ["Raiz-pisca", 1]]]}, {"id": "teleportationpotion", "nome": "Poção de Teletransporte", "cat": "Utilidade", "ef": "Teletransporta para um lugar aleatório.", "img": "img/po-teleportationpotion.png", "rec": [[["Garrafa de Água", 1], ["Chaos Fish (peixe)", 1], ["Flor-de-fogo", 1]]]}, {"id": "healingpotion", "nome": "Poção de Cura", "cat": "Cura", "ef": "Cura vida na hora.", "img": "img/po-healingpotion.png", "rec": [[["Poção de Cura Fraca", 2], ["Cogumelo Brilhante", 1]]]}, {"id": "greaterhealingpotion", "nome": "Poção de Cura Maior", "cat": "Cura", "ef": "Cura bastante vida na hora.", "img": "img/po-greaterhealingpotion.png", "rec": [[["Garrafa de Água", 3], ["Pó de Pixie", 3], ["Fragmento de Cristal", 1]]]}, {"id": "manapotion", "nome": "Poção de Mana", "cat": "Cura", "ef": "Recupera mana na hora.", "img": "img/po-manapotion.png", "rec": [[["Poção de Mana Fraca", 2], ["Cogumelo Brilhante", 1]]]}],H=[["h-daybloom", "Flor-do-dia", "Floresta e superfície. Floresce de dia."], ["h-moonglow", "Brilho-lunar", "Selva. Floresce à noite."], ["h-blinkroot", "Raiz-pisca", "Subsolo e cavernas. Pisca e floresce aleatoriamente."], ["h-waterleaf", "Folha-d'água", "Deserto. Floresce durante a chuva."], ["h-deathweed", "Erva-da-morte", "Corrupção e Carmim. Floresce na lua cheia e na Lua de Sangue."], ["h-fireblossom", "Flor-de-fogo", "Submundo. Floresce no fim da tarde."], ["h-shiverthorn", "Espinho-gelado", "Neve. Floresce depois de um tempo plantada."]],KIT=["ironskinpotion", "regenerationpotion", "swiftnesspotion", "endurancepotion", "lifeforcepotion", "wrathpotion", "ragepotion", "heartreachpotion"];
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const slug=s=>"x-"+norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+let lista={};try{lista=JSON.parse(localStorage.getItem("tg-pocoes")||"{}")||{}}catch(e){}
+const salvar=()=>{try{localStorage.setItem("tg-pocoes",JSON.stringify(lista))}catch(e){}};
+function add(id,d){lista[id]=Math.max(0,(lista[id]||0)+d);if(!lista[id])delete lista[id];salvar();render()}
+function render(){
+ document.getElementById("kit").innerHTML=KIT.map(id=>{const p=byId[id];return `<button type="button" class="fl" data-id="${id}" title="Adicionar ${p.nome}" aria-label="Adicionar ${p.nome}"><img src="${p.img}" alt="">${lista[id]?`<b>${lista[id]}</b>`:""}</button>`}).join("");
+ const ids=Object.keys(lista);
+ document.getElementById("sel").innerHTML=ids.length?ids.map(id=>{const p=byId[id];return `<div><img src="${p.img}" alt=""><span>${p.nome}</span><span class="qty"><button type="button" data-id="${id}" data-d="-1" aria-label="Menos">−</button><span>${lista[id]}</span><button type="button" data-id="${id}" data-d="1" aria-label="Mais">+</button></span></div>`}).join(""):`<p class="empty" style="margin:0">Clique num frasco ou em "Adicionar" para começar.</p>`;
+ const tot={};ids.forEach(id=>byId[id].rec[0]&&byId[id].rec[0].forEach(([n,q])=>tot[n]=(tot[n]||0)+q*lista[id]));
+ document.getElementById("tot").innerHTML=ids.length?`<h3 style="font-size:18px;margin-top:10px">Ingredientes</h3><ul>${Object.entries(tot).sort((a,b)=>b[1]-a[1]).map(([n,q])=>`<li><span>${n}</span><b>× ${q}</b></li>`).join("")}</ul>`:"";
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;if(b.closest(".lab,.pot"))add(b.dataset.id,+(b.dataset.d||1))});
+document.getElementById("limpar").onclick=()=>{lista={};salvar();render()};
+let cat="*";const tabs=document.getElementById("tabs"),busca=document.getElementById("busca");
+tabs.innerHTML=["Todas","Combate","Exploração","Utilidade","Cura"].map(c=>`<button type="button" data-c="${c=="Todas"?"*":c}">${c}</button>`).join("");
+function cat_(){const q=norm(busca.value.trim());tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c==cat));
+ const L=P.filter(p=>(cat=="*"||p.cat==cat)&&norm(p.nome+p.ef+JSON.stringify(p.rec)).includes(q));
+ document.getElementById("pots").innerHTML=L.map(p=>`<article class="pot" id="${slug(p.nome)}"><img src="${p.img}" alt="" loading="lazy"><div><b>${p.nome}</b><p class="ef">${p.ef}</p><p class="rec">${p.rec.map(r=>r.map(([n,q])=>q>1?`${q}× ${n}`:n).join(" + ")).join("<br>ou ")}</p><button type="button" data-id="${p.id}">Adicionar à lista</button></div></article>`).join("");
+ document.getElementById("vazio").hidden=L.length>0}
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b){cat=b.dataset.c;cat_()}});busca.addEventListener("input",cat_);
+document.getElementById("herbs").innerHTML=H.map(([k,n,d])=>`<div class="herb" id="${slug(n)}"><img src="img/${k}.png" alt=""><div><b>${n}</b><br><span>${d}</span></div></div>`).join("");
+if(!Object.keys(lista).length){lista={ironskinpotion:2,regenerationpotion:2,swiftnesspotion:1}}
+render();cat_();
+}
+</script>
+<script src="menu.js"></script>
+</body>
+</html>

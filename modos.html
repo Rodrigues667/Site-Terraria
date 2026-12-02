@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Modos e multijogador</title>
+<meta name="description" content="Modos de jogo de Terraria: Jornada, Clássico, Expert, Mestre, dificuldade do personagem e multijogador.">
+<meta property="og:title" content="Modos e multijogador">
+<meta property="og:description" content="Modos de jogo de Terraria: Jornada, Clássico, Expert, Mestre, dificuldade do personagem e multijogador.">
+<meta property="og:image" content="thumb.png">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE everyday: guia de configuração
+   IDEA a tela de criar mundo e personagem, explicada opção por opção
+   PICTURE um seletor de dificuldade grande: escolha o modo e veja o que muda, como no menu do jogo
+   COLOUR azul de menu #10193a, painéis #1a2652, cores por modo (ciano, verde, laranja, vermelho)
+   TYPE Pixelify Sans + Nunito
+   LAYOUT seletor de modo com ficha ao lado; depois personagem, Jornada e multijogador */
+:root{--bg:#10193a;--bg2:#152048;--card:#1a2652;--acc:#7ee0ff;--sh:#2a3a8a}
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.pick button{font:700 20px "Pixelify Sans";color:#fff;background:var(--card);border:3px solid #000;padding:16px 10px;cursor:pointer;box-shadow:inset 0 -6px 0 var(--c);min-height:64px}
+.pick button[aria-pressed=true]{background:var(--c);color:#111;box-shadow:none}
+.mode{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:12px;background:var(--card);border:3px solid #000;border-top:8px solid var(--c);padding:20px}
+.mode h3{font-size:30px;color:var(--c)}
+.meters{display:grid;gap:10px;align-content:start}
+.meter span{display:flex;justify-content:space-between;font-size:14px;font-weight:800}
+.meter i{display:block;height:14px;background:#0b1128;border:2px solid #000;margin-top:3px}
+.meter i b{display:block;height:100%;background:var(--c);transition:width .4s}
+.char{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px;margin-top:16px}
+.char article{background:var(--card);border:2px solid #000;padding:16px;border-left:8px solid var(--c)}
+.char h3{color:var(--c)}
+.pw{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:14px}
+.pw div{background:var(--card);border:2px solid #000;padding:12px 14px}
+.pw b{color:var(--acc)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:2px solid #000;padding:12px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;background:var(--acc);color:#111;font:700 18px "Pixelify Sans"}
+code{background:#0b1128;padding:1px 6px;border:1px solid #000;overflow-wrap:anywhere}
+@media(max-width:800px){.pick{grid-template-columns:repeat(2,minmax(0,1fr))}.mode{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div id="menu"></div>
+
+<header class="band"><div class="wrap">
+  <h1>Modos de jogo</h1>
+  <p class="lead">Ao criar um mundo, você escolhe a dificuldade dele. Ao criar um personagem, escolhe o que acontece quando ele morre. Escolha um modo para ver o que muda.</p>
+  <div class="pick" id="pick"></div>
+  <div class="mode" id="mode" aria-live="polite"></div>
+</div></header>
+
+<section class="band alt"><div class="wrap">
+  <h2>Dificuldade do personagem</h2>
+  <p>Vale só para o personagem e define o que você perde ao morrer.</p>
+  <div class="char">
+    <article style="--c:#8bd46a"><h3>Softcore</h3><p style="margin-bottom:0">Ao morrer, você só derruba uma parte das moedas. O padrão para a maioria dos jogadores.</p></article>
+    <article style="--c:#ffb347"><h3>Mediumcore</h3><p style="margin-bottom:0">Ao morrer, você derruba todos os itens do inventário e precisa voltar para buscá-los.</p></article>
+    <article style="--c:#ff5a5a"><h3>Hardcore</h3><p style="margin-bottom:0">Morreu, acabou: o personagem é perdido para sempre. Só para quem quer emoção máxima.</p></article>
+    <article style="--c:#7ee0ff"><h3>Jornada</h3><p style="margin-bottom:0">Personagem do Modo Jornada. Só pode jogar em mundos de Jornada e vice-versa.</p></article>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Os poderes do Modo Jornada</h2>
+  <p>No Modo Jornada, um menu de poderes deixa você personalizar o jogo como quiser. O principal é a <strong>pesquisa</strong>: depois de pesquisar uma quantidade de um item (por exemplo, 100 blocos de terra), você pode duplicá-lo à vontade.</p>
+  <div class="pw">
+    <div><b>Pesquisa e duplicação</b><br>Pesquise itens para criar cópias infinitas.</div>
+    <div><b>Tempo</b><br>Congele o horário ou pule para o dia, a noite, o amanhecer ou o meio-dia.</div>
+    <div><b>Clima</b><br>Controle a chuva e o vento.</div>
+    <div><b>Dificuldade</b><br>Um controle deslizante entre a dificuldade do Jornada e a do Mestre.</div>
+    <div><b>Modo deus</b><br>Fica imortal enquanto estiver ativado.</div>
+    <div><b>Construção</b><br>Alcance maior para colocar blocos.</div>
+    <div><b>Inimigos</b><br>Ajuste a frequência com que inimigos aparecem, até desligar.</div>
+    <div><b>Expansão de biomas</b><br>Pare a Corrupção, o Carmim e o Sagrado de se espalharem.</div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap two">
+  <div>
+    <h2>Jogar com amigos</h2>
+    <p>Terraria aceita até 8 jogadores no mesmo mundo, com cada um usando o próprio personagem.</p>
+    <ol class="steps">
+      <li><span><strong>Pela Steam (mais fácil):</strong> em <em>Multiplayer → Host &amp; Play</em>, escolha o personagem e o mundo. Seus amigos entram em <em>Multiplayer → Join via Steam</em> ou pela lista de amigos da Steam.</span></li>
+      <li><span><strong>Por IP:</strong> quem hospeda escolhe <em>Host &amp; Play</em>; os amigos usam <em>Join via IP</em> e digitam o IP. A porta padrão é <code>7777</code>.</span></li>
+      <li><span><strong>Servidor dedicado:</strong> para um mundo sempre online, rode o programa <code>TerrariaServer</code>, que vem junto com o jogo.</span></li>
+    </ol>
+  </div>
+  <div class="panel">
+    <h3>Dicas para multijogador</h3>
+    <ul>
+      <li>Combinem as classes: um Guerreiro na frente, um Curandeiro ou Invocador ajudando.</li>
+      <li>A <strong>Poção de Buraco de Minhoca</strong> teletransporta você até um amigo pelo mapa.</li>
+      <li>Escolham a mesma equipe (as bandeiras coloridas) para compartilhar buffs e ver os amigos no mapa.</li>
+      <li>Chefes ganham mais vida conforme o número de jogadores.</li>
+      <li>O PvP fica desligado por padrão; liguem pela espada no inventário.</li>
+    </ul>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic.<br><span style="font-size:12px;opacity:.75">© Re-Logic.</span></div>
+  <div><a href="progressao.html">Progressão</a> · <a href="https://terraria.wiki.gg/wiki/Journey_Mode">Wiki: Modo Jornada</a></div>
+</div></footer>
+
+<script>
+{
+const M=[["Jornada","#7ee0ff",[10,10,40],"Modo criativo, ideal para construir, aprender ou jogar com calma.",["Menu de poderes com duplicação de itens","Controle de tempo, clima e dificuldade","Só funciona com personagens de Jornada"]],
+ ["Clássico","#8bd46a",[40,40,40],"A experiência padrão, pensada para a primeira vez.",["Inimigos e chefes com força normal","Ao morrer, você perde metade das moedas que carrega","Drops normais"]],
+ ["Expert","#ffb347",[70,70,65],"Para quem já conhece o jogo e quer desafio.",["Inimigos com o dobro de vida e mais dano","Chefes com ataques novos","Bolsas de Tesouro com um item exclusivo por chefe"]],
+ ["Mestre","#ff5a5a",[100,100,85],"O desafio máximo do jogo base.",["Inimigos ainda mais fortes que no Expert","Relíquias e mascotes exclusivos dos chefes","Um espaço extra de acessório"]]];
+let at=1;const pick=document.getElementById("pick");
+pick.innerHTML=M.map((m,i)=>`<button type="button" data-i="${i}" style="--c:${m[1]}">${m[0]}</button>`).join("");
+function show(){const m=M[at];pick.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i==at));
+ const el=document.getElementById("mode");el.style.setProperty("--c",m[1]);
+ el.innerHTML=`<div><h3>${m[0]}</h3><p>${m[3]}</p><ul>${m[4].map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="meters">${[["Força dos inimigos",m[2][0]],["Dificuldade dos chefes",m[2][1]],["Recompensas",m[2][2]]].map(([n,v])=>`<div class="meter"><span>${n}</span><i><b style="width:${v}%"></b></i></div>`).join("")}<p class="note" style="margin:6px 0 0">Comparação simplificada, só para ter uma ideia.</p></div>`}
+pick.addEventListener("click",e=>{const b=e.target.closest("button");if(b){at=+b.dataset.i;show()}});show();
+}
+</script>
+<script src="menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Página não encontrada</title>
+<link rel="icon" id="ico" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:grid;place-items:center;background:linear-gradient(#2a0d0a,#140504 70%,#ff5a1f 70%,#ff8a3d 74%,#140504 74%);color:#fff;font:18px/1.5 Nunito,system-ui,sans-serif;text-align:center;padding:24px}
+h1{font:700 clamp(64px,16vw,160px)/1 "Pixelify Sans",sans-serif;margin:0;text-shadow:6px 6px 0 #a3150c,12px 12px 0 #000}
+p{max-width:34em;margin:12px auto 22px}
+a{display:inline-block;font:700 20px "Pixelify Sans",sans-serif;background:#4cbf3a;color:#08210a;padding:10px 20px;border:3px solid #08210a;box-shadow:4px 4px 0 #08210a;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>404</h1>
+  <p>Você cavou fundo demais e caiu no Submundo! Esta página não existe, ou mudou de lugar.</p>
+  <a id="volta" href="/">Voltar ao início</a>
+</main>
+<script>
+/* No GitHub Pages de projeto, o site fica em /nome-do-repositorio/: volta para lá */
+try{const p=location.pathname.split("/").filter(Boolean);if(location.hostname.endsWith("github.io")&&p.length){document.getElementById("volta").href="/"+p[0]+"/";document.getElementById("ico").href="/"+p[0]+"/favicon.png"}}catch(e){}
+</script>
+</body>
+</html>

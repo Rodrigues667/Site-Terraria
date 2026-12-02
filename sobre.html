@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Sobre o Guia</title>
+<meta name="description" content="Sobre o Guia Terraria: créditos, fontes e como seus dados ficam salvos.">
+<meta property="og:title" content="Sobre o Guia">
+<meta property="og:description" content="Sobre o Guia Terraria: créditos, fontes e como seus dados ficam salvos.">
+<meta property="og:image" content="thumb.png">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE everyday: página de créditos
+   IDEA a placa na porta da casa do Guia: quem fez, de onde vêm as informações
+   PICTURE o Guia ao lado de uma placa de madeira com a data da última atualização
+   COLOUR floresta escura #13201a, madeira #8a5a35, verde #4cbf3a
+   TYPE Pixelify Sans + Nunito
+   LAYOUT placa e texto lado a lado; créditos em lista */
+:root{--bg:#13201a;--bg2:#182a21;--card:#1f3529;--acc:#4cbf3a;--sh:#1b6b2a}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.sign{display:flex;align-items:flex-end;gap:16px;justify-content:center}
+.sign img{height:120px;image-rendering:pixelated}
+.board{background:#8a5a35;border:4px solid #3a2414;box-shadow:inset 0 0 0 4px #b0803f;padding:18px 22px;font-family:"Pixelify Sans";color:#2a1a0e;text-align:center;font-size:20px;line-height:1.3}
+.board b{display:block;font-size:30px}
+.cred{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px;margin-top:16px}
+.cred article{background:var(--card);border:2px solid #000;padding:16px}
+.cred h3{font-size:19px;margin-bottom:6px}
+@media(max-width:800px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div id="menu"></div>
+<header class="band"><div class="wrap top">
+  <div>
+    <h1>Sobre</h1>
+    <p class="lead">O Guia Terraria é um site de fã, em português, com tudo para quem está começando e para quem quer ir mais longe: progressão, chefes, NPCs, eventos, criaturas, biomas, armas, poções, pesca, montarias, construção, modos de jogo e os mods mais populares.</p>
+    <p>Este site não tem ligação com a Re-Logic nem com os autores dos mods. Terraria é marca registrada da Re-Logic.</p>
+  </div>
+  <div class="sign"><img src="img/guia.png" alt=""><div class="board"><b>Guia Terraria</b>Última atualização<br>2 de dezembro de 2026<br>Versão do jogo: 1.4.4</div></div>
+</div></header>
+<section class="band alt"><div class="wrap">
+  <h2>Créditos e fontes</h2>
+  <div class="cred">
+    <article><h3>Terraria</h3><p style="margin:0">Jogo criado e publicado pela <a href="https://re-logic.com/">Re-Logic</a>. Todas as imagens do jogo são © Re-Logic.</p></article>
+    <article><h3>Terraria Wiki</h3><p style="margin:0">Imagens, receitas, vida dos chefes, drops e missões do Pescador vêm da <a href="https://terraria.wiki.gg/">Terraria Wiki</a>.</p></article>
+    <article><h3>Wikis dos mods</h3><p style="margin:0">Imagens e informações dos mods: <a href="https://fargosmods.wiki.gg/">Fargo's Mods Wiki</a>, <a href="https://calamitymod.wiki.gg/">Calamity Mod Wiki</a>, <a href="https://thoriummod.wiki.gg/">Thorium Mod Wiki</a> e <a href="https://spiritmod.wiki.gg/">Spirit Mod Wiki</a>. © autores de cada mod.</p></article>
+    <article><h3>Fontes de texto</h3><p style="margin:0">Pixelify Sans e Nunito, do Google Fonts.</p></article>
+  </div>
+</div></section>
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Seus dados</h2>
+    <p>O checklist de chefes, as tarefas da progressão, a lista de poções e o recorde do quiz ficam salvos só no seu navegador. Nada é enviado para lugar nenhum, e limpar os dados do navegador apaga esse progresso.</p>
+  </div>
+  <div class="panel">
+    <h3>Achou um erro?</h3>
+    <p style="margin:0">Terraria e os mods recebem atualizações, e alguma informação pode ficar desatualizada. Se encontrar algo errado, abra uma <em>issue</em> no repositório do site no GitHub.</p>
+  </div>
+</div></section>
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic.</div>
+  <div><a href="./">Início</a></div>
+</div></footer>
+<script src="menu.js"></script>
+</body>
+</html>
