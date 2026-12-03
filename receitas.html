@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Árvore de receitas</title>
+<meta name="description" content="Árvores de receitas dos itens mais famosos de Terraria: Zenith, Terraspark Boots, Escudo Ankh, Shellphone e mais.">
+<meta property="og:title" content="Árvore de receitas">
+<meta property="og:description" content="Árvores de receitas dos itens mais famosos de Terraria: Zenith, Terraspark Boots, Escudo Ankh, Shellphone e mais.">
+<meta property="og:image" content="thumb.png">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE everyday: diagrama de fabricação
+   IDEA uma árvore genealógica de itens: o item final no topo, ingredientes descendo em galhos
+   PICTURE a árvore inteira do item escolhido, com ícones, quantidades e onde fabricar
+   COLOUR fundo #12161c, galhos #3a4a3a, verde #8bd46a para itens fabricados, ouro para o final
+   TYPE Pixelify Sans + Nunito
+   LAYOUT seletor de itens no topo; árvore à esquerda, lista total de materiais à direita */
+:root{--bg:#12161c;--bg2:#171c24;--card:#1e2530;--acc:#8bd46a;--sh:#1b4a2a}
+.pick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:20px}
+.pick button{background:var(--card);border:2px solid #000;padding:10px 6px;cursor:pointer;color:var(--ink);font:700 14px Nunito;display:grid;justify-items:center;gap:6px;box-shadow:inset 0 0 0 2px var(--line)}
+.pick img{height:44px;max-width:60px;object-fit:contain;image-rendering:pixelated}
+.pick button[aria-pressed=true]{background:var(--acc);color:#111;box-shadow:inset 0 0 0 3px #000}
+.lay{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{margin-left:22px;border-left:3px solid #3a4a3a;padding-left:14px}
+.tree li{position:relative;margin:8px 0}
+.tree ul>li::before{content:"";position:absolute;left:-17px;top:26px;width:14px;border-top:3px solid #3a4a3a}
+.node{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border:2px solid #000;padding:6px 10px;box-shadow:inset 0 0 0 2px var(--line);max-width:560px}
+.node.top{box-shadow:inset 0 0 0 3px var(--gold);background:#2a2614}
+.node.mk{border-left:6px solid var(--acc)}
+.node img{width:40px;height:40px;object-fit:contain;image-rendering:pixelated}
+.node b{font-size:15px}.node em{font-style:normal;color:var(--gold);font-weight:800;margin-left:6px}
+.node small{display:block;font-size:13px;color:var(--soft)}
+.node button{font:700 12px Nunito;background:none;border:0;color:var(--acc);cursor:pointer;padding:0;margin-left:6px;text-decoration:underline}
+.side{position:sticky;top:76px}
+.side ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
+.side li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;border-bottom:1px dashed var(--line);padding:4px 0}
+.side li img{width:26px;height:26px;object-fit:contain;image-rendering:pixelated}
+.side li b{color:var(--gold);white-space:nowrap}
+.side li span small{display:block;font-size:12px;color:var(--soft)}
+@media(max-width:900px){.pick{grid-template-columns:repeat(3,minmax(0,1fr))}.lay{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:480px){.tree ul{margin-left:10px;padding-left:10px}}
+</style>
+</head>
+<body>
+<div id="menu"></div>
+<header class="band" style="padding-bottom:20px"><div class="wrap">
+  <h1>Receitas</h1>
+  <p class="lead">Os itens mais cobiçados do jogo são feitos juntando outros itens, que por sua vez também são feitos de outros. Escolha um item para ver a árvore completa e a lista de tudo o que você precisa juntar.</p>
+  <div class="pick" id="pick"></div>
+</div></header>
+<section class="band alt"><div class="wrap lay">
+  <div><h2 id="titulo"></h2><p id="desc"></p><ul class="tree" id="tree"></ul></div>
+  <aside class="panel side"><h3>Materiais básicos</h3><p class="note" style="margin:4px 0 0">Tudo o que precisa ser coletado, somando a árvore inteira.</p><ul id="mats"></ul></aside>
+</div></section>
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic.<br><span style="font-size:12px;opacity:.75">Receitas e imagens: Terraria Wiki. © Re-Logic.</span></div>
+  <div><a href="armas.html">Armas</a> · <a href="https://terraria.wiki.gg/wiki/Recipes">Wiki: Receitas</a></div>
+</div></footer>
+<script>
+{
+const DATA={"D": {"Zenith": {"n": "Zenith", "i": "img/r-zenith.png", "q": 1, "st": "Bigorna de Mitrilo/Oricalco", "c": [{"n": "Terra Blade", "i": "img/r-terrablade.png", "q": 1, "st": "Bigorna de Mitrilo/Oricalco", "c": [{"n": "True Night's Edge", "i": "img/r-truenightsedge.png", "q": 1, "st": "Bigorna de Mitrilo/Oricalco", "c": [{"n": "Night's Edge", "i": "img/r-nightsedge.png", "q": 1, "st": "Altar Demoníaco/de Carmim", "c": [{"n": "Blood Butcherer", "i": "img/r-bloodbutcherer.png", "q": 1, "st": "Bigorna de Ferro/Chumbo", "c": [{"n": "Crimtane Bar", "i": "img/r-crimtanebar.png", "q": 10, "s": "Feita com Carmesita"}]}, {"n": "Muramasa", "i": "img/r-muramasa.png", "q": 1, "s": "Baús dourados da Masmorra"}, {"n": "Blade of Grass", "i": "img/r-bladeofgrass.png", "q": 1, "st": "Bigorna de Ferro/Chumbo", "c": [{"n": "Stinger", "i": "img/r-stinger.png", "q": 12, "s": "Drop: Hornet, Moss Hornet, Spiked Jungle Slime"}, {"n": "Jungle Spores", "i": "img/r-junglespores.png", "q": 15, "s": "Cresce na Selva subterrânea"}, {"n": "Vine", "i": "img/r-vine.png", "q": 3, "s": "Drop: Man Eater"}]}, {"n": "Volcano", "i": "img/r-volcano.png", "q": 1, "st": "Bigorna de Ferro/Chumbo", "c": [{"n": "Hellstone Bar", "i": "img/r-hellstonebar.png", "q": 20, "s": "Feita com Pedra Infernal e Obsidiana"}]}]}, {"n": "Soul of Fright", "i": "img/r-souloffright.png", "q": 20, "s": "Drop do Esqueletron Primordial"}, {"n": "Soul of Might", "i": "img/r-soulofmight.png", "q": 20, "s": "Drop do Destruidor"}, {"n": "Soul of Sight", "i": "img/r-soulofsight.png", "q": 20, "s": "Drop dos Gêmeos"}]}, {"n": "True Excalibur", "i": "img/r-trueexcalibur.png", "q": 1, "st": "Bigorna de Mitrilo/Oricalco", "c": [{"n": "Excalibur", "i": "img/r-excalibur.png", "q": 1, "st": "Bigorna de Mitrilo/Oricalco", "c": [{"n": "Hallowed Bar", "i": "img/r-hallowedbar.png", "q": 12, "s": "Drop dos chefes mecânicos"}]}, {"n": "Chlorophyte Bar", "i": "img/r-chlorophytebar.png", "q": 24, "s": "Feita com Minério de Clorofita da Selva subterrânea"}]}, {"n": "Broken Hero Sword", "i": "img/r-brokenherosword.png", "q": 1, "s": "Drop do Mothron (Eclipse Solar)"}]}, {"n": "Meowmere", "i": "img/r-meowmere.png", "q": 1, "s": "Drop do Senhor da Lua"}, {"n": "Star Wrath", "i": "img/r-starwrath.png", "q": 1, "s": "Drop do Senhor da Lua"}, {"n": "Influx Waver", "i": "img/r-influxwaver.png", "q": 1, "s": "Drop do Disco Marciano"}, {"n": "The Horseman's Blade", "i": "img/r-thehorsemansblade.png", "q": 1, "s": "Drop do Pumpking (Lua de Abóbora)"}, {"n": "Seedler", "i": "img/r-seedler.png", "q": 1, "s": "Drop da Plantera"}, {"n": "Starfury", "i": "img/r-starfury.png", "q": 1, "s": "Baús das ilhas flutuantes"}, {"n": "Bee Keeper", "i": "img/r-beekeeper.png", "q": 1, "s": "Drop da Abelha Rainha"}, {"n": "Enchanted Sword", "i": "img/r-enchantedsword.png", "q": 1, "s": "Santuário da espada encantada ou caixas de pesca"}, {"n": "Copper Shortsword", "i": "img/r-coppershortsword.png", "q": 1, "st": "Bigorna de Ferro/Chumbo", "c": [{"n": "Copper Bar", "i": "img/r-copperbar.png", "q": 5, "s": "Feita com Minério de Cobre"}]}]}, "Terraspark Boots": {"n": "Terraspark Boots", "i": "img/r-terrasparkboots.png", "q": 1, "st": "Oficina do Engenheiro", "c": [{"n": "Frostspark Boots", "i": "img/r-frostsparkboots.png", "q": 1, "st": "Oficina do Engenheiro", "c": [{"n": "Lightning Boots", "i": "img/r-lightningboots.png", "q": 1, "st": "Oficina do Engenheiro", "c": [{"n": "Spectre Boots", "i": "img/r-spectreboots.png", "q": 1, "st": "Oficina do Engenheiro", "c": [{"n": "Dunerider Boots", "i": "img/r-duneriderboots.png", "q": 1, "s": "Baús de arenito e caixas do Oásis"}, {"n": "Rocket Boots", "i": "img/r-rocketboots.png", "q": 1, "s": "Vendidas pelo Goblin Engenheiro"}]}, {"n": "Anklet of the Wind", "i": "img/r-ankletofthewind.png", "q": 1, "s": "Baús da Selva"}, {"n": "Aglet", "i": "img/r-aglet.png", "q": 1, "s": "Baús das cavernas"}]}, {"n": "Ice Skates", "i": "img/r-iceskates.png", "q": 1, "s": "Baús de gelo"}]}, {"n": "Lava Waders", "i": "img/r-lavawaders.png", "q": 1, "st": "Oficina do Engenheiro", "c": [{"n": "Molten Charm", "i": "img/r-moltencharm.png", "q": 1, "st": "Oficina do Engenheiro", "c": [{"n": "Lava Charm", "i": "img/r-lavacharm.png", "q": 1, "s": "Baús do Submundo e caixas"}, {"n": "Obsidian Skull", "i": "img/r-obsidianskull.png", "q": 1, "st": "Fornalha", "c": [{"n": "Obsidian", "i": "img/r-obsidian.png", "q": 20, "s": "Água encostando na lava"}]}]}, {"n": "Obsidian Water Walking Boots", "i": "img/r-obsidianwaterwalkingboots.png", "q": 1, "st": "Oficina do Engenheiro", "c": [{"n": "Water Walking Boots", "i": "img/r-waterwalkingboots.png", "q": 1, "s": "Baús de água e caixas do Oceano"}, {"n": "Obsidian Skull", "i": "img/r-obsidianskull.png", "q": 1, "st": "Fornalha", "c": [{"n": "Obsidian", "i": "img/r-obsidian.png", "q": 20, "s": "Água encostando na lava"}]}]}, {"n": "Obsidian Rose", "i": "img/r-obsidianrose.png", "q": 1, "s": "Drop do Diabrete de Fogo"}]}]}, "Ankh Shield": {"n": "Ankh Shield", "i": "img/r-ankhshield.png", "q": 1, "st": "Oficina do Engenheiro", "c": [{"n": "Obsidian Shield", "i": "img/r-obsidianshield.png", "q": 1, "st": "Oficina do Engenheiro", "c": [{"n": "Cobalt Shield", "i": "img/r-cobaltshield.png", "q": 1, "s": "Baús dourados da Masmorra"}, {"n": "Obsidian Skull", "i": "img/r-obsidianskull.png", "q": 1, "st": "Fornalha", "c": [{"n": "Obsidian", "i": "img/r-obsidian.png", "q": 20, "s": "Água encostando na lava"}]}]}, {"n": "Ankh Charm", "i": "img/r-ankhcharm.png", "q": 1, "st": "Oficina do Engenheiro", "c": [{"n": "Armor Bracing", "i": "img/r-armorbracing.png", "q": 1, "st": "Oficina do Engenheiro", "c": [{"n": "Armor Polish", "i": "img/r-armorpolish.png", "q": 1, "s": "Drop: Armored Skeleton, Blue Armored Bones"}, {"n": "Vitamins", "i": "img/r-vitamins.png", "q": 1, "s": "Drop: Corruptor, Floaty Gross"}]}, {"n": "Medicated Bandage", "i": "img/r-medicatedbandage.png", "q": 1, "st": "Oficina do Engenheiro", "c": [{"n": "Bezoar", "i": "img/r-bezoar.png", "q": 1, "s": "Drop: Hornet, Moss Hornet, Toxic Sludge"}, {"n": "Adhesive Bandage", "i": "img/r-adhesivebandage.png", "q": 1, "s": "Drop: Angler Fish, Rusty Armored Bones, Werewolf"}]}, {"n": "The Plan", "i": "img/r-theplan.png", "q": 1, "st": "Oficina do Engenheiro", "c": [{"n": "Fast Clock", "i": "img/r-fastclock.png", "q": 1, "s": "Drop: Mummy, Pixie, Wraith"}, {"n": "Trifold Map", "i": "img/r-trifoldmap.png", "q": 1, "s": "Drop: Clown, Giant Bat, Light Mummy"}]}, {"n": "Countercurse Mantra", "i": "img/r-countercursemantra.png", "q": 1, "st": "Oficina do Engenheiro", "c": [{"n": "Megaphone", "i": "img/r-megaphone.png", "q": 1, "s": "Drop: Green Jellyfish, Blood Mummy, Dark Mummy"}, {"n": "Nazar", "i": "img/r-nazar.png", "q": 1, "s": "Drop: Crimson Axe, Cursed Hammer, Cursed Skull"}]}, {"n": "Reflective Shades", "i": "img/r-reflectiveshades.png", "q": 1, "st": "Oficina do Engenheiro", "c": [{"n": "Blindfold", "i": "img/r-blindfold.png", "q": 1, "s": "Drop: Corrupt Slime, Crimslime, Blood Mummy"}, {"n": "Pocket Mirror", "i": "img/r-pocketmirror.png", "q": 1, "s": "Drop: Medusa"}]}]}]}, "Shellphone": {"n": "Shellphone", "i": "img/r-shellphone.png", "q": 1, "st": "Oficina do Engenheiro", "c": [{"n": "Cell Phone", "i": "img/r-cellphone.png", "q": 1, "st": "Oficina do Engenheiro", "c": [{"n": "PDA", "i": "img/r-pda.png", "q": 1, "st": "Oficina do Engenheiro", "c": [{"n": "GPS", "i": "img/r-gps.png", "q": 1, "st": "Oficina do Engenheiro", "c": [{"n": "Gold Watch", "i": "img/r-goldwatch.png", "q": 1, "s": "Feito com barras de ouro e corrente"}, {"n": "Depth Meter", "i": "img/r-depthmeter.png", "q": 1, "s": "Drop: Cave Bat, Crawdad, Giant Bat"}, {"n": "Compass", "i": "img/r-compass.png", "q": 1, "s": "Drop: Armored Viking, Crawdad, Giant Shelly"}]}, {"n": "Fish Finder", "i": "img/r-fishfinder.png", "q": 1, "st": "Oficina do Engenheiro", "c": [{"n": "Fisherman's Pocket Guide", "i": "img/r-fishermanspocketguide.png", "q": 1, "s": "Recompensa do Pescador"}, {"n": "Weather Radio", "i": "img/r-weatherradio.png", "q": 1, "s": "Recompensa do Pescador"}, {"n": "Sextant", "i": "img/r-sextant.png", "q": 1, "s": "Recompensa do Pescador"}]}, {"n": "Goblin Tech", "i": "img/r-goblintech.png", "q": 1, "st": "Oficina do Engenheiro", "c": [{"n": "Metal Detector", "i": "img/r-metaldetector.png", "q": 1, "s": "Drop: Lost Girl, Nymph"}, {"n": "Stopwatch", "i": "img/r-stopwatch.png", "q": 1, "s": "Vendido pelo Mercador Viajante"}, {"n": "DPS Meter", "i": "img/r-dpsmeter.png", "q": 1, "s": "Vendido pelo Mercador Viajante"}]}, {"n": "R.E.K. 3000", "i": "img/r-rek3000.png", "q": 1, "st": "Oficina do Engenheiro", "c": [{"n": "Tally Counter", "i": "img/r-tallycounter.png", "q": 1, "s": "Drop: Angry Bones, Cursed Skull, Dark Caster"}, {"n": "Lifeform Analyzer", "i": "img/r-lifeformanalyzer.png", "q": 1, "s": "Vendido pelo Mercador Viajante"}, {"n": "Radar", "i": "img/r-radar.png", "q": 1, "s": "Baús das cavernas"}]}]}, {"n": "Ice Mirror", "i": "img/r-icemirror.png", "q": 1, "s": "Baús de gelo"}]}, {"n": "Magic Conch", "i": "img/r-magicconch.png", "q": 1, "s": "Baús de arenito e caixas do Oásis"}, {"n": "Demon Conch", "i": "img/r-demonconch.png", "q": 1, "s": "Pescado na lava"}]}, "Celestial Shell": {"n": "Celestial Shell", "i": "img/r-celestialshell.png", "q": 1, "st": "Oficina do Engenheiro", "c": [{"n": "Celestial Stone", "i": "img/r-celestialstone.png", "q": 1, "st": "Oficina do Engenheiro", "c": [{"n": "Sun Stone", "i": "img/r-sunstone.png", "q": 1, "s": "Drop do Golem"}, {"n": "Moon Stone", "i": "img/r-moonstone.png", "q": 1, "s": "Drop do Vampiro (Eclipse) ou baús"}]}, {"n": "Moon Shell", "i": "img/r-moonshell.png", "q": 1, "st": "Oficina do Engenheiro", "c": [{"n": "Moon Charm", "i": "img/r-mooncharm.png", "q": 1, "s": "Drop: Werewolf · baús ou caixas de pesca"}, {"n": "Neptune's Shell", "i": "img/r-neptunesshell.png", "q": 1, "s": "Drop da Criatura das Profundezas (Eclipse)"}]}]}, "Megashark": {"n": "Megashark", "i": "img/r-megashark.png", "q": 1, "st": "Bigorna de Mitrilo/Oricalco", "c": [{"n": "Minishark", "i": "img/r-minishark.png", "q": 1, "s": "Vendida pelo Comerciante de Armas"}, {"n": "Illegal Gun Parts", "i": "img/r-illegalgunparts.png", "q": 1, "s": "Vendido pelo Comerciante de Armas à noite"}, {"n": "Shark Fin", "i": "img/r-sharkfin.png", "q": 5, "s": "Drop de tubarões"}, {"n": "Soul of Might", "i": "img/r-soulofmight.png", "q": 20, "s": "Drop do Destruidor"}]}}, "DESC": {"Zenith": "A espada mais forte do jogo, feita com outras 10 espadas.", "Terraspark Boots": "As botas definitivas: corrida, voo de foguete, gelo e lava.", "Ankh Shield": "Imunidade a quase todos os efeitos negativos e sem empurrão.", "Shellphone": "Todas as informações e todos os teletransportes num item só.", "Celestial Shell": "Bônus de dia, de noite e debaixo d'água.", "Megashark": "Uma das metralhadoras mais usadas do Hardmode."}},D=DATA.D,DESC=DATA.DESC;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let atual="Zenith";const pick=document.getElementById("pick");
+pick.innerHTML=Object.keys(D).map(n=>`<button type="button" data-n="${esc(n)}"><img src="${D[n].i}" alt="">${esc(n)}</button>`).join("");
+function li(x,top,path){const kids=x.c&&x.c.length;
+ return `<li><div class="node ${top?"top":""} ${kids?"mk":""}"><img src="${x.i}" alt="" loading="lazy"><div><b>${esc(x.n)}</b>${x.q>1?`<em>× ${x.q}</em>`:""}<small>${kids?"Feito em: "+esc(x.st):esc(x.s||"")}</small></div></div>${kids?`<ul>${x.c.map(c=>li(c,false)).join("")}</ul>`:""}</li>`}
+function mats(x,mul,acc){if(x.c&&x.c.length)x.c.forEach(c=>mats(c,mul*(c.q||1),acc));else{acc[x.n]=acc[x.n]||{n:x.n,i:x.i,s:x.s,q:0};acc[x.n].q+=mul}return acc}
+function render(){const t=D[atual];
+ pick.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.n==atual));
+ document.getElementById("titulo").textContent=atual;document.getElementById("desc").textContent=DESC[atual]||"";
+ document.getElementById("tree").innerHTML=li(t,true);
+ const m=Object.values(mats(t,1,{})).sort((a,b)=>b.q-a.q);
+ document.getElementById("mats").innerHTML=m.map(x=>`<li><img src="${x.i}" alt=""><span>${esc(x.n)}<small>${esc(x.s||"")}</small></span><b>× ${x.q}</b></li>`).join("")}
+pick.addEventListener("click",e=>{const b=e.target.closest("button");if(b){atual=b.dataset.n;render()}});
+render();
+}
+</script>
+<script src="menu.js"></script>
+</body>
+</html>

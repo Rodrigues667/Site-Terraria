@@ -118,7 +118,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-bet
 <section class="band" id="eternidade"><div class="wrap two">
   <div>
     <h2>Eternity Mode</h2>
-    <p>É uma dificuldade extra que refaz o jogo base: quase todos os inimigos e chefes ganham ataques, fases e comportamentos novos. Ele pode ser jogado sobre o Expert ou o Master (a combinação com o Master já foi conhecida como Masochist Mode).</p>
+    <p>É uma dificuldade extra, ativada com o item <strong>Mutant's Gift</strong>, que refaz o jogo base: quase todos os inimigos e chefes ganham ataques, fases e comportamentos novos. Ele pode ser jogado sobre o Expert ou o Master (a combinação com o Master já foi conhecida como Masochist Mode).</p>
     <p>Em troca, os chefes deixam cair acessórios exclusivos do Eternity Mode, que mais tarde se juntam na Alma do Masoquista (Masochist Soul).</p>
   </div>
   <div class="panel">
@@ -170,13 +170,13 @@ const F=[["Timber","#8a5a35","Madeiras e a natureza da superfície"],["Terra","#
 document.getElementById("forces").innerHTML=F.map(([n,c,d])=>`<div style="--c:${c}"><b>Force of ${n}</b><span>${d}</span></div>`).join("");
 
 const B=[
- ["Pré-Hardmode","#5fc24a","Trojan Squirrel","Um esquilo gigante de madeira. É o primeiro chefe do mod e ensina o básico."],
- ["Pré-Hardmode","#5fc24a","Cursed Coffin","Um caixão amaldiçoado ligado ao deserto, adicionado na versão 1.7."],
- ["Pré-Hardmode","#5fc24a","Deviantt","A irmã mais nova do trio. Luta com muitos padrões diferentes e é um teste de reflexos."],
- ["Hardmode","#ff9ad5","Banished Baron","Um barão submarino que luta perto do oceano, adicionado na versão 1.6."],
- ["Hardmode","#ff9ad5","Lifelight","Uma entidade de luz ligada ao bioma Sagrado, com ataques em forma de chuva de projéteis."],
+ ["Pré-Hardmode","#5fc24a","Trojan Squirrel","Um esquilo gigante de madeira, feito para ser enfrentado antes do Rei Slime. Ao ser derrotado, o NPC Esquilo cai de dentro dele."],
+ ["Pré-Hardmode","#5fc24a","Cursed Coffin","Um caixão amaldiçoado que fica na Pirâmide do deserto. Vem antes do Devorador de Mundos e do Cérebro de Cthulhu."],
+ ["Pré-Hardmode","#5fc24a","Deviantt","A irmã mais nova do trio e o último desafio antes da Parede de Carne, embora possa ser invocada a qualquer momento."],
+ ["Hardmode","#ff9ad5","Banished Baron","Pode ser invocado em qualquer momento do Hardmode; o ideal é enfrentá-lo antes dos chefes mecânicos."],
+ ["Hardmode","#ff9ad5","Lifelight","Uma entidade de luz. Pode ser invocada no começo do Hardmode, mas o recomendado é depois dos três chefes mecânicos."],
  ["Pós-Senhor da Lua","#5ff0ff","Os 9 Campeões","Cada um representa uma Força e dropa os Encantamentos dela."],
- ["Pós-Senhor da Lua","#5ff0ff","Abominationn","O irmão do meio, conhecido pelas foices e ataques ligados a eventos."],
+ ["Pós-Senhor da Lua","#5ff0ff","Abominationn","O irmão do meio, depois do Senhor da Lua. É obrigatório: dropa as Energias Abomináveis usadas no equipamento final e libera a luta contra o Mutante."],
  ["Chefe final","#ff5ad1","Mutante","O irmão mais velho e o maior desafio do mod. No Eternity Mode, é considerado um dos chefes mais difíceis de toda a comunidade de mods."]];
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const slug=s=>"x-"+norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");

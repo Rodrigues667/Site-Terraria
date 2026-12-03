@@ -115,7 +115,7 @@ const E=[
  [1,"Céu","Lua de Gelo","#0a1a2a","#3a6a8a","#c8f0ff","Usar o Presente Travesso à noite, depois da Plantera.","20 ondas de criaturas de Natal com Everscream, Santa-NK1 e a Rainha do Gelo.","Armas como a Razorpine e o North Pole."],
  [1,"Invasão","Invasão Marciana","#0a1a1a","#1a4a3a","#7affb0","Depois do Golem, uma Sonda Marciana encontra você e foge.","Discos voadores e soldados marcianos com armas a laser.","O Disco Marciano dropa a montaria UFO e armas de laser."],
  [1,"Céu","Eventos Lunares","#0a0614","#3a1a5a","#7ee0ff","Derrotar o Cultista Lunático na porta da Masmorra.","Surgem 4 Pilares Celestiais: Solar, Vortex, Nebula e Stardust. Derrote os guardiões de cada um para quebrar o escudo.","Cada pilar dropa fragmentos. Depois dos quatro, chega o Senhor da Lua."]];
-const EI=["img/ev-sangue.png", "img/ev-goblin.png", "img/ev-slime.png", "img/ev-meteoro.png", "img/ev-velho.png", "img/ev-areia.png", "img/ev-chuva.png", "img/ev-festa.png", "", "img/ev-gelo.png", "img/ev-pirata.png", "img/ev-eclipse.png", "img/ev-abobora.png", "img/ev-lua-gelo.png", "img/ev-marciano.png", "img/ev-lunar.png"];
+const EI=["img/ev-sangue.png", "img/ev-goblin.png", "img/ev-slime.png", "img/ev-meteoro.png", "img/ev-velho.png", "img/ev-areia.png", "img/ev-chuva.png", "img/ev-festa.png", "img/ev-lanterna.png", "img/ev-gelo.png", "img/ev-pirata.png", "img/ev-eclipse.png", "img/ev-abobora.png", "img/ev-lua-gelo.png", "img/ev-marciano.png", "img/ev-lunar.png"];
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const slug=s=>"x-"+norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const TIP={"Invasão":"#ff6a5a","Céu":"#c07aff","Clima":"#7ee0ff","Celebração":"#ffd23f"};
@@ -132,7 +132,7 @@ function desenha(){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const
  let y=H*.78;for(let c=0;c*B<W;c++){y+=(r()-.5)*B*1.4;y=Math.max(H*.7,Math.min(H*.85,y));const t=Math.round(y/B)*B;
   o+=`<rect x="${c*B}" y="${t}" width="${B}" height="${H-t}" fill="#000" opacity=".85"/>`;
   if(c%11==4)o+=`<rect x="${c*B}" y="${t-B*4}" width="${B}" height="${B*4}" fill="#000" opacity=".85"/><rect x="${c*B-B}" y="${t-B*6}" width="${B*3}" height="${B*2.5}" fill="#000" opacity=".85"/>`}
- const im=EI[atual];if(im){const ih=Math.min(H*.3,130),iw=Math.min(W*.34,ih*1.8);o+=`<image href="${im}" x="${W*.08}" y="${H*.84-ih}" width="${iw}" height="${ih}" preserveAspectRatio="xMidYMax meet" style="image-rendering:pixelated"/>`}
+ const im=EI[atual];if(im&&!im.includes("lanterna")){const ih=Math.min(H*.3,130),iw=Math.min(W*.34,ih*1.8);o+=`<image href="${im}" x="${W*.08}" y="${H*.84-ih}" width="${iw}" height="${ih}" preserveAspectRatio="xMidYMax meet" style="image-rendering:pixelated"/>`}
  svg.innerHTML=o}
 function escolhe(i){atual=i;const e=E[i];
  sky.style.background=`linear-gradient(${e[3]},${e[4]})`;

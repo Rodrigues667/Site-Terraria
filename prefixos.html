@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Prefixos e reforja</title>
+<meta name="description" content="Os melhores prefixos de Terraria para cada arma e acessório, com um simulador de reforja do Goblin Engenheiro.">
+<meta property="og:title" content="Prefixos e reforja">
+<meta property="og:description" content="Os melhores prefixos de Terraria para cada arma e acessório, com um simulador de reforja do Goblin Engenheiro.">
+<meta property="og:image" content="thumb.png">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE occasion: oficina de fã
+   IDEA a oficina do Goblin Engenheiro: um item na bigorna, o botão Reforjar e o prefixo que sai
+   PICTURE a bigorna com o item grande e o nome com prefixo em letras de raridade, que muda a cada clique
+   COLOUR oficina #161a24, metal #3a4256, faísca laranja #ffb35a, raridade roxa #c07aff
+   TYPE Pixelify Sans + Nunito
+   LAYOUT simulador ocupando o topo; abaixo, tabelas de prefixos por tipo e a seção de acessórios */
+:root{--bg:#161a24;--bg2:#1c2130;--card:#232a3c;--acc:#ffb35a;--sh:#7a3a10}
+.sim{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);margin-top:22px;align-items:stretch}
+.anvil{position:relative;background:radial-gradient(circle at 50% 60%,#3a2a1a,#12141c 70%);border:3px solid #000;min-height:330px;display:grid;place-items:center;padding:20px;text-align:center}
+.anvil .item{width:120px;height:120px;display:grid;place-items:center;background:rgba(0,0,0,.4);border:3px solid #5a6a8a;margin:0 auto 12px;box-shadow:0 0 30px rgba(255,179,90,.25)}
+.anvil .item img{max-width:96px;max-height:96px;image-rendering:pixelated}
+.anvil .nm{font-family:"Pixelify Sans";font-size:clamp(24px,3.4vw,34px);line-height:1.1}
+.anvil .st{font-size:15px;color:var(--soft);margin-top:6px;min-height:46px}
+.anvil .gob{position:absolute;left:14px;bottom:10px;height:72px;image-rendering:pixelated}
+.spark{animation:sp .35s ease-out}
+@keyframes sp{0%{transform:scale(1.15);filter:brightness(1.8)}100%{transform:scale(1);filter:none}}
+@media(prefers-reduced-motion:reduce){.spark{animation:none}}
+.ctl{display:grid;gap:12px;align-content:start}
+.ctl label{font-weight:800;display:grid;gap:4px}
+.ctl select{font:16px Nunito;padding:10px;border:2px solid #000;background:var(--card);color:var(--ink)}
+.go{font:700 22px "Pixelify Sans";background:var(--acc);color:#2a1400;border:3px solid #2a1400;box-shadow:4px 4px 0 #2a1400;padding:12px;cursor:pointer;min-height:54px}
+.go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #2a1400}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#000;border:2px solid #000}
+.stats div{background:var(--card);padding:10px;text-align:center}
+.stats b{display:block;font:700 26px "Pixelify Sans";color:var(--gold)}
+.stats span{font-size:13px;color:var(--soft)}
+.hist{font-size:14px;color:var(--soft);min-height:20px}
+.ptab td:nth-child(n+2){white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptab tr.best td:first-child{color:var(--gold);font-weight:800}
+.ptab .up{color:#8bd46a}.ptab .dn{color:#ff7a7a}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.cols h3{margin-bottom:8px}
+@media(max-width:860px){.sim{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div id="menu"></div>
+
+<header class="band"><div class="wrap">
+  <h1>Prefixos</h1>
+  <p class="lead">Toda arma e acessório pode vir com um <strong>prefixo</strong>, uma palavra antes do nome que muda os atributos. O <strong>Goblin Engenheiro</strong> reforja itens por moedas e sorteia um prefixo novo a cada vez. Teste a sorte no simulador.</p>
+  <div class="sim">
+    <div class="anvil" aria-live="polite">
+      <div><div class="item" id="itbox"><img id="itimg" src="img/w-terrablade.png" alt=""></div><div class="nm" id="nm">Terra Blade</div><div class="st" id="st">Clique em Reforjar.</div></div>
+      <img class="gob" src="img/goblin.png" alt="">
+    </div>
+    <div class="ctl">
+      <label>Item<select id="tipo"></select></label>
+      <button type="button" class="go" id="go">Reforjar</button>
+      <div class="stats"><div><b id="n">0</b><span>reforjas</span></div><div><b id="best">–</b><span>melhor prefixo</span></div><div><b id="hit">0</b><span>vezes que saiu o melhor</span></div></div>
+      <p class="hist" id="hist"></p>
+      <p class="note" style="margin:0">Simulação simplificada: aqui todos os prefixos possíveis têm a mesma chance. No jogo, o custo da reforja depende do valor do item e cai com a felicidade do Goblin.</p>
+    </div>
+  </div>
+</div></header>
+
+<section class="band alt" id="armas"><div class="wrap">
+  <h2>Prefixos de armas</h2>
+  <p>Cada tipo de arma tem os seus próprios prefixos. Os destacados em amarelo são os melhores.</p>
+  <div class="cols" id="tabs"></div>
+</div></section>
+
+<section class="band" id="acessorios"><div class="wrap two">
+  <div>
+    <h2>Prefixos de acessórios</h2>
+    <div class="scroll"><table class="ptab">
+      <thead><tr><th>Atributo</th><th>Melhor</th><th>Outros, do maior para o menor</th></tr></thead>
+      <tbody>
+        <tr class="best"><td>Defesa</td><td>Warding +4</td><td>Armored +3, Guarding +2, Hard +1</td></tr>
+        <tr class="best"><td>Dano</td><td>Menacing +4%</td><td>Angry +3%, Spiked +2%, Jagged +1%</td></tr>
+        <tr class="best"><td>Crítico</td><td>Lucky +4%</td><td>Precise +2%</td></tr>
+        <tr class="best"><td>Velocidade de movimento</td><td>Quick +4%</td><td>Hasty +3%, Fleeting +2%, Brisk +1%</td></tr>
+        <tr class="best"><td>Velocidade corpo a corpo</td><td>Violent +4%</td><td>Intrepid +3%, Rash +2%, Wild +1%</td></tr>
+        <tr class="best"><td>Mana</td><td>Arcane +20</td><td>–</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="panel">
+    <h3>Warding ou Menacing?</h3>
+    <p>É a grande dúvida dos jogadores. Uma regra prática:</p>
+    <ul>
+      <li><strong>Warding</strong> (defesa) no começo, no Expert e no Mestre, ou se você morre muito.</li>
+      <li><strong>Menacing</strong> (dano) quando você já desvia bem e quer acabar as lutas mais rápido.</li>
+      <li>Muita gente mistura: metade dos acessórios Warding e metade Menacing.</li>
+      <li><strong>Lucky</strong> perde para Menacing na maioria dos casos.</li>
+    </ul>
+    <p style="margin-bottom:0">Dica: reforje antes de combinar acessórios, porque o prefixo se perde ao usar o item numa receita.</p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic.<br><span style="font-size:12px;opacity:.75">Valores e imagens: Terraria Wiki. © Re-Logic.</span></div>
+  <div><a href="armas.html">Armas</a> · <a href="https://terraria.wiki.gg/wiki/Modifiers">Wiki: Modificadores</a></div>
+</div></footer>
+
+<script>
+{
+/* prefixo: [dano, velocidade, crítico, tamanho/vel. projétil, recuo, mana] em pontos percentuais */
+const P={
+ Godly:[15,0,5,0,15],Demonic:[15,0,5],Superior:[10,0,3,0,10],Ruthless:[18,0,0,0,-10],Unpleasant:[5,0,0,0,15],Forceful:[0,0,0,0,15],Keen:[0,0,3],Broken:[-30,0,0,0,-20],
+ Deadly:[10,10],Murderous:[7,6,3],Agile:[0,10,3],Quick:[0,10],Nimble:[0,5],Annoying:[-20,-15],
+ Legendary:[15,10,5,10,15],Savage:[10,0,0,10,10],Massive:[0,0,0,18],Sharp:[15],Dangerous:[5,0,2,5],Light:[0,15,0,0,-10],
+ Unreal:[15,10,5,10,15],Rapid:[0,15,0,10],Sighted:[10,0,3],Staunch:[10,0,0,0,15],
+ Mythical:[15,10,5,0,15,-10],Masterful:[15,0,0,0,5,-15],Mystic:[10,0,0,0,0,-15]};
+const G={
+ melee:{n:"Espadas (corpo a corpo)",img:"w-terrablade",item:"Terra Blade",best:"Legendary",pool:["Legendary","Savage","Massive","Sharp","Dangerous","Light","Godly","Demonic","Superior","Ruthless","Unpleasant","Forceful","Keen","Broken","Deadly","Murderous","Agile","Quick","Nimble","Annoying"]},
+ ranged:{n:"Armas de distância",img:"w-megashark",item:"Megashark",best:"Unreal",pool:["Unreal","Rapid","Sighted","Staunch","Godly","Demonic","Superior","Ruthless","Unpleasant","Forceful","Keen","Broken","Deadly","Murderous","Agile","Quick","Nimble","Annoying"]},
+ magic:{n:"Armas mágicas",img:"w-lastprism",item:"Último Prisma",best:"Mythical",pool:["Mythical","Masterful","Mystic","Godly","Demonic","Superior","Ruthless","Unpleasant","Forceful","Keen","Broken","Deadly","Murderous","Agile","Quick","Nimble","Annoying"]},
+ summon:{n:"Cajados de invocação",img:"w-stardustdragon",item:"Stardust Dragon",best:"Ruthless",pool:["Godly","Demonic","Superior","Ruthless","Unpleasant","Forceful","Keen","Broken"]}};
+const L=["dano","velocidade","crítico","tamanho/projétil","recuo","mana"];
+const fmt=v=>v.map((x,i)=>x?`${x>0&&i!=5?"+":""}${x}% ${L[i]}`:"").filter(Boolean).join(" · ")||"nenhum efeito";
+const val=p=>{const v=P[p]||[];return (v[0]||0)*2+(v[1]||0)+(v[2]||0)*1.5+(v[3]||0)*.5+(v[4]||0)*.3-(v[5]||0)*.5};
+let tipo="melee",cnt=0,best=null,hits=0,last=[];
+const sel=document.getElementById("tipo");
+sel.innerHTML=Object.entries(G).map(([k,g])=>`<option value="${k}">${g.item} (${g.n.toLowerCase()})</option>`).join("");
+function reset(){cnt=0;best=null;hits=0;last=[];const g=G[tipo];
+ document.getElementById("itimg").src=`img/${g.img}.png`;document.getElementById("nm").textContent=g.item;document.getElementById("nm").style.color="";
+ document.getElementById("st").textContent=`O melhor prefixo aqui é ${g.best}. Clique em Reforjar.`;upd()}
+function upd(){document.getElementById("n").textContent=cnt;document.getElementById("best").textContent=best||"–";document.getElementById("hit").textContent=hits;document.getElementById("hist").textContent=last.length?"Últimos: "+last.join(", "):""}
+document.getElementById("go").addEventListener("click",()=>{const g=G[tipo],p=g.pool[Math.floor(Math.random()*g.pool.length)];cnt++;
+ if(p==g.best)hits++;if(!best||val(p)>val(best))best=p;last.unshift(p);last=last.slice(0,6);
+ const nm=document.getElementById("nm"),v=val(p);nm.textContent=`${p} ${g.item}`;nm.style.color=p==g.best?"#ffd23f":v<0?"#9aa3b5":v>40?"#c07aff":"#8bd46a";
+ document.getElementById("st").textContent=fmt(P[p]);const b=document.getElementById("itbox");b.classList.remove("spark");void b.offsetWidth;b.classList.add("spark");upd()});
+sel.addEventListener("change",()=>{tipo=sel.value;reset()});reset();
+const col=(v,i)=>v?`<span class="${(i==5?-v:v)>0?"up":"dn"}">${v>0?"+":""}${v}%</span>`:"–";
+document.getElementById("tabs").innerHTML=Object.entries(G).map(([k,g])=>{const rows=[...g.pool].sort((a,b)=>val(b)-val(a));const mag=k=="magic";
+ return `<div><h3>${g.n}</h3><div class="scroll"><table class="ptab"><thead><tr><th>Prefixo</th><th>Dano</th><th>Vel.</th><th>Crít.</th>${mag?"<th>Mana</th>":"<th>Recuo</th>"}</tr></thead><tbody>${rows.map(p=>{const v=P[p];return `<tr class="${p==g.best?"best":""}"><td>${p}</td><td>${col(v[0]||0,0)}</td><td>${col(v[1]||0,1)}</td><td>${col(v[2]||0,2)}</td><td>${mag?col(v[5]||0,5):col(v[4]||0,4)}</td></tr>`}).join("")}</tbody></table></div></div>`}).join("")+`<div class="panel"><h3>Ioiôs, lanças e bumerangues</h3><p>Armas que não têm velocidade de ataque ajustável só recebem os prefixos <em>universais</em>. O melhor é <strong>Godly</strong> (+15% dano, +5% crítico, +15% recuo), seguido de <strong>Demonic</strong>.</p><h3 style="margin-top:14px">Cajados de invocação</h3><p style="margin:0">Para lacaios o recuo quase não faz diferença, então <strong>Ruthless</strong> (+18% dano, −10% recuo) é o melhor para invocadores.</p></div>`;
+}
+</script>
+<script src="menu.js"></script>
+</body>
+</html>
