@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Progressão dos mods</title>
+<meta name="description" content="Ordem recomendada dos chefes do Calamity, Fargo's Souls, Thorium e Spirit misturados aos do jogo base, com checklist.">
+<meta property="og:title" content="Progressão dos mods">
+<meta property="og:description" content="Ordem recomendada dos chefes do Calamity, Fargo's Souls, Thorium e Spirit misturados aos do jogo base, com checklist.">
+<meta property="og:image" content="thumb.png">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE occasion: guia de fã para quem joga com mods
+   IDEA uma linha do tempo única, em que os chefes do mod entram no meio dos chefes do jogo base
+   PICTURE a trilha vertical de chefes com retratos; os do mod brilham na cor do mod, os do jogo base ficam discretos
+   COLOUR fundo #12121a, cada mod com sua cor (Calamity vermelho, Fargo roxo, Thorium verde-água, Spirit ciano)
+   TYPE Pixelify Sans + Nunito
+   LAYOUT seletor de mod no topo com barra de progresso; trilha em coluna, dividida por fases */
+:root{--bg:#12121a;--bg2:#181822;--card:#20202c;--acc:#ff6a5a;--sh:#3a1a1a}
+.modsel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.modsel button{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;text-align:left;background:var(--card);border:3px solid #000;padding:10px 12px;cursor:pointer;color:var(--ink);font:inherit;box-shadow:inset 0 -6px 0 var(--c)}
+.modsel button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 28%,var(--card));box-shadow:inset 0 0 0 3px var(--c)}
+.modsel img{width:52px;height:48px;object-fit:contain;image-rendering:pixelated}
+.modsel b{font-family:"Pixelify Sans";font-size:20px;display:block}
+.modsel span{font-size:13px;color:var(--soft)}
+.bar{height:20px;background:#0b0b12;border:2px solid #000;margin-top:16px;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--c);transition:width .4s}
+.prog{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-weight:800}
+.prog button{font:600 14px Nunito;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:32px}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 14px}
+.opts label{display:flex;gap:8px;align-items:center;font-weight:600;min-height:36px}
+.opts input{width:20px;height:20px;accent-color:var(--c)}
+.fase{font-family:"Pixelify Sans";font-size:24px;margin:26px 0 10px;padding-left:12px;border-left:8px solid var(--fc)}
+.trail{list-style:none;padding:0;margin:0;position:relative}
+.trail::before{content:"";position:absolute;left:41px;top:0;bottom:0;width:4px;background:#2c2c3a}
+.st{position:relative;display:grid;grid-template-columns:86px minmax(0,1fr) 34px;gap:14px;align-items:center;margin:8px 0;cursor:pointer}
+.st .pic{width:86px;height:70px;display:grid;place-items:center;background:#0b0b12;border:3px solid #000;position:relative;z-index:1}
+.st .pic img{max-width:78px;max-height:62px;image-rendering:pixelated;object-fit:contain}
+.st .tx{background:var(--card);border:2px solid #000;padding:10px 14px;box-shadow:inset 0 0 0 2px var(--line)}
+.st.mod .pic{border-color:var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 55%,transparent)}
+.st.mod .tx{border-left:6px solid var(--c)}
+.st.van .tx b{color:var(--soft);font-weight:700}
+.st.van .pic img{filter:saturate(.55) brightness(.85)}
+.st b{font-size:17px}
+.st small{display:block;font-size:14px;color:var(--soft);margin-top:2px}
+.st .tag{display:inline-block;font-size:11px;font-weight:800;padding:1px 6px;margin-left:6px;vertical-align:2px;background:var(--c);color:#111}
+.st .tag.v{background:#3a3a4a;color:#ddd}
+.st input{width:26px;height:26px;accent-color:var(--c)}
+.st.ok .pic::after{content:"✓";position:absolute;right:-8px;top:-10px;background:#ffd23f;color:#111;font:800 15px Nunito;width:24px;height:24px;display:grid;place-items:center;border:2px solid #000}
+.st.ok .tx{opacity:.7}
+.ou{font-size:13px;color:var(--soft);margin:-2px 0 2px 100px}
+@media(max-width:860px){.modsel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.st{grid-template-columns:64px minmax(0,1fr) 30px;gap:10px}.st .pic{width:64px;height:56px}.st .pic img{max-width:56px;max-height:48px}.trail::before{left:30px}.ou{margin-left:74px}.modsel button{grid-template-columns:40px minmax(0,1fr)}.modsel img{width:40px;height:36px}}
+</style>
+</head>
+<body>
+<div id="menu"></div>
+
+<header class="band" style="padding-bottom:20px"><div class="wrap">
+  <h1>Progressão dos mods</h1>
+  <p class="lead">Com mods, os chefes novos entram no meio dos chefes do jogo base. Escolha o mod para ver a ordem recomendada completa e marque o que já derrotou: cada mod tem o seu próprio checklist, salvo neste navegador.</p>
+  <div class="modsel" id="mods"></div>
+  <div class="bar"><i id="barra"></i></div>
+  <div class="prog"><span id="txt"></span><button type="button" id="zerar">Recomeçar este mod</button></div>
+</div></header>
+
+<section class="band alt"><div class="wrap">
+  <div class="opts">
+    <label><input type="checkbox" id="soMod">Mostrar só os chefes do mod</label>
+    <label><input type="checkbox" id="falta">Esconder os já derrotados</label>
+  </div>
+  <p class="note" id="fonte" style="margin:0 0 6px"></p>
+  <div id="lista"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic nem com os autores dos mods.<br><span style="font-size:12px;opacity:.75">Ordem e imagens: wikis do Calamity, Thorium, Fargo's Mods, Spirit e Terraria.</span></div>
+  <div><a href="progressao.html">Progressão do jogo base</a> · <a href="chefes.html">Chefes</a></div>
+</div></footer>
+
+<script>
+{
+/* Entrada: [img, nome, é do mod (1) ou jogo base (0), nota] ; "|" separa fases ; ["ou"] indica que a próxima é alternativa */
+const V={rei:["b-rei","Rei Slime"],olho:["b-olho","Olho de Cthulhu"],dev:["b-devorador","Devorador de Mundos / Cérebro de Cthulhu"],abelha:["b-abelha","Abelha Rainha"],deer:["b-deerclops","Deerclops"],esq:["b-esqueletron","Esqueletron"],parede:["b-parede","Parede de Carne"],rainha:["b-rainha","Rainha Slime"],gemeos:["b-gemeos","Os Gêmeos"],destr:["b-destruidor","O Destruidor"],prime:["b-prime","Esqueletron Primordial"],plant:["b-plantera","Plantera"],golem:["b-golem","Golem"],duque:["b-duque","Duque Peixe-Dragão"],imp:["b-imperatriz","Imperatriz da Luz"],cult:["b-cultista","Cultista Lunático"],lua:["b-lua","Senhor da Lua"]};
+const v=k=>[V[k][0],V[k][1],0,""];
+const MODS={
+ calamity:{n:"Calamity",c:"#ff5a4a",img:"c-scal",fonte:"Ordem oficial da página de chefes da Calamity Mod Wiki.",L:[
+  "Pré-Hardmode",v("rei"),["c-scourge","Desert Scourge",1,"Invocado com o Desert Medallion no Deserto."],v("olho"),["c-crabulon","Crabulon",1,"Caranguejo de cogumelos do bioma de Cogumelo Brilhante."],v("dev"),["c-hive","The Hive Mind / The Perforators",1,"Chefe do bioma maligno do mod: um ou outro, conforme o mundo."],v("abelha"),v("deer"),v("esq"),["c-slimegod","The Slime God",1,"O último chefe do mod antes da Parede de Carne."],v("parede"),
+  "Hardmode",v("rainha"),["c-cryogen","Cryogen",1,"Na Neve, no começo do Hardmode."],v("gemeos"),["c-aquatic","Aquatic Scourge",1,"No Mar Sulfúrico."],v("destr"),["c-brimstone","Brimstone Elemental",1,"No Penhasco de Enxofre, no Submundo."],v("prime"),["c-clone","Calamitas Clone",1,"Depois dos três chefes mecânicos."],v("plant"),["c-leviathan","Leviathan e Anahita",1,"No Oceano, depois da Plantera."],["c-aureus","Astrum Aureus",1,"Na Infecção Astral."],v("golem"),v("duque"),["c-plague","The Plaguebringer Goliath",1,"Na Selva."],v("imp"),["c-ravager","Ravager",1,"Uma fortaleza de carne e pedra."],v("cult"),["c-deus","Astrum Deus",1,"Verme cósmico, antes do Senhor da Lua."],v("lua"),
+  "Pós-Senhor da Lua",["c-guardians","Profaned Guardians",1,"Três guardiões flamejantes."],["c-folly","Dragonfolly",1,"Um pássaro-dragão elétrico."],["c-providence","Providence",1,"A Deusa Profanada."],["c-void","Ceaseless Void",1,"Um dos três sentinelas do Devorador."],["c-weaver","Storm Weaver",1,"Outro sentinela."],["c-signus","Signus",1,"O último sentinela."],["c-polter","Polterghast",1,"Fantasma gigante da Masmorra."],["c-oldduke","The Old Duke",1,"Versão mutada do Duque Peixe-Dragão."],["c-dog","The Devourer of Gods",1,"Verme cósmico enorme."],["c-yharon","Yharon",1,"O dragão fênix."],["c-exo","Exo Mechs",1,"As máquinas de Draedon. Podem ser enfrentadas antes ou depois da Calamitas."],["c-scal","Supreme Witch, Calamitas",1,"A batalha final da história."]]},
+ fargo:{n:"Fargo's Souls",c:"#b56bff",img:"f-mutante",fonte:"Ordem montada com as indicações de cada chefe na Fargo's Mods Wiki.",L:[
+  "Pré-Hardmode",["f-esquilo","Trojan Squirrel",1,"Feito para antes do Rei Slime."],v("rei"),v("olho"),["f-caixao","Cursed Coffin",1,"Na Pirâmide, antes do chefe do bioma maligno."],v("dev"),v("abelha"),v("deer"),v("esq"),["f-deviantt","Deviantt",1,"O último desafio antes da Parede de Carne."],v("parede"),
+  "Hardmode",v("rainha"),["f-baron","Banished Baron",1,"Qualquer momento do Hardmode; ideal antes dos mecânicos."],v("gemeos"),v("destr"),v("prime"),["f-lifelight","Lifelight",1,"Recomendado depois dos três chefes mecânicos."],v("plant"),v("golem"),v("duque"),v("imp"),v("cult"),v("lua"),
+  "Pós-Senhor da Lua",["f-campeao","Os 9 Campeões",1,"Cada um dropa os Encantamentos da sua Força."],["f-abom","Abominationn",1,"Obrigatório: dropa as Energias Abomináveis."],["f-mutante","Mutante",1,"O chefe final do mod."]]},
+ thorium:{n:"Thorium",c:"#4ad6c0",img:"h-primordials",fonte:"Ordem recomendada da página de chefes da Thorium Mod Wiki. Depois do Golem, a ordem segue o jogo base.",L:[
+  "Pré-Hardmode",["h-thunderbird","The Grand Thunder Bird",1,"O primeiro e mais fácil; de dia, no Deserto."],v("rei"),v("olho"),v("dev"),["h-jellyfish","Queen Jellyfish",1,"Perto do Oceano, de dia."],v("deer"),v("abelha"),["h-viscount","Viscount",1,"No subsolo."],v("esq"),["h-granite","Granite Energy Storm",1,"Nas cavernas de granito."],["h-champion","Buried Champion",1,"Nas cavernas de mármore."],["h-scouter","Star Scouter",1,"Difícil; ligado às Ilhas Flutuantes."],v("parede"),
+  "Hardmode",["h-borean","Borean Strider",1,"Nas nevascas da Neve."],["h-coznix","Fallen Beholder",1,"Invocado com a Lente do Vazio."],v("rainha"),v("gemeos"),v("destr"),v("prime"),["h-lich","Lich",1,"Perto do Cemitério Natural."],v("plant"),v("golem"),["h-abyssion","The Forgotten One",1,"Nas Profundezas Aquáticas, depois da Plantera."],v("duque"),v("imp"),v("cult"),v("lua"),
+  "Pós-Senhor da Lua",["h-primordials","The Primordials",1,"O chefe final: Aquaius, Omnicide e Slag Fury."]]},
+ spirit:{n:"Spirit",c:"#5ff0ff",img:"s-atlas",fonte:"Ordem montada com as indicações de cada chefe na Spirit Mod Wiki.",L:[
+  "Pré-Hardmode",v("rei"),["s-scarabeus","Scarabeus",1,"No Deserto, de dia. O primeiro chefe do mod."],v("olho"),["s-moonjelly","Moon Jelly Wizard",1,"Depois do Olho de Cthulhu."],v("dev"),["s-vinewrath","Vinewrath Bane",1,"No fundo do Briar."],v("abelha"),["s-avian","Ancient Avian",1,"Na mesma fase da Abelha Rainha."],v("deer"),v("esq"),["s-starplate","Starplate Voyager",1,"No Campo de Asteroides."],v("parede"),
+  "Hardmode",["s-infernon","Infernon",1,"No Submundo, no começo do Hardmode."],v("rainha"),v("gemeos"),v("destr"),v("prime"),["s-dusking","Dusking",1,"Junto ou depois dos chefes mecânicos."],v("plant"),v("golem"),["s-atlas","Atlas",1,"Entre o Golem e o Cultista. Opcional."],v("duque"),v("imp"),v("cult"),v("lua")]}};
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const slug=s=>"x-"+norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let mod="calamity";try{mod=localStorage.getItem("tg-modatual")||"calamity"}catch(e){}
+if(location.hash&&MODS[location.hash.slice(1)])mod=location.hash.slice(1);
+if(!MODS[mod])mod="calamity";
+const KEY=m=>"tg-modprog-"+m;let ok={};
+function load(){ok={};try{ok=JSON.parse(localStorage.getItem(KEY(mod))||"{}")||{}}catch(e){}}
+const save=()=>{try{localStorage.setItem(KEY(mod),JSON.stringify(ok));localStorage.setItem("tg-modatual",mod)}catch(e){}};
+const soMod=document.getElementById("soMod"),falta=document.getElementById("falta");
+function render(){const M=MODS[mod];document.documentElement.style.setProperty("--c",M.c);
+ document.getElementById("mods").innerHTML=Object.entries(MODS).map(([k,m])=>{const tot=m.L.filter(x=>Array.isArray(x)).length;let n=0;try{n=Object.keys(JSON.parse(localStorage.getItem(KEY(k))||"{}")).length}catch(e){}if(k==mod)n=Object.keys(ok).length;return `<button type="button" data-m="${k}" style="--c:${m.c}" aria-pressed="${k==mod}"><img src="img/${m.img}.png" alt=""><span><b>${m.n}</b><span>${n} de ${tot} chefes</span></span></button>`}).join("");
+ const all=M.L.filter(x=>Array.isArray(x)),n=all.filter(x=>ok[x[0]]).length;
+ document.getElementById("barra").style.width=(n/all.length*100)+"%";
+ document.getElementById("txt").textContent=`${M.n}: ${n} de ${all.length} chefes derrotados`+(n==all.length?". Mod zerado!":"");
+ document.getElementById("fonte").textContent=M.fonte;
+ let h="",open=false;
+ M.L.forEach(x=>{if(typeof x=="string"){if(open)h+="</ol>";const fc=x.startsWith("Pré")?"#8bd46a":x.startsWith("Hard")?"#ff8ab0":"#7ee0ff";h+=`<h2 class="fase" style="--fc:${fc}">${x}</h2><ol class="trail">`;open=true;return}
+  const [img,nm,isMod,nota]=x;if(soMod.checked&&!isMod)return;if(falta.checked&&ok[img])return;
+  h+=`<li><label class="st ${isMod?"mod":"van"} ${ok[img]?"ok":""}" id="${slug(nm)}"><span class="pic"><img src="img/${img}.png" alt="" loading="lazy"></span><span class="tx"><b>${esc(nm)}</b><span class="tag ${isMod?"":"v"}">${isMod?M.n:"jogo base"}</span>${nota?`<small>${esc(nota)}</small>`:""}</span><input type="checkbox" data-k="${img}" ${ok[img]?"checked":""} aria-label="Derrotei ${esc(nm)}"></label></li>`});
+ if(open)h+="</ol>";document.getElementById("lista").innerHTML=h}
+document.getElementById("mods").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;mod=b.dataset.m;load();try{localStorage.setItem("tg-modatual",mod)}catch(e){}render()});
+document.getElementById("lista").addEventListener("change",e=>{const c=e.target.closest("input[data-k]");if(!c)return;if(c.checked)ok[c.dataset.k]=1;else delete ok[c.dataset.k];save();const y=scrollY;render();scrollTo(0,y)});
+[soMod,falta].forEach(x=>x.addEventListener("change",render));
+const z=document.getElementById("zerar");z.addEventListener("click",()=>{if(z.dataset.c){ok={};save();render();z.textContent="Recomeçar este mod";delete z.dataset.c}else{z.dataset.c=1;z.textContent="Clique de novo para confirmar"}});
+load();render();
+}
+</script>
+<script src="menu.js"></script>
+</body>
+</html>
