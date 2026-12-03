@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Dicas de Terraria</title>
+<meta name="description" content="Dezenas de dicas de Terraria por tema: começo, combate, exploração, construção, multijogador e mods.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Guia Terraria">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Dicas de Terraria">
+<meta property="og:description" content="Dezenas de dicas de Terraria por tema: começo, combate, exploração, construção, multijogador e mods.">
+<meta property="og:url" content="https://rodrigues667.github.io/Site-Terraria/dicas.html">
+<meta property="og:image" content="https://rodrigues667.github.io/Site-Terraria/thumb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rodrigues667.github.io/Site-Terraria/thumb.png">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE everyday: mural de dicas
+   IDEA placas de madeira com dicas, como as placas que os jogadores escrevem no jogo
+   PICTURE uma placa grande com a dica sorteada no topo, com botão para sortear outra
+   COLOUR fundo #16131a, madeira #8a5a35, texto escuro nas placas
+   TYPE Pixelify Sans + Nunito
+   LAYOUT placa sorteada; abas por tema; dicas em grade */
+:root{--bg:#16131a;--bg2:#1c1822;--card:#25202d;--acc:#8bd46a;--sh:#3a2410}
+.placa{position:relative;margin:22px auto 0;max-width:760px;background:#a0703a;border:4px solid #3a2414;box-shadow:inset 0 0 0 4px #c49050,0 8px 0 rgba(0,0,0,.4);padding:26px 30px;color:#2a1a0e;text-align:center;border-radius:4px}
+.placa::after{content:"";position:absolute;left:50%;bottom:-46px;width:16px;height:42px;background:#6b4227;border:3px solid #3a2414;transform:translateX(-50%)}
+.placa small{font:700 14px Nunito;letter-spacing:.02em;color:#4a2a10}
+.placa p{font:500 clamp(20px,2.6vw,26px)/1.35 "Pixelify Sans";margin:8px 0 14px}
+.placa button{font:700 15px Nunito;background:#2a1a0e;color:#ffe0a0;border:2px solid #000;padding:8px 16px;cursor:pointer;min-height:42px;border-radius:4px}
+.dk{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:6px}
+.dk li{list-style:none;background:var(--card);border:2px solid #000;padding:12px 14px;border-left:6px solid var(--c)}
+.dk{padding:0}
+.dk small{display:block;font-weight:800;color:var(--c);font-size:12px;margin-bottom:3px}
+</style>
+</head>
+<body>
+<div id="menu"></div>
+<header class="band" style="padding-bottom:70px"><div class="wrap">
+  <h1>Dicas</h1>
+  <p class="lead">60 dicas curtas para jogar melhor, separadas por tema. Sorteie uma na placa ou explore todas.</p>
+  <div class="placa"><small id="pt"></small><p id="pd" aria-live="polite"></p><button type="button" id="sorteia">Sortear outra dica</button></div>
+</div></header>
+<section class="band alt"><div class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <ul class="dk" id="lista"></ul>
+</div></section>
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic.</div>
+  <div><a href="./">Início</a> · <a href="sobre.html">Sobre</a></div>
+</div></footer>
+<script>
+{
+const T={"Começo": ["Construa uma casa antes da primeira noite.", "Fale com o Guia e mostre itens a ele para descobrir receitas.", "Junte bastante madeira e pedra logo no início.", "Use tochas à vontade: luz evita sustos nas cavernas.", "Carregue cordas e plataformas para voltar das cavernas.", "Quebre potes nas cavernas: eles dão poções, moedas e tochas.", "Guarde itens em baús; só as moedas ficam em risco ao morrer.", "Procure Cristais de Vida: cada um dá +20 de vida.", "Pegue estrelas caídas à noite para fazer Cristais de Mana.", "Faça uma cama e use-a para mudar o seu ponto de renascimento."], "Combate": ["Monte uma arena antes de cada chefe.", "Beba Pele de Ferro, Regeneração e Rapidez antes das lutas difíceis.", "Mobilidade ganha lutas: botas, ganchos e asas primeiro.", "Reforje acessórios até Warding ou Menacing.", "Use emblemas da Parede de Carne para +15% de dano na sua classe.", "Comida com o buff Bem Alimentado melhora vários atributos.", "Fogueira, Lanterna de Coração e mel aumentam a regeneração.", "Estude os padrões do chefe: cada um avisa antes de atacar.", "Armas que atravessam inimigos são ótimas contra vermes.", "Se estiver perdendo muito, volte e melhore o equipamento."], "Exploração": ["Cave com 3 blocos de largura para não ficar preso.", "A Poção de Espeleólogo mostra minérios e tesouros.", "Use a Poção de Retorno para voltar para casa na hora.", "Um Hellevator facilita muito as viagens ao Submundo.", "Baús dourados podem ser Mímicos.", "Ilhas flutuantes guardam a Starfury e a Ferradura da Sorte.", "A Masmorra só pode ser explorada depois do Esqueletron.", "Leve uma Poção de Pele de Obsidiana para o Submundo.", "O Mapa Celular junta várias informações num item só.", "Marque lugares importantes no mapa com pilones."], "Construção": ["Use o martelo para fazer rampas e meio-blocos.", "Varie paredes de fundo para dar profundidade às casas.", "Duas casas podem dividir a mesma parede lateral.", "Girassóis protegem a vila da Corrupção e do Carmim.", "Use a Régua do Goblin para medir as construções.", "Pinte blocos com o pincel do Pintor.", "Coloque NPCs em biomas que eles gostam.", "Um fosso de 3 blocos impede biomas malignos de se espalharem.", "A Poção de Construtor aumenta o alcance para colocar blocos.", "Plante ervas em vasos perto de casa."], "Multijogador": ["Escolham a mesma equipe para compartilhar buffs.", "A Poção de Buraco de Minhoca leva até um amigo.", "Combinem classes diferentes.", "Chefes ganham mais vida com mais jogadores.", "O Curandeiro do Thorium brilha no multijogador.", "Deixem um baú comunitário para materiais.", "Combinem quem lidera cada luta.", "Um servidor dedicado deixa o mundo sempre online.", "A porta padrão para jogar por IP é 7777.", "Desliguem o PvP se não quiserem acidentes."], "Mods": ["Instale mods pelo tModLoader, que é gratuito.", "Comece com um mod de cada vez.", "Use o Boss Checklist para ver a ordem dos chefes.", "Leia a wiki de cada mod antes de começar.", "O Calamity deixa os chefes do jogo base mais difíceis.", "O Fargo's Mutant Mod facilita invocar chefes e eventos.", "Faça backup dos mundos antes de adicionar mods.", "Mods grandes pedem mais memória do computador.", "Nem todo mod combina com outro: confira a compatibilidade.", "Mundos com mods devem ser criados depois de ativar os mods."]};const C={"Começo":"#8bd46a","Combate":"#ff6a5a","Exploração":"#7ee0ff","Construção":"#e8c66a","Multijogador":"#c07aff","Mods":"#ff8ab0"};
+const ALL=[];Object.entries(T).forEach(([k,v])=>v.forEach(t=>ALL.push([k,t])));
+let cat="*";const tabs=document.getElementById("tabs");
+tabs.innerHTML=[["*","Todas"],...Object.keys(T).map(k=>[k,k])].map(([v,n])=>`<button type="button" data-v="${v}">${n}</button>`).join("");
+function render(){tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==cat));
+ document.getElementById("lista").innerHTML=ALL.filter(a=>cat=="*"||a[0]==cat).map(([k,t])=>`<li style="--c:${C[k]}"><small>${k}</small>${t}</li>`).join("")}
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b){cat=b.dataset.v;render()}});
+let i=Math.floor(Math.random()*ALL.length);
+function sorteia(){const a=ALL[i];document.getElementById("pt").textContent="Dica · "+a[0];document.getElementById("pd").textContent=a[1]}
+document.getElementById("sorteia").onclick=()=>{let j;do{j=Math.floor(Math.random()*ALL.length)}while(j==i&&ALL.length>1);i=j;sorteia()};
+sorteia();render();
+}
+</script>
+<script src="menu.js"></script>
+</body>
+</html>

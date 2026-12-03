@@ -48,6 +48,30 @@ nav a{color:var(--soft);text-decoration:none;font-weight:600;font-size:15px;padd
 nav a:hover{color:var(--gold)}
 .hero{position:relative;height:min(86svh,760px);min-height:520px;background:linear-gradient(var(--sky),var(--sky2))}
 .hero svg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.hero{transition:background .8s}
+.hero.noite{background:linear-gradient(#070b24,#1d2a66)}
+.hero.noite .t{color:#dfe6ff}
+.hero .astro{cursor:pointer}
+@keyframes nuvem{from{transform:translateX(-8%)}to{transform:translateX(8%)}}
+@keyframes pisca{0%,100%{opacity:.2}50%{opacity:1}}
+.hero .nuv{animation:nuvem 22s ease-in-out infinite alternate;pointer-events:none}
+.hero .est{animation:pisca 3s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.hero .nuv,.hero .est{animation:none}}
+.passo{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:stretch}
+.ask label{font-weight:800;display:block;margin-bottom:6px}
+.ask select{font:16px Nunito;width:100%;padding:11px;border:2px solid #000;background:#262a3d;color:#fff}
+.prox{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;margin-top:14px}
+.prox .pi{height:110px;display:grid;place-items:center;background:rgba(0,0,0,.35);border:2px solid #000}
+.prox img{max-width:104px;max-height:100px;image-rendering:pixelated;object-fit:contain}
+.prox h3{font-size:26px;margin:2px 0 6px}
+.prox p{margin:.2em 0;font-size:15px}
+.prox .lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.prox .lk a{font:700 14px Nunito;background:#4cbf3a;color:#08210a;padding:6px 12px;border:2px solid #08210a;text-decoration:none}
+.dica{display:flex;flex-direction:column;justify-content:space-between}
+.dica blockquote{margin:8px 0 12px;font-size:18px;line-height:1.5}
+.dica button{align-self:flex-start;font:700 15px Nunito;background:#3a4bb0;color:#fff;border:2px solid #000;padding:8px 14px;cursor:pointer;min-height:42px}
+@media(max-width:860px){.passo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.prox{grid-template-columns:minmax(0,1fr)}.prox .pi{height:90px}}
 .hero .t{position:relative;z-index:2;padding-top:clamp(28px,6vw,72px);color:#0d2340;max-width:620px}
 .hero h1{font-size:clamp(56px,10vw,112px);color:#fff;text-shadow:4px 4px 0 #1b6b2a,8px 8px 0 #0d2340}
 .hero p{font-size:clamp(17px,2vw,20px);font-weight:600}
@@ -132,6 +156,19 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   </div>
 </header>
 
+<section class="band" style="background:#1a1d2e" id="passo"><div class="wrap passo">
+  <div class="panel ask">
+    <h2 style="font-size:clamp(26px,3.4vw,36px)">Seu próximo passo</h2>
+    <label for="ultimo">Qual foi o último chefe que você derrotou?</label>
+    <select id="ultimo"></select>
+    <div class="prox" id="prox" aria-live="polite"></div>
+  </div>
+  <div class="panel dica">
+    <div><h3>Dica do dia</h3><div style="display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start;margin-top:10px"><img src="img/guia.png" alt="" style="width:52px;height:70px;object-fit:contain;image-rendering:pixelated"><blockquote id="dicaTxt" style="margin:0"></blockquote></div></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button type="button" id="outraDica">Outra dica</button><a href="dicas.html" style="font-weight:800">Ver as 60 dicas →</a><a href="glossario.html" style="font-weight:800">Glossário →</a></div>
+  </div>
+</div></section>
+
 <section class="band dirt" id="sobre"><div class="wrap two">
   <div>
     <h2>O que é Terraria?</h2>
@@ -175,6 +212,8 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
     <a href="prefixos.html" style="--c:#7a4a10"><b>Prefixos</b><span>Melhores prefixos e simulador de reforja.</span></a>
     <a href="receitas.html" style="--c:#2a5a2a"><b>Receitas</b><span>Árvores de fabricação da Zenith e mais.</span></a>
     <a href="conquistas.html" style="--c:#6a5a10"><b>Conquistas</b><span>As 137 conquistas com checklist.</span></a>
+    <a href="dicas.html" style="--c:#6a4a1a"><b>Dicas</b><span>60 dicas por tema e uma placa que sorteia.</span></a>
+    <a href="glossario.html" style="--c:#2a4a6a"><b>Glossário</b><span>50 termos do jogo explicados.</span></a>
     <a href="quiz.html" style="--c:#7a1a9a"><b>Quiz</b><span>Descubra sua classe e adivinhe chefes.</span></a>
     <a href="progressao-mods.html" style="--c:#7a2a5a"><b>Progressão dos mods</b><span>Ordem dos chefes com Calamity, Fargo, Thorium e Spirit.</span></a>
     <a href="chefes-mods.html" style="--c:#6a1a2a"><b>Chefes dos mods</b><span>Fichas do Calamity e do Fargo's Souls.</span></a>
@@ -347,12 +386,18 @@ document.getElementById("seedList").innerHTML=SEEDS.map(([k,d])=>`<div><code>${k
 /* cena em blocos */
 const s=document.getElementById("scene");
 function rnd(seed){let x=seed;return()=>(x=x*16807%2147483647)/2147483647}
-function draw(){const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+const hh=new Date().getHours();let noite=hh>=19||hh<6;const heroEl=document.querySelector(".hero");
+function draw(){const W=s.clientWidth,H=s.clientHeight;if(!W)return;heroEl.classList.toggle("noite",noite);const AX=W<600?W*.88:W*.82,AY=W<600?H*.05:H*.16,AR=W<600?.55:1;
  const B=W<600?14:18,cols=Math.ceil(W/B)+1,rows=Math.ceil(H/B)+1,r=rnd(42),base=Math.floor(rows*(W<600?.72:.6));
- let o=`<circle cx="${W*.82}" cy="${H*.16}" r="${B*2.6}" fill="#fff6a8"/><circle cx="${W*.82}" cy="${H*.16}" r="${B*3.6}" fill="#fff6a8" opacity=".25"/>`;
- for(let k=0;k<3;k++){const cx=W*(.5+r()*.42),cy=H*(.06+r()*.2);o+=`<g fill="#fff" opacity=".9"><rect x="${cx}" y="${cy}" width="${B*6}" height="${B}"/><rect x="${cx+B}" y="${cy-B}" width="${B*3}" height="${B}"/><rect x="${cx-B}" y="${cy+B}" width="${B*8}" height="${B}"/></g>`}
+ let o="";
+ if(noite){const rs=rnd(7);for(let k=0;k<70;k++){const z=rs()>.85?4:2;o+=`<rect class="est" style="animation-delay:${(rs()*3).toFixed(2)}s" x="${(rs()*W)|0}" y="${(rs()*H*.5)|0}" width="${z}" height="${z}" fill="#fff"/>`}
+  o+=`<g class="astro" data-tip="Clique para virar dia"><circle cx="${AX}" cy="${AY}" r="${B*3.6*AR}" fill="#cfd8ff" opacity=".18"/><circle cx="${AX}" cy="${AY}" r="${B*2.6*AR}" fill="#eef2ff"/><circle cx="${AX-B*AR}" cy="${AY-B*.6*AR}" r="${B*.6*AR}" fill="#c8d0ea"/><circle cx="${AX+B*.9*AR}" cy="${AY+B*.8*AR}" r="${B*.45*AR}" fill="#c8d0ea"/></g>`}
+ else o+=`<g class="astro" data-tip="Clique para virar noite"><circle cx="${AX}" cy="${AY}" r="${B*3.6*AR}" fill="#fff6a8" opacity=".25"/><circle cx="${AX}" cy="${AY}" r="${B*2.6*AR}" fill="#fff6a8"/></g>`;
+ o+=`<g class="nuv" opacity="${noite?.25:.9}">`;
+ for(let k=0;k<3;k++){const cx=W*(.5+r()*.42),cy=H*(.06+r()*.2);o+=`<g fill="#fff"><rect x="${cx}" y="${cy}" width="${B*6}" height="${B}"/><rect x="${cx+B}" y="${cy-B}" width="${B*3}" height="${B}"/><rect x="${cx-B}" y="${cy+B}" width="${B*8}" height="${B}"/></g>`}
+ o+=`</g>`;
  // colinas ao fundo
- o+=`<path d="M0 ${H*.62} Q${W*.2} ${H*.45} ${W*.42} ${H*.6} T${W} ${H*.52} V${H} H0Z" fill="#7cc4a0" opacity=".55"/>`;
+ o+=`<path d="M0 ${H*.62} Q${W*.2} ${H*.45} ${W*.42} ${H*.6} T${W} ${H*.52} V${H} H0Z" fill="${noite?"#2a4a5a":"#7cc4a0"}" opacity=".55"/>`;
  const h=[];let y=base;
  for(let c=0;c<cols;c++){y+=Math.round((r()-.5)*2.2);y=Math.max(base-4,Math.min(base+3,y));h.push(y)}
  for(let c=0;c<cols;c++){const x=c*B,t=h[c];
@@ -365,9 +410,25 @@ function draw(){const W=s.clientWidth,H=s.clientHeight;if(!W)return;
  function d0(c){return c%9==2&&!(W>=600&&c*B<W*.48)}
  // personagem
  const pc=Math.floor(cols*.62),py=h[pc]*B;
- o+=`<g transform="translate(${pc*B},${py-B*3})"><rect width="${B}" height="${B}" fill="#f2c39a"/><rect y="0" width="${B}" height="${B*.3}" fill="#5a3418"/><rect y="${B}" width="${B}" height="${B}" fill="#3a74c9"/><rect y="${B*2}" width="${B}" height="${B}" fill="#2a2f45"/><rect x="${B}" y="${B*.9}" width="${B*.25}" height="${B*1.3}" fill="#c47a3a" transform="rotate(-30 ${B} ${B})"/></g>`;
+ o+=`<image href="img/guia.png" x="${pc*B-B*.5}" y="${py-B*3.2}" width="${B*2}" height="${B*3.2}" preserveAspectRatio="xMidYMax meet" style="image-rendering:pixelated"/>`;
+ if(noite)o+=`<image href="img/zumbi.png" x="${pc*B+B*7}" y="${py-B*3.2}" width="${B*2}" height="${B*3.2}" preserveAspectRatio="xMidYMax meet" style="image-rendering:pixelated"/><image href="img/olho.png" x="${W*.6}" y="${H*.3}" width="${B*2.4}" height="${B*2}" style="image-rendering:pixelated"/>`;
  s.innerHTML=o}
 const ro=new ResizeObserver(draw);ro.observe(s);
+s.addEventListener("click",e=>{if(e.target.closest(".astro")){noite=!noite;draw();if(window.tgAvisa)window.tgAvisa(noite?"A noite chegou...":"Bom dia!",noite?"Cuidado com zumbis e olhos demoníacos.":"Os monstros da noite foram embora.",noite?"img/olho.png":"img/guia.png")}});
+/* assistente: próximo passo */
+const BOS=[["b-rei","Rei Slime","Coroa de Slime, ou chuva de slimes.","Plataformas no alto e arma à distância.",2],["b-olho","Olho de Cthulhu","Olho Suspeito à noite.","Na fase dois, corra em linha reta com botas.",2],["b-devorador","Devorador de Mundos / Cérebro de Cthulhu","Comida de Verme ou Espinha Sangrenta no bioma maligno.","Armas que atravessam inimigos ajudam muito.",3],["b-abelha","Abelha Rainha","Abeemination na Selva.","Lute fora da colmeia.",4],["b-esqueletron","Esqueletron","Falar com o Velho na Masmorra à noite.","Destrua as mãos primeiro.",4],["b-deerclops","Deerclops","Coisa de Cervo na Neve.","Pule as ondas de gelo.",4],["b-parede","Parede de Carne","Boneca Vodu do Guia na lava do Submundo.","Faça uma ponte longa antes.",5],["b-rainha","Rainha Slime","Cristal Gelatinoso no Sagrado subterrâneo.","Fique em movimento.",6],["b-gemeos","Os Gêmeos","Olho Mecânico à noite.","Pista longa e asas.",7],["b-destruidor","O Destruidor","Verme Mecânico à noite.","Armas que perfuram.",7],["b-prime","Esqueletron Primordial","Crânio Mecânico à noite.","Foque a cabeça.",7],["b-plantera","Plantera","Bulbo rosa na Selva subterrânea.","Cave túneis longos antes.",7],["b-golem","Golem","Célula Lihzahrd no altar do Templo.","Bloqueie os dardos do templo.",7],["b-duque","Duque Peixe-Dragão","Pescar no Oceano com Minhoca Trufa.","Não saia do Oceano.",8],["b-imperatriz","Imperatriz da Luz","Matar a Borboleta Prismática no Sagrado à noite.","À noite ela é mais fácil.",8],["b-cultista","Cultista Lunático","Matar os cultistas na porta da Masmorra.","Ataque o clone verdadeiro.",8],["b-lua","Senhor da Lua","Quebrar os 4 Pilares Celestiais.","Arena enorme e muita mobilidade.",8]];
+const sel=document.getElementById("ultimo"),px=document.getElementById("prox");
+sel.innerHTML=`<option value="-1">Nenhum ainda, estou começando</option>`+BOS.map((b,i)=>`<option value="${i}">${b[1]}</option>`).join("");
+let feitos={};try{feitos=JSON.parse(localStorage.getItem("tg-chefes")||"{}")||{}}catch(e){}
+let ult=-1;BOS.forEach((b,i)=>{if(feitos[b[0]])ult=i});sel.value=String(ult);
+function prox(){const i=+sel.value,n=BOS[i+1];
+ if(!n){px.innerHTML=`<div class="pi"><img src="img/w-zenith.png" alt=""></div><div><h3>Você zerou o jogo base!</h3><p>Que tal um desafio maior? Experimente um mod.</p><div class="lk"><a href="progressao-mods.html">Progressão dos mods</a><a href="conquistas.html">Conquistas</a></div></div>`;return}
+ px.innerHTML=`<div class="pi"><img src="img/${n[0]}.png" alt=""></div><div><small style="color:#ffd23f;font-weight:800">Seu próximo chefe</small><h3>${n[1]}</h3><p><b>Como invocar:</b> ${n[2]}</p><p><b>Dica:</b> ${n[3]}</p><div class="lk"><a href="chefes.html#x-${n[1].normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}">Ficha completa</a><a href="progressao.html#etapa-${n[4]}">Etapa ${n[4]} da progressão</a><a href="pocoes.html">Poções para levar</a></div></div>`}
+sel.addEventListener("change",prox);prox();
+/* dica do dia */
+const DICAS=["Use todo Cristal de Vida que encontrar: mais vida vale mais que quase qualquer arma.","Mostre qualquer item ao Guia para ver tudo o que dá para fabricar com ele.","Pule na água no fim de um Hellevator: cair na água anula o dano de queda.","Girassóis perto de casa impedem a Corrupção e o Carmim de se espalharem.","O Goblin Engenheiro reforja itens: procure Warding ou Menacing nos acessórios.","Antes de um chefe, beba Pele de Ferro, Regeneração e Rapidez.","Uma fogueira e uma Lanterna de Coração perto da arena aumentam a regeneração.","Pesque durante a chuva: o poder de pesca aumenta.","A Mesa de Alquimia da Masmorra às vezes economiza ingredientes de poções.","Na Lua de Sangue, pescar traz inimigos e minichefes exclusivos.","Uma ponte longa no Submundo é obrigatória para vencer a Parede de Carne.","Depois dos três chefes mecânicos, a Clorofita começa a crescer na Selva subterrânea.","Plataformas deixam você atravessar para baixo segurando o botão de descer.","A Imperatriz da Luz é bem mais fácil à noite.","O Duque Peixe-Dragão fica furioso se você sair do Oceano.","Asas são o acessório mais importante do Hardmode.","A Zenith é feita com a humilde Espada Curta de Cobre do começo do jogo.","Use pilones para viajar entre biomas: precisa de dois NPCs felizes por perto.","Salve seu progresso do site em Meu progresso para não perder os checklists.","A Poção de Retorno leva você direto para casa.","Cave com 3 blocos de largura para não ficar preso nas cavernas.","Baús dourados das cavernas podem ser Mímicos: cuidado ao se aproximar.","O Mercador Viajante traz itens raros que mudam a cada visita.","Uma piscina de mel rasa na arena dá o buff de regeneração Mel.","Estátuas de Coração ligadas a temporizadores soltam corações durante a luta."];
+const dq=document.getElementById("dicaTxt");let di=Math.floor(Date.now()/864e5)%DICAS.length;
+function dica(){dq.textContent=DICAS[di]}document.getElementById("outraDica").onclick=()=>{di=(di+1)%DICAS.length;dica()};dica();
 }
 </script>
 

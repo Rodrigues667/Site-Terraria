@@ -54,6 +54,14 @@
 @media(max-width:1000px){.fichas{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.track{grid-template-columns:repeat(9,minmax(0,1fr))}}
 @media(max-width:520px){.ficha{grid-template-columns:minmax(0,1fr)}.pic{min-height:100px}}
+.hp{display:grid;gap:6px;margin-top:14px}
+.hp div{display:grid;grid-template-columns:200px minmax(0,1fr) 84px;gap:10px;align-items:center;font-size:14px}
+.hp span:first-child{display:flex;gap:8px;align-items:center;min-width:0}
+.hp span:first-child img{width:28px;height:26px;object-fit:contain;image-rendering:pixelated;flex:none}
+.hp i{display:block;height:16px;background:linear-gradient(90deg,#ff3b4a,#ff8a5a);border:2px solid #000;border-radius:3px;min-width:4px}
+.hp i.h{background:linear-gradient(90deg,#c07aff,#ff8ab0)}
+.hp b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){.hp div{grid-template-columns:120px minmax(0,1fr) 64px;font-size:13px}.hp span:first-child img{display:none}}
 </style>
 </head>
 <body>
@@ -73,6 +81,11 @@
   <p class="note" style="margin-top:18px">Vida no modo Clássico, aproximada. No Expert e no Master os chefes têm bem mais vida e ataques extras.</p>
 </div></section>
 
+<section class="band" id="vida"><div class="wrap">
+  <h2>Quem aguenta mais?</h2>
+  <p>A vida de cada chefe no modo Clássico, lado a lado. O Senhor da Lua tem quase 70 vezes a vida do Rei Slime.</p>
+  <div class="hp" id="hp"></div>
+</div></section>
 <footer class="band"><div class="wrap">
   <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic.<br><span style="font-size:12px;opacity:.75">Imagens: Terraria Wiki. © Re-Logic.</span></div>
   <div><a href="progressao.html">Guia de progressão</a> · <a href="https://terraria.wiki.gg/wiki/Bosses">Wiki: Chefes</a></div>
@@ -127,6 +140,10 @@ tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b){f=+b.
 document.getElementById("zerar").addEventListener("click",()=>{if(document.getElementById("zerar").dataset.c){feito={};salvar();document.getElementById("zerar").textContent="Recomeçar checklist";delete document.getElementById("zerar").dataset.c;render()}else{document.getElementById("zerar").dataset.c=1;document.getElementById("zerar").textContent="Clique de novo para confirmar"}});
 render();
 }
+
+{const HP=[["b-rei","Rei Slime",2000,0],["b-olho","Olho de Cthulhu",2800,0],["b-devorador","Devorador de Mundos",10000,0],["b-abelha","Abelha Rainha",3400,0],["b-esqueletron","Esqueletron",4400,0],["b-deerclops","Deerclops",7000,0],["b-parede","Parede de Carne",8000,0],["b-rainha","Rainha Slime",18000,1],["b-gemeos","Os Gêmeos",43000,1],["b-destruidor","O Destruidor",80000,1],["b-prime","Esqueletron Primordial",28000,1],["b-plantera","Plantera",30000,1],["b-golem","Golem (só o corpo)",15000,1],["b-duque","Duque Peixe-Dragão",60000,1],["b-imperatriz","Imperatriz da Luz",70000,1],["b-cultista","Cultista Lunático",32000,1],["b-lua","Senhor da Lua",145000,1]];
+ const mx=Math.max(...HP.map(h=>h[2]));
+ document.getElementById("hp").innerHTML=HP.map(([k,n,v,h])=>`<div><span><img src="img/${k}.png" alt="">${n}</span><i class="${h?"h":""}" style="width:${(v/mx*100).toFixed(1)}%"></i><b>${v.toLocaleString("pt-BR")}</b></div>`).join("");}
 </script>
 <script src="menu.js"></script>
 </body>

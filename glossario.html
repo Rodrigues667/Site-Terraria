@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Glossário de Terraria</title>
+<meta name="description" content="Os termos mais usados por jogadores de Terraria, explicados em português.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Guia Terraria">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Glossário de Terraria">
+<meta property="og:description" content="Os termos mais usados por jogadores de Terraria, explicados em português.">
+<meta property="og:url" content="https://rodrigues667.github.io/Site-Terraria/glossario.html">
+<meta property="og:image" content="https://rodrigues667.github.io/Site-Terraria/thumb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rodrigues667.github.io/Site-Terraria/thumb.png">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE everyday: dicionário de bolso
+   IDEA um livro de termos do jogo, com índice de letras como um dicionário
+   PICTURE a fileira de letras A–Z no topo, que leva direto a cada termo
+   COLOUR fundo #131722, cards azul-inventário, ouro para os termos
+   TYPE Pixelify Sans + Nunito
+   LAYOUT busca e letras no topo; termos em duas colunas */
+:root{--bg:#131722;--bg2:#181d2b;--card:#212839;--acc:#ffd23f;--sh:#3a2a0a}
+.az{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.az a{width:38px;height:38px;display:grid;place-items:center;font:700 18px "Pixelify Sans";text-decoration:none;color:var(--ink);background:var(--card);border:2px solid #000;border-radius:6px}
+.az a:hover{color:#111;background:var(--acc)}
+.az span{width:38px;height:38px;display:grid;place-items:center;font:700 18px "Pixelify Sans";color:#555}
+.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.gl article{background:var(--card);border:2px solid #000;padding:12px 16px}
+.gl dt{font:700 20px "Pixelify Sans";color:var(--gold)}
+.gl dd{margin:4px 0 0}
+.gl a{font-size:14px;font-weight:800}
+.let{font:700 30px "Pixelify Sans";margin:24px 0 6px;color:var(--acc)}
+@media(max-width:800px){.gl{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div id="menu"></div>
+<header class="band" style="padding-bottom:16px"><div class="wrap">
+  <h1>Glossário</h1>
+  <p class="lead">Hardmode, aggro, i-frames, drop... Os termos que jogadores de Terraria usam o tempo todo, explicados de um jeito simples. Clique numa letra ou busque.</p>
+  <input class="search" id="busca" type="search" placeholder="Buscar termo…" aria-label="Buscar termo" style="margin-top:14px">
+  <nav class="az" id="az" aria-label="Letras"></nav>
+</div></header>
+<section class="band alt"><div class="wrap" id="lista"></div></section>
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic.</div>
+  <div><a href="./">Início</a> · <a href="sobre.html">Sobre</a></div>
+</div></footer>
+<script>
+{
+const G=[["Aggro", "Quanto os inimigos preferem atacar você em vez dos colegas. Alguns itens aumentam ou diminuem isso.", ""], ["AFK farm", "Construção que mata inimigos sozinha enquanto você fica parado, para juntar drops.", ""], ["Alma (Soul)", "Material que cai de inimigos no Hardmode, como Almas da Luz, da Noite e do Voo.", "armas.html"], ["Arena", "Área preparada para lutar contra um chefe, com plataformas e buffs.", "construcao.html"], ["Bestiário", "Livro do jogo que registra cada criatura encontrada, com drops e onde vive.", "criaturas.html"], ["Bioma", "Região do mundo com inimigos, blocos e músicas próprias, como a Selva ou a Neve.", "biomas.html"], ["Bolsa de Tesouro", "Item que os chefes dropam no Expert e no Mestre, com os drops e um item exclusivo.", "modos.html"], ["Buff", "Efeito positivo temporário, geralmente de poções ou comidas.", "pocoes.html"], ["Cheese", "Jeito de vencer uma luta explorando uma brecha, em vez de lutar de igual para igual.", ""], ["Crafting", "Fabricar itens juntando materiais numa estação, como bancada ou bigorna.", "receitas.html"], ["Crítico", "Golpe que causa o dobro do dano. A chance aumenta com prefixos e acessórios.", "prefixos.html"], ["Debuff", "Efeito negativo temporário, como Veneno, Fogo ou Confusão.", ""], ["Despawn", "Quando um inimigo ou chefe desaparece, por exemplo se você fugir para longe.", ""], ["DPS", "Dano por segundo: quanto de dano você causa em média a cada segundo.", ""], ["Drop", "Item que um inimigo, chefe ou baú solta.", "criaturas.html"], ["Encantamento", "Acessório do mod Fargo's Souls feito a partir de um conjunto de armadura.", "fargo.html"], ["Estação de fabricação", "Móvel necessário para fabricar certos itens: bancada, fornalha, bigorna, Oficina do Engenheiro.", "receitas.html"], ["Eternity Mode", "Dificuldade do mod Fargo's Souls que refaz inimigos e chefes.", "fargo.html"], ["Evento", "Período especial com inimigos próprios, como a Lua de Sangue ou uma invasão.", "eventos.html"], ["Expert", "Dificuldade de mundo com inimigos mais fortes e Bolsas de Tesouro.", "modos.html"], ["Furtividade (Stealth)", "Mecânica da classe Ladino do Calamity: carrega um ataque especial.", "calamity.html"], ["Hardcore", "Dificuldade de personagem em que a morte é permanente.", "modos.html"], ["Hardmode", "Segunda metade do jogo, liberada ao derrotar a Parede de Carne.", "./#hardmode"], ["Hellevator", "Túnel reto da superfície até o Submundo.", "projetos.html#hell"], ["Hitbox", "Área invisível que conta como o corpo de um personagem ou projétil para acertos.", ""], ["Invocador", "Classe que luta com lacaios e chicotes.", "armas.html"], ["I-frames", "Instantes de invencibilidade logo depois de levar dano.", ""], ["Jornada (Journey)", "Modo criativo com duplicação de itens e controle do tempo.", "modos.html"], ["Lacaio (minion)", "Ajudante invocado que luta por você.", "armas.html"], ["Mediumcore", "Dificuldade de personagem em que você derruba os itens ao morrer.", "modos.html"], ["Mestre", "A dificuldade mais alta do jogo base.", "modos.html"], ["Minichefe", "Inimigo raro e forte que não é um chefe completo, como o Mímico.", "criaturas.html"], ["Mod", "Modificação feita por fãs, instalada pelo tModLoader.", "progressao-mods.html"], ["Moradia", "Menu para ver se um cômodo é uma casa válida e escolher onde cada NPC mora.", "npcs.html#calc"], ["NPC", "Personagem não jogável, como os moradores da cidade.", "npcs.html"], ["Pilone", "Teletransportador comprado de NPCs felizes, um por bioma.", "projetos.html#pilones"], ["Poder de pesca", "Valor que define a chance de pescar coisas raras.", "pesca.html"], ["Poder de picareta", "Força da picareta; minérios melhores precisam de mais poder.", "./#hardmode"], ["Pré-Hardmode", "Primeira metade do jogo, antes da Parede de Carne.", ""], ["Prefixo", "Palavra antes do nome do item que muda seus atributos.", "prefixos.html"], ["Progressão", "Ordem em que se avança no jogo: chefes, equipamentos e áreas.", "progressao.html"], ["Reforjar", "Trocar o prefixo de um item no Goblin Engenheiro, pagando moedas.", "prefixos.html"], ["Revengeance", "Dificuldade do Calamity acima do Expert.", "calamity.html"], ["Seed (semente)", "Texto que define como o mundo é gerado; algumas são secretas.", "./#seeds"], ["Shimmer (Éter)", "Líquido brilhante que transforma itens em outros.", "biomas.html"], ["Softcore", "Dificuldade de personagem em que você só perde moedas ao morrer.", "modos.html"], ["Spawn", "Quando um inimigo aparece, ou o ponto onde você renasce.", ""], ["Tier", "Nível de força de um item ou material.", ""], ["tModLoader", "Programa gratuito na Steam que permite instalar mods.", "progressao-mods.html"], ["Wiki", "Enciclopédia online feita pela comunidade. A oficial é a terraria.wiki.gg.", "sobre.html"]];
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const slug=s=>"x-"+norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const busca=document.getElementById("busca");
+function render(){const q=norm(busca.value.trim());const L=G.filter(g=>norm(g[0]+" "+g[1]).includes(q)).sort((a,b)=>norm(a[0]).localeCompare(norm(b[0])));
+ const by={};L.forEach(g=>{const l=norm(g[0])[0].toUpperCase();(by[l]=by[l]||[]).push(g)});
+ document.getElementById("az").innerHTML="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(l=>by[l]?`<a href="#letra-${l}">${l}</a>`:`<span>${l}</span>`).join("");
+ document.getElementById("lista").innerHTML=Object.keys(by).sort().map(l=>`<h2 class="let" id="letra-${l}">${l}</h2><dl class="gl">${by[l].map(g=>`<article id="${slug(g[0])}"><dt>${esc(g[0])}</dt><dd>${esc(g[1])}${g[2]?` <a href="${g[2]}">Saiba mais →</a>`:""}</dd></article>`).join("")}</dl>`).join("")||`<p class="empty">Nenhum termo encontrado.</p>`}
+busca.addEventListener("input",render);render();
+}
+</script>
+<script src="menu.js"></script>
+</body>
+</html>
