@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Chefes dos mods</title>
+<meta name="description" content="Fichas dos chefes do Calamity e do Fargo's Souls: como invocar, onde lutar e dicas.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Guia Terraria">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Chefes dos mods">
+<meta property="og:description" content="Fichas dos chefes do Calamity e do Fargo's Souls: como invocar, onde lutar e dicas.">
+<meta property="og:url" content="https://rodrigues667.github.io/Site-Terraria/chefes-mods.html">
+<meta property="og:image" content="https://rodrigues667.github.io/Site-Terraria/thumb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rodrigues667.github.io/Site-Terraria/thumb.png">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE occasion: bestiário de chefes de mods
+   IDEA cartas de chefe: retrato grande, invocação e dica, na cor do mod
+   PICTURE uma faixa de retratos no topo que funciona como índice; clicar leva à ficha
+   COLOUR fundo #15121a, Calamity vermelho #ff5a4a, Fargo roxo #b56bff
+   TYPE Pixelify Sans + Nunito
+   LAYOUT seletor de mod, faixa de retratos, fichas em duas colunas */
+:root{--bg:#15121a;--bg2:#1b1722;--card:#231e2c;--acc:#ff5a4a;--sh:#3a1a1a}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.sw button{font:700 20px "Pixelify Sans";background:var(--card);color:var(--ink);border:3px solid #000;padding:10px 18px;cursor:pointer;min-height:48px;box-shadow:inset 0 -6px 0 var(--c)}
+.sw button[aria-pressed=true]{background:var(--c);color:#111;box-shadow:none}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:12px 2px 6px;margin-top:14px;scroll-snap-type:x mandatory}
+.strip a{flex:none;width:72px;height:64px;display:grid;place-items:center;background:#0b0a10;border:2px solid #000;scroll-snap-align:start}
+.strip a:hover{border-color:var(--c)}
+.strip img{max-width:64px;max-height:56px;image-rendering:pixelated;object-fit:contain}
+.fase{font-family:"Pixelify Sans";font-size:26px;margin:28px 0 12px;padding-left:12px;border-left:8px solid var(--fc)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.f{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;background:var(--card);border:2px solid #000;border-top:6px solid var(--c);padding:16px;box-shadow:inset 0 0 0 2px var(--line)}
+.f .pic{background:#0b0a10;border:2px solid #000;display:grid;place-items:center;min-height:120px;padding:6px}
+.f .pic img{max-width:118px;max-height:118px;image-rendering:pixelated;object-fit:contain}
+.f h3{font-size:23px}
+.f dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0 0;font-size:15px}
+.f dt{font-weight:800;color:var(--gold);white-space:nowrap}.f dd{margin:0}
+@media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.f{grid-template-columns:minmax(0,1fr)}.f .pic{min-height:90px}}
+</style>
+</head>
+<body>
+<div id="menu"></div>
+<header class="band" style="padding-bottom:16px"><div class="wrap">
+  <h1>Chefes dos mods</h1>
+  <p class="lead">A ficha de cada chefe do Calamity e do Fargo's Souls: como invocar, onde lutar, uma dica e o que ele libera. Para a ordem completa junto com o jogo base, veja a <a href="progressao-mods.html">progressão dos mods</a>.</p>
+  <div class="sw" id="sw"></div>
+  <nav class="strip" id="strip" aria-label="Índice de chefes"></nav>
+</div></header>
+<section class="band alt"><div class="wrap" id="fichas"></div></section>
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic nem com os autores dos mods.<br><span style="font-size:12px;opacity:.75">Informações e imagens: Calamity Mod Wiki e Fargo's Mods Wiki.</span></div>
+  <div><a href="calamity.html">Calamity</a> · <a href="fargo.html">Fargo's Souls</a></div>
+</div></footer>
+<script>
+{
+const D={"calamity": [["c-scourge", "Desert Scourge", "Pré-Hardmode", "Desert Medallion, no Deserto.", "Uma serpente gigante e rápida. No Expert, dois Desert Nuisances entram na luta. Uma pista longa de plataformas e armas que atravessam inimigos ajudam muito.", "Libera o Mar Submerso e as tempestades de areia."], ["c-crabulon", "Crabulon", "Pré-Hardmode", "Decapodita Sprout, no bioma de Cogumelo Brilhante.", "Começa parado e só ataca depois de levar dano. Fuja dos pulos e das paredes de cogumelos que descem na sua direção.", "Drops com tema de cogumelo."], ["c-hive", "The Hive Mind", "Pré-Hardmode", "Matar o Hive Tumor na Corrupção (ou usar Teratoma depois da primeira vitória).", "Na primeira fase fica quase parado e deixa os lacaios atacarem: aproveite para causar dano. Com 80% da vida, passa a voar e dar investidas.", "Versão Corrupção do chefe do bioma maligno."], ["c-perf", "The Perforators", "Pré-Hardmode", "Matar um Perforator Cyst no Carmim (ou usar Bloody Worm Food depois).", "A colmeia flutua acima de você e lança coágulos em arco. Conforme perde vida, solta vermes cada vez maiores.", "Versão Carmim do chefe do bioma maligno."], ["c-slimegod", "The Slime God", "Pré-Hardmode", "Overloaded Sludge, em qualquer lugar e hora.", "O núcleo dá investidas enquanto dois slimes do tamanho do Rei Slime, o Ebonian e o Crimulan Paladin, pulam e soltam minas. Foque um slime de cada vez.", "O último chefe do mod antes da Parede de Carne."], ["c-cryogen", "Cryogen", "Hardmode", "Cryo Key, na Neve.", "Muda de fase várias vezes, alternando rajadas de gelo e investidas, sempre com lacaios.", "Gera Minério Criônico no Gelo e traz o NPC Arquimago."], ["c-aquatic", "Aquatic Scourge", "Hardmode", "Seafood, no Mar Sulfúrico (também aparece sozinho, raramente).", "Persegue você por terra e pelo ar e vomita projéteis de água ácida, nuvens de gás e dentes teleguiados.", "Ligado à Chuva Ácida."], ["c-brimstone", "Brimstone Elemental", "Hardmode", "Charred Idol, no Penhasco de Enxofre (Submundo).", "Alterna entre três padrões ao acaso. Quando se protege com pétalas, a defesa sobe muito: espere ela abrir.", "Drops com tema de fogo de enxofre."], ["c-clone", "Calamitas Clone", "Hardmode", "Eye of Desolation, a qualquer hora.", "Parece o Retinazer. Com 70% e 10% da vida fica invulnerável e solta uma chuva de balas; com 40% chama os irmãos Catastrophe e Cataclysm.", "Feito para depois dos três chefes mecânicos."], ["c-leviathan", "Leviathan e Anahita", "Hardmode", "Naiad's Warhorn, no Oceano.", "Anahita luta primeiro, com escudo de gelo e projéteis. Quando ela chega a 40% da vida, o Leviathan aparece.", "Feito para depois da Plantera."], ["c-aureus", "Astrum Aureus", "Hardmode", "Astral Chunk, na Infecção Astral da superfície.", "Anda e pula para esmagar você, além de atirar cristais e lasers.", "Libera mais drops dos inimigos astrais."], ["c-plague", "The Plaguebringer Goliath", "Hardmode", "Abombination, na Selva.", "Uma Abelha Rainha mecânica com ataques bem mais perigosos. Com metade da vida, lança uma barragem de bombas de peste.", "Drops de tema de peste."], ["c-ravager", "Ravager", "Hardmode", "Death Whistle, na superfície.", "Lembra o Golem: pula para esmagar e ataca com garras, além de criar pilares e mísseis teleguiados. Destrua as partes do corpo.", "Drops de carne e pedra."], ["c-deus", "Astrum Deus", "Hardmode", "Titan Heart ou Starcore no Astral Beacon, à noite.", "Um verme que atira lasers e minas. Com metade da vida se divide em dois; derrotar qualquer um dos dois termina a luta.", "Muitos fragmentos lunares e libera o Minério Astral."], ["c-guardians", "Profaned Guardians", "Pós-Senhor da Lua", "Profaned Shard, no Submundo ou no Sagrado.", "Três guardiões, cada um com uma função: investidas, bolas de fogo e lanças sagradas.", "Dropam o Profaned Core, que invoca a Providence."], ["c-folly", "Dragonfolly", "Pós-Senhor da Lua", "Exotic Pheromones, na Selva.", "Investidas rapidíssimas, penas elétricas, cópias de si mesmo e pilares de raio.", "Dropa as Effulgent Feathers."], ["c-providence", "Providence", "Pós-Senhor da Lua", "Profaned Core, no Sagrado ou no Submundo.", "Muitas fases: casulo que solta estrelas e lanças, bombas, globos de lava e guardiões. É o primeiro grande desafio pós-Senhor da Lua.", "Derrotá-la deixa alguns chefes anteriores mais fortes."], ["c-weaver", "Storm Weaver", "Pós-Senhor da Lua", "Mark of Providence, no céu.", "Um verme cósmico com raios. Na segunda fase dá investidas.", "Material para o Cosmic Worm."], ["c-void", "Ceaseless Void", "Pós-Senhor da Lua", "Mark of Providence, na Masmorra.", "Um portal sombrio que faz energias escuras girarem e puxa elas em espiral.", "Material para o Cosmic Worm."], ["c-signus", "Signus", "Pós-Senhor da Lua", "Mark of Providence, no Submundo.", "Um espectro cósmico que lança foices e minas e dá investidas.", "Material para o Cosmic Worm."], ["c-polter", "Polterghast", "Pós-Senhor da Lua", "Matar 30 Phantom Spirits ou usar o Necroplasmic Beacon, na Masmorra.", "Três formas, com projéteis que quicam, minas, investidas e clones.", "Dropa as Ruinous Souls."], ["c-oldduke", "The Old Duke", "Pós-Senhor da Lua", "Aparece ao completar a Chuva Ácida, ou pescando com Bloodworm no Mar Sulfúrico.", "Ele prevê o seu movimento antes de cada investida: mude de direção no último instante.", "Drops de tema sulfúrico."], ["c-dog", "The Devourer of Gods", "Pós-Senhor da Lua", "Cosmic Worm, em qualquer lugar.", "Um dos chefes mais difíceis. Prepare armadura, acessórios e uma arena enorme antes.", "Cosmilite e novos materiais no mundo."], ["c-yharon", "Yharon", "Pós-Senhor da Lua", "Blessed Phoenix Egg, em qualquer lugar.", "Dezenas de ataques: flarenados, investidas e anéis de fogo. Na segunda fase recupera toda a vida.", "Materiais do equipamento final."], ["c-exo", "Exo Mechs", "Pós-Senhor da Lua", "Botão Contact num Codebreaker completo.", "Ares, Apollo, Artemis e Thanatos, versões melhoradas dos chefes mecânicos. Um dos dois desafios finais do mod.", "Armas Exo."], ["c-scal", "Supreme Witch, Calamitas", "Pós-Senhor da Lua", "Ashes of Calamity ou Ceremonial Urn no Altar of the Accursed.", "Ondas gigantes de projéteis que ficam cada vez mais caóticas. Mobilidade máxima é obrigatória.", "A batalha final da história."]], "fargo": [["f-esquilo", "Trojan Squirrel", "Pré-Hardmode", "Squirrel Coat of Arms. Se o NPC Esquilo estiver no mundo, ele vira o chefe.", "Feito para antes do Rei Slime: um bom primeiro teste.", "Ao ser derrotado, o NPC Esquilo cai de dentro dele."], ["f-caixao", "Cursed Coffin", "Pré-Hardmode", "Urn of Souls, dentro da câmara da Pirâmide.", "Começa parado e invulnerável. Quando volta ao centro e treme, está trocando de fase: prepare-se para ataques novos.", "Feito para antes do chefe do bioma maligno."], ["f-deviantt", "Deviantt", "Pré-Hardmode", "Deviantt's Curse.", "Os ataques fortes criam uma arena que impede a fuga. Aprenda os padrões dos corações de energia.", "O último desafio antes da Parede de Carne."], ["f-baron", "Banished Baron", "Hardmode", "Jogar o Mechanical Lure debaixo d'água.", "Luta perto da água; cuidado com o redemoinho que surge perto de você.", "Ideal antes dos chefes mecânicos."], ["f-lifelight", "Lifelight", "Hardmode", "Crystalline Effigy, no Sagrado, de dia.", "Muitos projéteis de luz. No Masochist Mode, uma arena prende você perto do chefe.", "Recomendado depois dos três chefes mecânicos."], ["f-campeao", "Os 9 Campeões", "Pós-Senhor da Lua", "Sigil of Champions (não é gasto). Cada lugar invoca um campeão diferente: Timber na Floresta de dia, Terra no subsolo, Earth no Submundo, Nature no Gelo subterrâneo, e assim por diante.", "Cada campeão tem padrões ligados ao tema da sua Força.", "Dropam os Encantamentos da Força correspondente."], ["f-abom", "Abominationn", "Pós-Senhor da Lua", "Abominationn's Curse.", "Equipamento com voo infinito ajuda muito a desviar dos ataques fortes.", "Obrigatório: dropa as Energias Abomináveis."], ["f-mutante", "Mutante", "Pós-Senhor da Lua", "Jogar a Boneca Vodu do Abominationn na lava com os NPCs Mutante e Abominationn vivos.", "A Presença do Mutante corta pela metade a sua defesa e redução de dano, reduz muito a regeneração e desliga roubo de vida e esquivas. Só a habilidade de desviar salva.", "O chefe final do mod."]]};
+const M={calamity:["Calamity","#ff5a4a"],fargo:["Fargo's Souls","#b56bff"]};
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const slug=s=>"x-"+norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let mod=location.hash=="#fargo"?"fargo":"calamity";
+const all=[...D.calamity,...D.fargo];
+if(location.hash&&D.fargo.some(b=>"#"+slug(b[1])==location.hash))mod="fargo";
+function render(){const [n,c]=M[mod];document.documentElement.style.setProperty("--c",c);
+ document.getElementById("sw").innerHTML=Object.entries(M).map(([k,[nn,cc]])=>`<button type="button" data-m="${k}" style="--c:${cc}" aria-pressed="${k==mod}">${nn}</button>`).join("");
+ const L=D[mod];
+ document.getElementById("strip").innerHTML=L.map(b=>`<a href="#${slug(b[1])}" title="${esc(b[1])}"><img src="img/${b[0]}.png" alt="${esc(b[1])}"></a>`).join("");
+ let h="",fase="";
+ L.forEach(b=>{if(b[2]!=fase){if(fase)h+="</div>";fase=b[2];const fc=fase.startsWith("Pré")?"#8bd46a":fase.startsWith("Hard")?"#ff8ab0":"#7ee0ff";h+=`<h2 class="fase" style="--fc:${fc}">${fase}</h2><div class="grid">`}
+  h+=`<article class="f" id="${slug(b[1])}"><div class="pic"><img src="img/${b[0]}.png" alt="" loading="lazy"></div><div><span class="chip" style="--c:${c}">${n}</span><h3>${esc(b[1])}</h3><dl><dt>Invocação</dt><dd>${esc(b[3])}</dd><dt>Dica</dt><dd>${esc(b[4])}</dd><dt>Libera</dt><dd>${esc(b[5])}</dd></dl></div></article>`});
+ h+="</div>";document.getElementById("fichas").innerHTML=h}
+document.getElementById("sw").addEventListener("click",e=>{const b=e.target.closest("button");if(b){mod=b.dataset.m;render()}});
+render();
+}
+</script>
+<script src="menu.js"></script>
+</body>
+</html>

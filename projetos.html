@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Projetos de construção</title>
+<meta name="description" content="Construções prontas de Terraria com planta bloco a bloco, materiais e passo a passo.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Guia Terraria">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Projetos de construção">
+<meta property="og:description" content="Construções prontas de Terraria com planta bloco a bloco, materiais e passo a passo.">
+<meta property="og:url" content="https://rodrigues667.github.io/Site-Terraria/projetos.html">
+<meta property="og:image" content="https://rodrigues667.github.io/Site-Terraria/thumb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rodrigues667.github.io/Site-Terraria/thumb.png">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE everyday: caderno de obras
+   IDEA plantas de construção bloco a bloco, como uma folha quadriculada
+   PICTURE a planta do projeto escolhido em blocos, ao lado da lista de materiais e dos passos
+   COLOUR azul de planta #0f2a4a, linhas #9fd0ff, madeira, pedra e terra nas cores do jogo
+   TYPE Pixelify Sans + Nunito
+   LAYOUT abas de projetos; planta grande à esquerda, materiais e passos à direita; legenda embaixo */
+:root{--bg:#0f2a4a;--bg2:#12325a;--card:#173b66;--acc:#ffd23f;--sh:#0a1a30}
+.tabs2{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tabs2 button{display:flex;gap:8px;align-items:center;font:700 15px Nunito;background:var(--card);color:var(--ink);border:2px solid #000;padding:8px 12px;cursor:pointer;min-height:48px;box-shadow:inset 0 0 0 2px var(--line)}
+.tabs2 button img{width:28px;height:28px;object-fit:contain;image-rendering:pixelated}
+.tabs2 button[aria-pressed=true]{background:var(--acc);color:#111}
+.proj{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,3vw,32px);margin-top:18px;align-items:start}
+.plan{position:relative;background:#0b2240;border:3px solid #9fd0ff;min-height:320px;background-image:linear-gradient(rgba(159,208,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(159,208,255,.12) 1px,transparent 1px);background-size:16px 16px}
+.plan svg{position:absolute;inset:0;width:100%;height:100%}
+.info h2{font-size:clamp(28px,3.6vw,38px)}
+.mat{list-style:none;padding:0;margin:8px 0 14px;display:grid;gap:4px}
+.mat li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:4px 0}
+.mat b{color:var(--gold);white-space:nowrap}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;background:var(--acc);color:#111;font:700 16px "Pixelify Sans"}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px}
+.leg span{display:flex;align-items:center;gap:6px}
+.leg i{width:14px;height:14px;border:1px solid #000;display:inline-block}
+.dica{border-left:4px solid var(--acc);padding-left:12px;color:var(--soft)}
+@media(max-width:900px){.proj{grid-template-columns:minmax(0,1fr)}.plan{min-height:240px}}
+</style>
+</head>
+<body>
+<div id="menu"></div>
+<header class="band"><div class="wrap">
+  <h1>Projetos</h1>
+  <p class="lead">Construções prontas para copiar no seu mundo, cada uma com a planta bloco a bloco, os materiais e o passo a passo. Para dicas gerais e a arena de chefe, veja a página de <a href="construcao.html">construção</a>.</p>
+  <div class="tabs2" id="tabs"></div>
+  <div class="proj">
+    <div><div class="plan"><svg id="svg" role="img" aria-label="Planta do projeto"></svg></div><div class="leg" id="leg"></div></div>
+    <div class="info" id="info" aria-live="polite"></div>
+  </div>
+</div></header>
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic.<br><span style="font-size:12px;opacity:.75">Ícones: Terraria Wiki. © Re-Logic.</span></div>
+  <div><a href="construcao.html">Construção</a> · <a href="npcs.html#calc">Calculadora de casa</a></div>
+</div></footer>
+<script>
+{
+const C={"#":["#6d7186","Pedra"],"w":["#a0703a","Madeira"],"b":["#4a3626","Parede de fundo"],"p":["#c47a3a","Plataforma"],"t":["#ffd23f","Tocha"],"d":["#7a4a24","Porta"],"T":["#d6904a","Mesa"],"c":["#4cbf3a","Cadeira"],"g":["#4cbf3a","Grama"],"e":["#8a5a35","Terra"],"l":["#ff5a1f","Lava"],"h":["#ffb02a","Mel"],"W":["#2b7fd9","Água"],"r":["#e8c66a","Corda"],"f":["#b0603a","Vaso"],"y":["#7ae04a","Erva"],"S":["#c8c8d0","Estátua"],"x":["#ff4a4a","Fio"],"P":["#7ee0ff","Pilone"],"n":["#f2c39a","NPC"],"o":["#3a2a1a","Obsidiana"]};
+const P=[
+ {k:"casa",n:"Casa inicial",ic:"guia",d:"A primeira casa para o Guia: pequena, barata e válida para NPCs. Dá para repetir lado a lado para fazer uma vila.",
+  m:[["Madeira","cerca de 110"],["Tocha","1"],["Mesa e cadeira","1 de cada"],["Porta","1"]],
+  s:["Faça uma caixa de madeira com 12 blocos de largura e 8 de altura (10 × 6 por dentro).","Preencha o fundo com paredes de madeira (1 madeira faz 4 paredes).","Abra uma porta numa das laterais.","Coloque a tocha, a mesa e a cadeira dentro.","Confira no menu de Moradia (ícone de casa) se o cômodo é válido."],
+  t:"Para economizar, duas casas podem dividir a mesma parede lateral.",
+  g:["wwwwwwwwwwww","wbbbbbbbbbbw","wbbbbtbbbbbw","wbbbbbbbbbbw","wbbbbbbbbbbw","dbbbbbbbbbbw","dbbbbbbcbTTw","dbbbbbbcbTTw","wwwwwwwwwwww","eeeeeeeeeeee"]},
+ {k:"hell",n:"Hellevator",ic:"i-hammer",d:"Um túnel em linha reta da superfície até o Submundo. Deixa as viagens muito mais rápidas e mostra todas as camadas do mundo.",
+  m:[["Bombas ou dinamite","bastante, ou uma boa picareta"],["Corda","centenas"],["Água","uma piscina no fundo"],["Tochas","uma a cada 20 blocos"]],
+  s:["Escolha um ponto perto de casa e cave para baixo, com 3 blocos de largura.","Coloque corda no meio do túnel conforme desce, para poder subir depois.","Ponha tochas pelas paredes para enxergar.","Ao chegar no Submundo, crie uma pequena piscina de água no fundo.","Pule lá de cima: cair na água anula o dano de queda."],
+  t:"Uma Poção de Queda de Pena ou asas também evitam o dano de queda.",
+  g:["gggg...gggg","eeeet.r.eee","eeee..r.eee","####..r.###","####..r.###","###t..r.###","####..r.###","####..r.###","####WWWWW##","oooooooooooo","llllllllllll"]},
+ {k:"jardim",n:"Jardim de ervas",ic:"h-daybloom",d:"Uma estante com todas as ervas da alquimia perto de casa, sempre pronta para fazer poções.",
+  m:[["Vasos de ervas da Dríade ou Vasos de Argila","1 por planta"],["Sementes de cada erva","pelo menos 1 de cada"],["Plataformas","algumas"],["Staff of Regrowth (opcional)","colhe mais sementes"]],
+  s:["Faça prateleiras de plataformas com 2 blocos de espaço entre elas.","Coloque os vasos de ervas sobre as plataformas.","Plante as sementes: cada erva só floresce na condição dela (dia, noite, chuva...).","Colha quando a erva estiver florescendo; com o Staff of Regrowth você ganha mais sementes."],
+  t:"Os vasos de ervas vendidos pela Dríade funcionam em qualquer lugar, sem precisar do bioma certo.",
+  g:["bbbbbbbbbbbb","bybybybybybt","bfbfbfbfbfbb","pppppppppppp","bbbbbbbbbbbb","bybybybybyby","bfbfbfbfbfbf","pppppppppppp","eeeeeeeeeeee"]},
+ {k:"cura",n:"Estátuas de cura",ic:"i-heartstatue",d:"Estátuas de Coração e de Estrela ligadas a temporizadores, que soltam corações e estrelas durante as lutas.",
+  m:[["Estátua de Coração","1 ou mais"],["Estátua de Estrela (para magos)","1"],["Fio e chave inglesa","da Mecânica"],["Temporizador de 5 segundos","1"]],
+  s:["Encontre as estátuas nas cavernas e martele para pegar.","Coloque as estátuas no meio da arena.","Ligue cada estátua a um temporizador com fio vermelho.","Ative o temporizador antes da luta: ele dispara a estátua sozinho."],
+  t:"Estátuas ligadas a fios têm um tempo de espera, então mais de uma estátua dá mais corações.",
+  g:["............","pppppppppppp","............","............","pppppppppppp","............","..S..xx..S..","..S..xx..S..","..xxxxxxxx..","############"]},
+ {k:"mel",n:"Piscina de mel",ic:"i-honey",d:"Uma piscininha de mel na arena. Entrar nela dá o buff Mel, que aumenta a regeneração de vida.",
+  m:[["Balde","1 ou mais"],["Mel","de uma colmeia na Selva"],["Blocos","para a bacia"]],
+  s:["Pegue mel com um balde vazio numa colmeia da Selva.","Faça uma bacia rasa de 1 bloco de fundura no chão da arena.","Despeje o mel na bacia.","Durante a luta, passe pela piscina para renovar o buff."],
+  t:"O mel deixa você mais lento dentro dele, então faça a piscina rasa e num canto.",
+  g:["............","............","pppppppppppp","............","............","....n.......","#hhhh#######","######eeeeee"]},
+ {k:"pilones",n:"Vila de pilones",ic:"i-pylon",d:"Uma casa em cada bioma com NPCs felizes, para comprar pilones e se teletransportar pelo mapa.",
+  m:[["Casas válidas","2 por bioma"],["NPCs que gostam do bioma","2 por bioma"],["Moedas","para comprar cada pilone"]],
+  s:["Veja na página de NPCs qual bioma cada morador prefere.","Construa duas casas lado a lado em cada bioma.","Mude dois NPCs que gostam daquele bioma para lá, usando o menu de Moradia.","Com eles felizes, compre o pilone do bioma e coloque perto das casas.","Abra o mapa e clique num pilone para viajar."],
+  t:"NPCs ficam infelizes com muitos vizinhos: dois ou três por bioma é o ideal.",
+  g:["wwwwwww.wwwwwww","wbbtbbw.wbbtbbw","wbbbbbw.wbbbbbw","dbbnbbwPwbbnbbd","dbcTbbwPwbbTcbd","wwwwwwwwwwwwwww","ggggggggggggggg"]}];
+let at=0;const tabs=document.getElementById("tabs"),svg=document.getElementById("svg");
+tabs.innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}"><img src="img/${p.ic}.png" alt="">${p.n}</button>`).join("");
+function draw(){const p=P[at],g=p.g,W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const cols=Math.max(...g.map(r=>r.length)),rows=g.length,B=Math.floor(Math.min((W-24)/cols,(H-24)/rows)),ox=(W-B*cols)/2,oy=(H-B*rows)/2;let o="";
+ g.forEach((r,y)=>[...r].forEach((ch,x)=>{const c=C[ch];if(!c)return;const X=ox+x*B,Y=oy+y*B;
+  if(ch=="t")o+=`<rect x="${X+B*.4}" y="${Y+B*.3}" width="${B*.2}" height="${B*.7}" fill="#7a4a24"/><rect x="${X+B*.3}" y="${Y}" width="${B*.4}" height="${B*.35}" fill="${c[0]}"/>`;
+  else if(ch=="p")o+=`<rect x="${X}" y="${Y}" width="${B}" height="${B*.35}" fill="${c[0]}"/>`;
+  else if(ch=="r")o+=`<rect x="${X+B*.42}" y="${Y}" width="${B*.16}" height="${B}" fill="${c[0]}"/>`;
+  else if(ch=="x")o+=`<rect x="${X}" y="${Y+B*.42}" width="${B}" height="${B*.16}" fill="${c[0]}"/>`;
+  else if(ch=="y")o+=`<rect x="${X+B*.3}" y="${Y+B*.2}" width="${B*.4}" height="${B*.8}" fill="${c[0]}"/>`;
+  else o+=`<rect x="${X}" y="${Y}" width="${B}" height="${B}" fill="${c[0]}" ${"#weo".includes(ch)?'stroke="rgba(0,0,0,.35)"':""}/>`}));
+ svg.innerHTML=o;
+ const used=[...new Set(g.join("").split(""))].filter(ch=>C[ch]);
+ document.getElementById("leg").innerHTML=used.map(ch=>`<span><i style="background:${C[ch][0]}"></i>${C[ch][1]}</span>`).join("")}
+function show(){const p=P[at];tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i==at));
+ document.getElementById("info").innerHTML=`<h2>${p.n}</h2><p>${p.d}</p><h3>Materiais</h3><ul class="mat">${p.m.map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join("")}</ul><h3 style="margin-bottom:8px">Passo a passo</h3><ol class="steps">${p.s.map(x=>`<li><span>${x}</span></li>`).join("")}</ol><p class="dica" style="margin-top:14px">${p.t}</p>`;draw()}
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b){at=+b.dataset.i;show()}});
+const ro=new ResizeObserver(draw);ro.observe(svg);
+const h=location.hash.slice(1);const hi=P.findIndex(p=>p.k==h);if(hi>=0)at=hi;show();
+}
+</script>
+<script src="menu.js"></script>
+</body>
+</html>
