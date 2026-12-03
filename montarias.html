@@ -92,7 +92,7 @@ const M=[
  ["m-drill","Drill Containment Unit","Furadeira","voa","Feita no fim do jogo, depois do Senhor da Lua.","Voa e minera blocos com lasers em grande velocidade."]];
 const P=[["pt-zephyr","Peixe-Zéfiro","Pescado em qualquer água, raríssimo."],["pt-eatersbone","Osso de Comedor","Drop do Devorador de Mundos."],["pt-boneRattle","Chocalho de Osso","Drop do Cérebro de Cthulhu."],["pt-seaweed","Alga","Baús de hera na Selva subterrânea."],["pt-pumpkin","Semente de Abóbora Mágica","Colhendo abóboras no Halloween."],["pt-dog","Apito de Cachorro","Presentes de Natal."],["pt-sled","Trenó de Brinquedo","Drop do Mímico de Gelo."],["pt-parrot","Biscoito de Papagaio","Vendido pelo Pirata."]];
 const L=[["pt-shadoworb","Orbe de Sombra","Quebrando Orbes de Sombra na Corrupção."],["pt-lantern","Lanterna Mágica","Vendida pelo Mercador Esqueleto."],["pt-fairy","Sino de Fada","Hardmode, depois dos Gêmeos."],["pt-wisp","Fogo-Fátuo na Garrafa","Hardmode, depois da Plantera."],["pt-tentacle","Tentáculo Suspeito","Bolsa do Senhor da Lua (Expert). A luz mais forte."]];
-const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const slug=s=>"x-"+norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 let t="*";const tabs=document.getElementById("tabs");
 tabs.innerHTML=[["Todas","*"],["Voam","voa"],["Chão","chão"],["Nadam","nada"]].map(([n,v])=>`<button type="button" data-v="${v}">${n}</button>`).join("");

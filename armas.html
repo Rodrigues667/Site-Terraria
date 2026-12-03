@@ -130,7 +130,7 @@ const W=[
  ["summon",2,"w-stardustdragon","Stardust Dragon","Feito com Fragmentos Stardust. Um dragão que cresce a cada invocação."]];
 const A={melee:[["a-molten","Fundida"],["a-hallowed","Sagrada, depois Besouro"],["a-solar","Solar"]],ranged:[["a-necro","Necro"],["a-shroomite","Clorofita ou Shroomite"],["a-vortex","Vortex"]],magic:[["a-meteor","Meteoro ou Selva"],["a-spectre","Espectral"],["a-nebula","Nebulosa"]],summon:[["a-bee","Abelha ou Obsidiana"],["a-tiki","Aranha, depois Tiki"],["a-stardust","Stardust"]]};
 const F=["Pré-Hardmode","Hardmode","Fim de jogo"];
-const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const slug=s=>"x-"+norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 let atual=location.hash?"all":"melee";const cls=document.getElementById("cls");
 cls.innerHTML=C.map(([k,n,c])=>`<button type="button" data-k="${k}" style="--c:${c}">${n}</button>`).join("")+`<button type="button" data-k="all" style="--c:#ffd23f">Todas</button>`;

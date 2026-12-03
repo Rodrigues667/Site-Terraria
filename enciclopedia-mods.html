@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Enciclopédia dos mods</title>
+<meta name="description" content="Todas as armas do Calamity e do Thorium e todos os Encantamentos, Forças e Almas do Fargo&#39;s Souls, com ícones e atributos.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Guia Terraria">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Enciclopédia dos mods">
+<meta property="og:description" content="Todas as armas do Calamity e do Thorium e todos os Encantamentos, Forças e Almas do Fargo&#39;s Souls, com ícones e atributos.">
+<meta property="og:url" content="https://rodrigues667.github.io/Site-Terraria/enciclopedia-mods.html">
+<meta property="og:image" content="https://rodrigues667.github.io/Site-Terraria/thumb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rodrigues667.github.io/Site-Terraria/thumb.png">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE occasion: enciclopédia de fã
+   IDEA o inventário do jogo como catálogo: cada item é um espaço com ícone, e a caixa de atributos aparece ao passar o mouse
+   PICTURE a grade de inventário com centenas de ícones, com a ficha do item escolhido ao lado
+   COLOUR azul de inventário #34418f sobre fundo de paredes #1a1222; nomes nas cores de raridade do jogo
+   TYPE Pixelify Sans + Nunito
+   LAYOUT abas de categoria, filtros numa linha, grade larga e ficha fixa à direita (embaixo no celular) */
+:root{--bg:#1a1222;--bg2:#22172c;--card:#2a3478;--acc:#ffd23f;--sh:#0c1036}
+</style>
+</head>
+<body>
+<div id="menu"></div>
+<header class="band" style="padding-bottom:24px"><div class="wrap">
+  <h1>Enciclopédia dos mods</h1>
+  <p class="lead">Mais de 1.800 itens dos mods: todas as armas do Calamity e do Thorium, com dano, velocidade e raridade, e todos os Encantamentos, Forças e Almas do Fargo&#39;s Souls, com o efeito de cada um. Passe o mouse para ver os atributos ou clique para fixar a ficha.</p>
+  <div id="enc"></div>
+</div></header>
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic nem com os autores dos mods.<br><span style="font-size:12px;opacity:.75">Dados e ícones: Terraria Wiki e wikis dos mods.</span></div>
+  <div><a href="./">Início</a> · <a href="sobre.html">Sobre</a></div>
+</div></footer>
+<script>
+window.ENC={sets:[
+ {id:"calamity",label:"Calamity: armas",url:"enc-mods.json",kind:"mod",wiki:"https://calamitymod.wiki.gg/wiki/",classes:[["melee","Corpo a corpo"],["ranged","Distância"],["magic","Magia"],["summon","Invocação"],["rogue","Ladino"]],pick:function(J){return J.C},infoOf:function(J){return J._.C}},
+ {id:"thorium",label:"Thorium: armas",url:"enc-mods.json",kind:"mod",wiki:"https://thoriummod.wiki.gg/wiki/",classes:[["melee","Corpo a corpo"],["ranged","Distância"],["magic","Magia"],["summon","Invocação"],["throwing","Arremesso"],["bard","Bardo"],["healer","Curandeiro"]],pick:function(J){return J.T},infoOf:function(J){return J._.T}},
+ {id:"fargo",label:"Fargo&#39;s: Encantamentos, Forças e Almas",url:"enc-mods.json",kind:"ench",wiki:"https://fargosmods.wiki.gg/wiki/",classes:[["ench","Encantamentos"],["force","Forças"],["soul","Almas"]],pick:function(J){return J.F},infoOf:function(J){return J._.F}}]};
+</script>
+<script src="enc.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

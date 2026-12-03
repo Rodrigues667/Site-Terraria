@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Enciclopédia de Terraria</title>
+<meta name="description" content="Todas as armas, acessórios, armaduras, inimigos e chefes de Terraria, com ícones e atributos, num inventário pesquisável.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Guia Terraria">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Enciclopédia de Terraria">
+<meta property="og:description" content="Todas as armas, acessórios, armaduras, inimigos e chefes de Terraria, com ícones e atributos, num inventário pesquisável.">
+<meta property="og:url" content="https://rodrigues667.github.io/Site-Terraria/enciclopedia.html">
+<meta property="og:image" content="https://rodrigues667.github.io/Site-Terraria/thumb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rodrigues667.github.io/Site-Terraria/thumb.png">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE occasion: enciclopédia de fã
+   IDEA o inventário do jogo como catálogo: cada item é um espaço com ícone, e a caixa de atributos aparece ao passar o mouse
+   PICTURE a grade de inventário com centenas de ícones, com a ficha do item escolhido ao lado
+   COLOUR azul de inventário #34418f sobre fundo de paredes #141a3a; nomes nas cores de raridade do jogo
+   TYPE Pixelify Sans + Nunito
+   LAYOUT abas de categoria, filtros numa linha, grade larga e ficha fixa à direita (embaixo no celular) */
+:root{--bg:#141a3a;--bg2:#18204a;--card:#2a3478;--acc:#ffd23f;--sh:#0c1036}
+</style>
+</head>
+<body>
+<div id="menu"></div>
+<header class="band" style="padding-bottom:24px"><div class="wrap">
+  <h1>Enciclopédia</h1>
+  <p class="lead">Mais de 1.622 itens e criaturas do jogo: armas, acessórios, armaduras, inimigos e chefes, com os atributos da wiki oficial. Passe o mouse num item para ver a caixa de atributos, como no jogo, ou clique para fixar a ficha. Os nomes aparecem na cor de raridade do jogo.</p>
+  <div id="enc"></div>
+</div></header>
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic nem com os autores dos mods.<br><span style="font-size:12px;opacity:.75">Dados e ícones: Terraria Wiki e wikis dos mods.</span></div>
+  <div><a href="./">Início</a> · <a href="sobre.html">Sobre</a></div>
+</div></footer>
+<script>
+window.ENC={sets:[
+ {id:"armas",label:"Armas (480)",url:"enc-vanilla.json",kind:"weapon",wiki:"https://terraria.wiki.gg/wiki/",classes:[["melee","Corpo a corpo"],["ranged","Distância"],["magic","Magia"],["summon","Invocação"],["other","Outras"]],pick:function(J){return J.W},infoOf:function(J){return J._.W}},
+ {id:"acessorios",label:"Acessórios (511)",url:"enc-vanilla.json",kind:"acc",wiki:"https://terraria.wiki.gg/wiki/",pick:function(J){return J.A},infoOf:function(J){return J._.A}},
+ {id:"armaduras",label:"Armaduras (253)",url:"enc-vanilla.json",kind:"armor",wiki:"https://terraria.wiki.gg/wiki/",pick:function(J){return J.R},infoOf:function(J){return J._.R}},
+ {id:"inimigos",label:"Inimigos e chefes (378)",url:"enc-vanilla.json",kind:"enemy",wiki:"https://terraria.wiki.gg/wiki/",classes:[["chefe","Só chefes"],["comum","Só inimigos comuns"]],pick:function(J){return J.E.map(function(e){e.c=e.b?"chefe":"comum";return e})},infoOf:function(J){return J._.E}}]};
+</script>
+<script src="enc.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

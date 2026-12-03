@@ -89,7 +89,7 @@ const B=[
  ["eter","Éter (Shimmer)","#e0c8ff",[8,52,6,8],"Lago perto de uma das bordas, nas cavernas","Um lago brilhante adicionado na 1.4.4. O líquido Shimmer transforma itens em outros itens.","Transmutação de itens, Aether Monolith.","Itens secretos ao jogar coisas no lago.",["slimes"]],
  ["inf","Submundo","#a0290a",[0,82,100,18],"O fundo do mundo inteiro","Lava, cinzas e casas em ruínas. A camada mais perigosa do pré-Hardmode.","Pedra Infernal, Flor-de-fogo, Obsidiana.","Parede de Carne.",["diabrete","demonio","hellbat","b-parede"]]];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const slug=s=>"x-"+norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 let atual="flor";const svg=document.getElementById("mapa");
 function mapa(){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const X=v=>v/100*W,Y=v=>v/100*H;

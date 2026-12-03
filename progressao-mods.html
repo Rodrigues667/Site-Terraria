@@ -111,7 +111,7 @@ const MODS={
  spirit:{n:"Spirit",c:"#5ff0ff",img:"s-atlas",fonte:"Ordem montada com as indicações de cada chefe na Spirit Mod Wiki.",L:[
   "Pré-Hardmode",v("rei"),["s-scarabeus","Scarabeus",1,"No Deserto, de dia. O primeiro chefe do mod."],v("olho"),["s-moonjelly","Moon Jelly Wizard",1,"Depois do Olho de Cthulhu."],v("dev"),["s-vinewrath","Vinewrath Bane",1,"No fundo do Briar."],v("abelha"),["s-avian","Ancient Avian",1,"Na mesma fase da Abelha Rainha."],v("deer"),v("esq"),["s-starplate","Starplate Voyager",1,"No Campo de Asteroides."],v("parede"),
   "Hardmode",["s-infernon","Infernon",1,"No Submundo, no começo do Hardmode."],v("rainha"),v("gemeos"),v("destr"),v("prime"),["s-dusking","Dusking",1,"Junto ou depois dos chefes mecânicos."],v("plant"),v("golem"),["s-atlas","Atlas",1,"Entre o Golem e o Cultista. Opcional."],v("duque"),v("imp"),v("cult"),v("lua")]}};
-const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const slug=s=>"x-"+norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let mod="calamity";try{mod=localStorage.getItem("tg-modatual")||"calamity"}catch(e){}

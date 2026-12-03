@@ -85,7 +85,7 @@ const B=[["b-rei", "King Slime", 0, "2,000", "Slime Crown, or defeat slimes duri
 const KEY="tg-chefes";let feito={};
 try{feito=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){feito={}}
 const salvar=()=>{try{localStorage.setItem(KEY,JSON.stringify(feito))}catch(e){}};
-const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const slug=s=>"x-"+norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 let f=-1;const tabs=document.getElementById("tabs");
 tabs.innerHTML=[["All",-1],["Pre-Hardmode",0],["Hardmode",1],["Missing",2]].map(([n,v])=>`<button type="button" data-v="${v}">${n}</button>`).join("");

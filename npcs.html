@@ -62,6 +62,18 @@
 .cfig{position:relative;min-height:280px;background:#141222;border:2px solid #000}
 .cfig svg{position:absolute;inset:0;width:100%;height:100%}
 @media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.felt td img{width:28px;height:32px;object-fit:contain;image-rendering:pixelated;vertical-align:middle;margin-right:6px}
+.felt td{font-size:14px}.felt .lv{color:#ffd23f;font-weight:800}
+.vsim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:start}
+.vpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px}
+.vpick button{display:grid;place-items:center;height:62px;background:#1f2766;border:2px solid #000;cursor:pointer;padding:2px}
+.vpick button img{max-height:52px;max-width:44px;image-rendering:pixelated}
+.vpick button[aria-pressed=true]{background:#4a5cc0;box-shadow:inset 0 0 0 3px #ffd23f}
+.vcard{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:2px solid #000;padding:10px 14px;margin-bottom:8px}
+.vcard img{width:44px;height:56px;object-fit:contain;image-rendering:pixelated}
+.vcard b{display:block}.vcard small{display:block;color:var(--soft);font-size:13px}
+.vcard .pr{font:700 22px "Pixelify Sans";text-align:right}.vcard .pr span{display:block;font:600 12px Nunito;color:var(--soft)}
+@media(max-width:860px){.vsim{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -117,25 +129,19 @@
   </div>
 </div></section>
 
-<section class="band" id="felicidade"><div class="wrap two">
-  <div>
-    <h2>Felicidade e pilones</h2>
-    <p>Desde a versão 1.4, cada NPC tem um bioma e vizinhos de que gosta ou não gosta. NPCs felizes cobram <strong>preços menores</strong> e, quando há dois ou mais morando perto e felizes, vendem o <strong>Pilone</strong> do bioma.</p>
-    <p>Os pilones são teletransportadores: coloque um em cada bioma e viaje entre eles pelo mapa. NPCs também ficam infelizes quando a vila está lotada, então espalhe as casas.</p>
-  </div>
-  <div class="panel">
-    <h3>Exemplos de biomas preferidos</h3>
-    <div class="scroll"><table class="mood">
-      <thead><tr><th>NPC</th><th>Bioma favorito</th><th>Bioma que não gosta</th></tr></thead>
-      <tbody>
-        <tr><td>Guia</td><td>Floresta</td><td>Oceano</td></tr>
-        <tr><td>Enfermeira</td><td>Sagrado</td><td>Neve</td></tr>
-        <tr><td>Dríade</td><td>Selva</td><td>Deserto</td></tr>
-        <tr><td>Pescador</td><td>Oceano</td><td>Deserto</td></tr>
-        <tr><td>Mecânica</td><td>Neve</td><td>Subsolo</td></tr>
-      </tbody>
-    </table></div>
-    <p class="note" style="margin:10px 0 0">As preferências completas estão no próprio jogo: fale com o NPC e veja o que ele diz sobre a casa e os vizinhos.</p>
+<section class="band" id="felicidade"><div class="wrap">
+  <h2>Felicidade dos moradores</h2>
+  <p>Cada NPC tem um bioma preferido e vizinhos de que gosta ou não. NPCs felizes cobram <strong>menos</strong> e vendem o <strong>pilone</strong> do bioma. A tabela completa, com os dados da wiki: <span style="color:#ffd23f">★</span> marca quem o NPC <strong>ama</strong> ou <strong>odeia</strong>.</p>
+  <div class="scroll"><table class="stack felt" id="felt"><thead><tr><th>Morador</th><th>Gosta do bioma</th><th>Não gosta do bioma</th><th>Gosta de</th><th>Não gosta de</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">A Princesa gosta de todo mundo e todo mundo gosta dela, então ela melhora qualquer vila.</p>
+</div></section>
+<section class="band alt" id="vila"><div class="wrap">
+  <h2>Simulador de vila</h2>
+  <p>Escolha o bioma e quem vai morar junto (até 6). O simulador estima o humor e o preço de cada morador pelas regras de felicidade. É uma estimativa: no jogo, distância exata e lotação também contam.</p>
+  <div class="vsim">
+    <div class="panel"><label class="n" style="font-weight:800;display:grid;gap:6px">Bioma<select id="vb"><option value="floresta">Floresta</option><option value="deserto">Deserto</option><option value="oceano">Oceano</option><option value="sagrado">Sagrado</option><option value="neve">Neve</option><option value="selva">Selva</option><option value="subterraneo">Subsolo, cavernas ou Submundo</option><option value="cogumelo">Cogumelo Brilhante</option></select></label>
+     <p style="font-weight:800;margin:14px 0 6px">Moradores</p><div class="vpick" id="vp"></div></div>
+    <div id="vres" aria-live="polite"></div>
   </div>
 </div></section>
 
@@ -252,6 +258,27 @@ const ro2=new ResizeObserver(casa);ro2.observe(cs);
   o+=`<text x="${W/2}" y="${oy-6}" text-anchor="middle" fill="#ffd23f" font-family="Nunito" font-weight="800" font-size="14">${w} × ${h} = ${a} blocos</text>`;
   cs.innerHTML=o}
  f.addEventListener("input",chk);f.addEventListener("submit",e=>e.preventDefault());const roC=new ResizeObserver(chk);roC.observe(cs);chk();}
+
+{const P={"zoologa": {"n": "Zoóloga", "bl": ["floresta"], "bd": ["deserto"], "l": ["bruxo*", "golfista"], "d": ["armas*", "pescador"]}, "mercador": {"n": "Mercador", "bl": ["floresta"], "bd": ["deserto"], "l": ["golfista", "enfermeira"], "d": ["pescador*", "impostos"]}, "golfista": {"n": "Golfista", "bl": ["floresta"], "bd": ["subterraneo"], "l": ["pescador*", "pintor", "zoologa"], "d": ["mercador*", "pirata"]}, "enfermeira": {"n": "Enfermeira", "bl": ["sagrado"], "bd": ["neve"], "l": ["armas*", "mago"], "d": ["zoologa*", "driade", "festeira"]}, "barman": {"n": "Barman", "bl": ["sagrado"], "bd": ["neve"], "l": ["demolidor*", "goblin"], "d": ["tinturas*", "guia"]}, "festeira": {"n": "Festeira", "bl": ["sagrado"], "bd": ["subterraneo"], "l": ["mago*", "zoologa*", "estilista"], "d": ["impostos*", "mercador"]}, "mago": {"n": "Mago", "bl": ["sagrado"], "bd": ["oceano"], "l": ["golfista*", "mercador"], "d": ["ciborgue*", "bruxo"]}, "demolidor": {"n": "Demolidor", "bl": ["subterraneo"], "bd": ["oceano"], "l": ["barman*", "mecanica"], "d": ["armas", "goblin"]}, "goblin": {"n": "Goblin Engenheiro", "bl": ["subterraneo"], "bd": ["selva"], "l": ["mecanica*", "tinturas"], "d": ["estilista*", "alfaiate"]}, "alfaiate": {"n": "Alfaiate", "bl": ["subterraneo"], "bd": ["sagrado"], "l": ["trufa*", "impostos"], "d": ["mecanica*", "enfermeira"]}, "tinturas": {"n": "Comerciante de Tinturas", "bl": ["deserto"], "bd": ["floresta"], "l": ["armas", "pintor"], "d": ["pirata*", "steampunker"]}, "armas": {"n": "Comerciante de Armas", "bl": ["deserto"], "bd": ["neve"], "l": ["enfermeira*", "steampunker"], "d": ["demolidor*", "golfista"]}, "steampunker": {"n": "Steampunker", "bl": ["deserto"], "bd": ["selva"], "l": ["ciborgue*", "pintor"], "d": ["driade", "mago", "festeira"]}, "driade": {"n": "Dríade", "bl": ["selva"], "bd": ["deserto"], "l": ["bruxo", "trufa"], "d": ["golfista*", "pescador"]}, "pintor": {"n": "Pintor", "bl": ["selva"], "bd": ["floresta"], "l": ["driade*", "festeira"], "d": ["trufa", "ciborgue"]}, "bruxo": {"n": "Médico Bruxo", "bl": ["selva"], "bd": ["sagrado"], "l": ["driade", "guia"], "d": ["trufa*", "enfermeira"]}, "estilista": {"n": "Estilista", "bl": ["oceano"], "bd": ["neve"], "l": ["tinturas*", "pirata"], "d": ["goblin*", "barman"]}, "pescador": {"n": "Pescador", "bl": ["oceano"], "bd": ["deserto"], "l": ["demolidor", "festeira", "impostos"], "d": ["barman*"]}, "pirata": {"n": "Pirata", "bl": ["oceano"], "bd": ["subterraneo"], "l": ["pescador*", "barman"], "d": ["guia*", "estilista"]}, "mecanica": {"n": "Mecânica", "bl": ["neve"], "bd": ["subterraneo"], "l": ["goblin*", "ciborgue"], "d": ["alfaiate*", "armas"]}, "impostos": {"n": "Coletor de Impostos", "bl": ["neve"], "bd": ["sagrado"], "l": ["mercador*", "festeira"], "d": ["noel*", "demolidor", "mecanica"]}, "ciborgue": {"n": "Ciborgue", "bl": ["neve"], "bd": ["selva"], "l": ["steampunker", "pirata", "estilista"], "d": ["mago*", "zoologa"]}, "noel": {"n": "Papai Noel", "bl": ["neve*"], "bd": ["deserto*"], "l": [], "d": ["impostos*"]}, "trufa": {"n": "Trufa", "bl": ["cogumelo"], "bd": [], "l": ["guia*", "driade"], "d": ["bruxo*", "alfaiate"]}, "princesa": {"n": "Princesa", "bl": [], "bd": [], "l": [], "d": []}, "guia": {"n": "Guia", "bl": ["floresta"], "bd": ["oceano"], "l": ["alfaiate", "zoologa"], "d": ["pintor*", "steampunker"]}};const BN={floresta:"Floresta",deserto:"Deserto",oceano:"Oceano",sagrado:"Sagrado",neve:"Neve",selva:"Selva",subterraneo:"Subterrâneo",cogumelo:"Cogumelo Brilhante"};
+ const fmt=(L,bio)=>L.map(x=>{const lv=x.endsWith("*"),k=x.replace("*","");const nm=bio?BN[k]:(P[k]?P[k].n:k);return lv?`<span class="lv">★ ${nm}</span>`:nm}).join(", ")||"–";
+ document.querySelector("#felt tbody").innerHTML=Object.entries(P).sort((a,b)=>a[1].n.localeCompare(b[1].n)).map(([k,v])=>`<tr><td data-l="Morador"><img src="img/${k}.png" alt="">${v.n}</td><td data-l="Gosta do bioma">${fmt(v.bl,1)}</td><td data-l="Não gosta do bioma">${fmt(v.bd,1)}</td><td data-l="Gosta de">${fmt(v.l)}</td><td data-l="Não gosta de">${fmt(v.d)}</td></tr>`).join("");
+ let sel=["guia","mercador","enfermeira"];const vp=document.getElementById("vp"),vb=document.getElementById("vb");
+ vp.innerHTML=Object.entries(P).sort((a,b)=>a[1].n.localeCompare(b[1].n)).map(([k,v])=>`<button type="button" data-k="${k}" title="${v.n}" aria-label="${v.n}"><img src="img/${k}.png" alt=""></button>`).join("");
+ function calc(){vp.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",sel.includes(b.dataset.k)));const bio=vb.value;
+  const R=sel.map(k=>{const v=P[k];let f=1,why=[];
+   const has=(L,x)=>L.find(y=>y.replace("*","")==x);
+   const bl=has(v.bl,bio),bd=has(v.bd,bio);
+   if(bl){f*=bl.endsWith("*")?.88:.94;why.push((bl.endsWith("*")?"ama":"gosta d")+"o bioma")}
+   if(bd){f*=bd.endsWith("*")?1.12:1.06;why.push((bd.endsWith("*")?"odeia":"não gosta d")+"o bioma")}
+   sel.forEach(o=>{if(o==k)return;if(o=="princesa"&&k!="princesa"){f*=.94;why.push("gosta da Princesa");return}
+    const a=has(v.l,o),d=has(v.d,o);if(a){f*=a.endsWith("*")?.88:.94;why.push((a.endsWith("*")?"ama ":"gosta de ")+P[o].n)}if(d){f*=d.endsWith("*")?1.12:1.06;why.push((d.endsWith("*")?"odeia ":"não gosta de ")+P[o].n)}});
+   if(k=="princesa"&&sel.length>1){f*=Math.pow(.94,sel.length-1);why.push("gosta de todos")}
+   if(sel.length>3){f*=Math.pow(1.05,sel.length-3);why.push("vila lotada")}
+   if(sel.length<2){why.push("sozinho: precisa de vizinhos para vender pilone")}
+   f=Math.max(.75,Math.min(1.5,f));return [k,v,f,why]});
+  document.getElementById("vres").innerHTML=R.length?R.map(([k,v,f,why])=>{const p=Math.round(f*100),cor=p<=90?"#8bd46a":p<=100?"#ffd23f":"#ff7a7a",hum=p<=90?"Feliz":p<=100?"Contente":"Infeliz";
+   return `<div class="vcard"><img src="img/${k}.png" alt=""><div><b>${v.n} <span style="color:${cor}">· ${hum}</span></b><small>${why.join(", ")||"sem preferências aqui"}</small></div><div class="pr" style="color:${cor}">${p}%<span>dos preços</span></div></div>`}).join("")+`<p class="note">Preço abaixo de 100% = mais barato. Moradores felizes, com pelo menos um vizinho por perto, costumam vender o pilone do bioma.</p>`:`<p class="empty">Escolha pelo menos um morador.</p>`}
+ vp.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;sel=sel.includes(k)?sel.filter(x=>x!=k):sel.length<6?[...sel,k]:sel;calc()});vb.addEventListener("change",calc);calc();}
 </script>
 <script src="menu.js"></script>
 </body>
