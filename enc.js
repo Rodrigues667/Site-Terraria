@@ -47,7 +47,7 @@ root.innerHTML='<div class="tabs enc-sets" id="encSets"></div><div class="enc-ct
 var setsEl=root.querySelector('#encSets'),ctrl=root.querySelector('#encCtrl'),main=root.querySelector('#encMain'),card=root.querySelector('#encCard'),count=root.querySelector('#encCount');
 setsEl.innerHTML=CFG.sets.map(function(s){return '<button type="button" data-id="'+s.id+'">'+s.label+'</button>'}).join('');
 function icon(x,set,scale){var info=set.info;if(x.p==null||x.p<0)return '<span class="enc-ic none" aria-hidden="true"></span>';var c=info.cell,col=info.cols,px=(x.p%col)*c,py=Math.floor(x.p/col)*c;return '<span class="enc-ic" aria-hidden="true" style="width:'+c+'px;height:'+c+'px;background-image:url('+info.sheet+');background-position:-'+px+'px -'+py+'px"></span>'}
-function nomeHTML(x){var c=rcol(x.r);return c==='rainbow'?'<b class="rb">'+esc(x.n)+'</b>':'<b style="color:'+c+'">'+esc(x.n)+'</b>'}
+function nomeHTML(x){var c=rcol(x.r),nv=x.nv?' <span title="'+(CFG.en?'New in 1.4.5':'Novo na 1.4.5')+'" style="font:700 10px Nunito;background:#4cbf3a;color:#08210a;padding:1px 5px;vertical-align:2px">1.4.5</span>':'';return (c==='rainbow'?'<b class="rb">'+esc(x.n)+'</b>':'<b style="color:'+c+'">'+esc(x.n)+'</b>')+nv}
 function linhas(x,k){var L=[];
  if(k==='weapon'||k==='mod'){if(x.d)L.push(EN?x.d+' '+(CLN[x.c]?CLN[x.c]+' ':'')+'damage':x.d+' de dano'+(CLN[x.c]?' '+CLN[x.c]:''));if(x.cr)L.push(x.cr+t('% de chance de crítico'));if(x.u)L.push(vel(+x.u));if(x.kb!=null||x.k)L.push(rec(x.kb!=null?x.kb:parseFloat(x.k)));if(x.m)L.push(t('Usa ')+x.m+t(' de mana'))}
  if((k==='acc'||k==='armor')&&x.df)L.push(x.df+t(' de defesa'));if(k==='set'&&x.dfs)L.push(t('Defesa do conjunto')+': '+x.dfs);
