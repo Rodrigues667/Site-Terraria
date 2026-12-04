@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Mobilidade: asas, ganchos e botas</title>
+<meta name="description" content="Compare todas as asas e ganchos de Terraria, com tempo de voo, velocidade, alcance e como conseguir, e veja como montar as melhores botas.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Guia Terraria">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Mobilidade: asas, ganchos e botas">
+<meta property="og:description" content="Compare todas as asas e ganchos de Terraria, com tempo de voo, velocidade, alcance e como conseguir, e veja como montar as melhores botas.">
+<meta property="og:url" content="https://rodrigues667.github.io/Site-Terraria/mobilidade.html">
+<meta property="og:image" content="https://rodrigues667.github.io/Site-Terraria/thumb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rodrigues667.github.io/Site-Terraria/thumb.png">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE referência: mobilidade
+   IDEA o céu é o limite: tudo o que faz o jogador correr, pular, voar e se pendurar
+   PICTURE tabelas ordenáveis de asas e ganchos com barras de comparação e árvores de fabricação das botas
+   COLOUR azul-noite #13202c, cartões #22344a, ciano #7ee0ff nos números
+   TYPE Pixelify Sans + Nunito
+   LAYOUT dicas por fase; asas; ganchos; árvores de acessórios */
+:root{--bg:#13202c;--bg2:#172634;--card:#22344a;--acc:#7ee0ff;--sh:#0a1620}
+.ic{display:inline-block;image-rendering:pixelated;background-repeat:no-repeat;vertical-align:middle;flex:none}.ic0{display:inline-block;width:24px;height:24px;flex:none}
+.tbw{overflow-x:auto;border:2px solid #000;background:var(--card);margin-top:12px}
+table.mt{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+.mt th{position:sticky;top:0;background:#1a2a3c;text-align:left;padding:8px 10px;font:600 14px Nunito;white-space:nowrap}
+.mt th button{all:unset;cursor:pointer}.mt th button:hover,.mt th button:focus-visible{color:#7ee0ff;text-decoration:underline}
+.mt td{padding:6px 10px;border-top:1px solid rgba(255,255,255,.08);vertical-align:middle}
+.mt td.nm{display:flex;align-items:center;gap:8px;min-width:200px}.mt td.v{font:700 16px "Pixelify Sans";color:#7ee0ff;white-space:nowrap}
+.mt td.s{font-size:13.5px;color:#c8d4e6;min-width:220px}
+.mt .bar{display:block;height:6px;background:linear-gradient(90deg,#7ee0ff,#c07aff);margin-top:3px;max-width:120px}
+.fz{font-size:12px;padding:1px 6px;border:1px solid #000;color:#000;background:#8bd46a;white-space:nowrap}.fz.h1{background:#7ee0ff}.fz.h2{background:#c07aff}.fz.h3{background:#ff9a3c}.fz.h4{background:#ffd23f}
+.ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:8px 0}.ctl label{display:flex;gap:6px;align-items:center;font-size:15px;cursor:pointer}
+.trees{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:12px}
+.tr{background:var(--card);border:2px solid #000;padding:14px 16px}.tr h3{margin:0 0 4px;font-size:20px}.tr p{font-size:14.5px;margin:0 0 8px;color:#c8d4e6}
+.tr ul{list-style:none;margin:0;padding-left:18px;border-left:2px dashed rgba(255,255,255,.18)}.tr>ul{padding-left:0;border:0}
+.tr li{margin:3px 0}.tr .row{display:flex;align-items:center;gap:8px;font-size:14.5px}.tr .row a{color:#fff;text-decoration:none}.tr .row a:hover{color:#7ee0ff;text-decoration:underline}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.tips div{background:var(--card);border:2px solid #000;padding:12px 14px;font-size:15px}.tips b{color:#7ee0ff}
+</style>
+</head>
+<body>
+<div id="menu"></div>
+<header class="band" style="padding-bottom:20px"><div class="wrap">
+  <h1>Mobilidade</h1>
+  <p class="lead">Asas, ganchos e botas: tudo o que faz você correr, pular, voar e se pendurar. Em Terraria, mobilidade ganha luta: desviar bem vale mais que alguns pontos de dano. Clique no título de uma coluna para ordenar.</p>
+  <div class="tips">
+    <div><b>Começo:</b> Hermes Boots, Cloud in a Bottle e um gancho de gema. Junte Rocket Boots (Goblin Engenheiro) e monte as Spectre Boots.</div>
+    <div><b>Antes do Hardmode:</b> dá para montar as Terraspark Boots e o Bundle of Balloons. O Shield of Cthulhu (sacola do Olho no Expert) dá uma investida ótima.</div>
+    <div><b>Hardmode:</b> as primeiras asas pedem Almas do Voo, que caem das Wyverns nas ilhas do céu. Asas substituem a Rocket Boots no voo, mas as botas continuam úteis.</div>
+    <div><b>Fim de jogo:</b> asas de Solar ou Stardust são as mais rápidas, e o Lunar Hook puxa mais rápido que todos os ganchos.</div>
+  </div>
+</div></header>
+<section class="band alt" id="asas"><div class="wrap">
+  <h2>Asas</h2>
+  <p>Tempo de voo é quanto tempo você sobe segurando o pulo. Velocidade é a máxima na horizontal, em mph. Todas as asas também deixam você planar devagar.</p>
+  <div class="ctl"><label><input type="checkbox" id="dev"> Mostrar asas de desenvolvedor e de streamer (são iguais entre si)</label></div>
+  <div class="tbw"><table class="mt" id="tw"></table></div>
+</div></section>
+<section class="band" id="ganchos"><div class="wrap">
+  <h2>Ganchos</h2>
+  <p>Alcance em blocos. “Vários presos” quer dizer que dá para prender mais de um ao mesmo tempo e ficar pendurado no ar. Velocidade de puxar em mph.</p>
+  <div class="tbw"><table class="mt" id="th"></table></div>
+</div></section>
+<section class="band alt" id="botas"><div class="wrap">
+  <h2>Botas, balões e escalada</h2>
+  <p>Os três acessórios de mobilidade mais completos do jogo base e tudo o que entra neles. Todos são montados na Oficina do Goblin (Tinkerer's Workshop). Para a lista de materiais somada, use a <a href="calculadora.html#Terraspark%20Boots">Calculadora</a>.</p>
+  <div class="trees" id="trees"></div>
+</div></section>
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic nem com os autores dos mods.<br><span style="font-size:12px;opacity:.75">Dados e ícones: Terraria Wiki e wikis dos mods.</span></div>
+  <div><a href="guia-equipamento.html">Guia de equipamento</a> · <a href="calculadora.html">Calculadora</a></div>
+</div></footer>
+<script>
+function icOf(J,n,scale){var g=null,x=null;["W","A","R"].some(function(k){var L=J["_idx"+k];if(!L){L=J["_idx"+k]={};J[k].forEach(function(i){L[i.n]=i})}if(L[n]){g=k;x=L[n];return true}});
+ var info,p;if(x){info=J._[g];p=x.p}else if(J.M&&J.M[n.replace(/^Any /,"")]!=null){info=J._.M;p=J.M[n.replace(/^Any /,"")]}else if(J.M&&J.M[n]!=null){info=J._.M;p=J.M[n]}
+ if(!info||p==null||p<0)return '<span class="ic0" aria-hidden="true"></span>';var c=info.cell,s=scale||1;
+ return '<span class="ic" aria-hidden="true" style="width:'+c*s+'px;height:'+c*s+'px;background-image:url('+info.sheet+');background-size:'+(info.cols*c*s)+'px auto;background-position:-'+(p%info.cols)*c*s+'px -'+Math.floor(p/info.cols)*c*s+'px"></span>'}
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+const MD={"W":[["Fledgling Wings",0.42,15.0,"Pré-Hardmode","Baús das ilhas flutuantes e caixas do céu (2,5%)",0,0,0],["Angel Wings",1.67,32.0,"Hardmode inicial","Fabricado: 10 Penas + 20 Almas do Voo + 15 Almas da Luz",0,0,0],["Demon Wings",1.67,32.0,"Hardmode inicial","Fabricado: 10 Penas + 20 Almas do Voo + 15 Almas da Noite",0,0,0],["Fairy Wings",2.17,35.0,"Hardmode inicial","Fabricado: 20 Almas do Voo + 99 Pó de Fada",0,0,0],["Fin Wings",2.17,35.0,"Hardmode inicial","Recompensa do Pescador, depois da 10ª missão no Hardmode (1,4%)",0,0,0],["Frozen Wings",2.17,35.0,"Hardmode inicial","Fabricado: 20 Almas do Voo + 1 Pena de Gelo",0,0,0],["Harpy Wings",2.17,35.0,"Hardmode inicial","Fabricado: 20 Almas do Voo + 1 Pena de Harpia Gigante",0,0,0],["Jetpack",2.5,33.0,"Hardmode inicial","Vendido pelo Steampunker (40 ouro), em certas fases da lua",0,1,0],["Chippy's Cloak",2.5,36.0,"Hardmode","Versão de streamer: fabricada a partir da asa inativa + 20 Almas do Voo + 12 Barras Sagradas",1,0,0],["Heroicis' Wings",2.5,36.0,"Hardmode","Versão de streamer: fabricada a partir da asa inativa + 20 Almas do Voo + 12 Barras Sagradas",1,0,0],["Red's Wings",2.5,36.0,"Hardmode","Sacolas de tesouro do Hardmode (item de desenvolvedor)",1,0,0],["D-Town's Wings",2.5,36.0,"Hardmode","Sacolas de tesouro do Hardmode (item de desenvolvedor)",1,0,0],["Will's Wings",2.5,36.0,"Hardmode","Sacolas de tesouro do Hardmode (item de desenvolvedor)",1,0,0],["Crowno's Wings",2.5,36.0,"Hardmode","Sacolas de tesouro do Hardmode (item de desenvolvedor)",1,0,0],["Cenx's Wings",2.5,36.0,"Hardmode","Sacolas de tesouro do Hardmode (item de desenvolvedor)",1,0,0],["Lazure's Barrier Platform",2.5,36.0,"Hardmode","Sacolas de tesouro do Hardmode (item de desenvolvedor)",1,0,1],["Yoraiz0r's Spell",2.5,36.0,"Hardmode","Sacolas de tesouro do Hardmode (item de desenvolvedor)",1,0,1],["Jim's Wings",2.5,36.0,"Hardmode","Sacolas de tesouro do Hardmode (item de desenvolvedor)",1,0,0],["Skiphs' Paws",2.5,36.0,"Hardmode","Sacolas de tesouro do Hardmode (item de desenvolvedor)",1,0,1],["Loki's Wings",2.5,36.0,"Hardmode","Sacolas de tesouro do Hardmode (item de desenvolvedor)",1,0,0],["Arkhalis' Lightwings",2.5,36.0,"Hardmode","Sacolas de tesouro do Hardmode (item de desenvolvedor)",1,0,0],["Leinfors' Prehensile Cloak",2.5,36.0,"Hardmode","Sacolas de tesouro do Hardmode (item de desenvolvedor)",1,0,0],["Ghostar's Infinity Eight",2.5,36.0,"Hardmode","Sacolas de tesouro do Hardmode (item de desenvolvedor)",1,0,0],["Safeman's Blanket Cape",2.5,36.0,"Hardmode","Sacolas de tesouro do Hardmode (item de desenvolvedor)",1,0,0],["FoodBarbarian's Tattered Dragon Wings",2.5,36.0,"Hardmode","Sacolas de tesouro do Hardmode (item de desenvolvedor)",1,0,0],["Grox The Great's Wings",2.5,36.0,"Hardmode","Sacolas de tesouro do Hardmode (item de desenvolvedor)",1,0,0],["Luna's Runic Pixie Wings",2.5,36.0,"Hardmode","Sacolas de tesouro do Hardmode (item de desenvolvedor)",1,0,0],["Kazzymodus' Wings",2.5,36.0,"Hardmode","Sacolas de tesouro do Hardmode (item de desenvolvedor)",1,0,0],["Chicken Bones' Wings",2.5,36.0,"Hardmode","Sacolas de tesouro do Hardmode (item de desenvolvedor)",1,0,0],["Leaf Wings",2.67,38.0,"Hardmode inicial","Vendido pelo Médico Bruxo na Selva, à noite, depois da Plantera",0,0,0],["Bat Wings",2.67,38.0,"Hardmode inicial","Fabricado: 20 Almas do Voo + 1 Asa de Morcego Quebrada",0,0,0],["Bee Wings",2.67,38.0,"Hardmode inicial","Fabricado: 20 Almas do Voo + 1 Asa de Abelha Rasgada",0,0,0],["Butterfly Wings",2.67,38.0,"Hardmode inicial","Fabricado: 20 Almas do Voo + 1 Pó de Borboleta",0,0,0],["Flame Wings",2.67,38.0,"Hardmode inicial","Fabricado: 20 Almas do Voo + 1 Pena de Fogo",0,0,0],["Hoverboard",2.83,33.0,"Hardmode inicial","Fabricado: 20 Almas do Voo + 18 Barras de Cogumelita",0,1,1],["Bone Wings",2.83,38.0,"Hardmode inicial","Fabricado: 20 Almas do Voo + 1 Pena de Osso",0,0,0],["Mothron Wings",2.83,38.0,"Pós-Plantera","Cai do Mothron no Eclipse Solar (5%)",0,0,0],["Spectre Wings",2.83,38.0,"Pós-Plantera","Fabricado: 20 Almas do Voo + 10 Barras Espectrais",0,0,0],["Beetle Wings",2.83,38.0,"Meio do Hardmode","Fabricado: 20 Almas do Voo + 8 Cascas de Besouro",0,0,0],["Festive Wings",3.0,38.0,"Hardmode inicial","Cai do Everscream na Lua Gélida",0,0,0],["Spooky Wings",3.0,38.0,"Meio do Hardmode","Fabricado: 20 Almas do Voo + 1 Galho Assustador",0,0,0],["Tattered Fairy Wings",3.0,38.0,"Meio do Hardmode","Fabricado: 20 Almas do Voo + 1 Pó de Fada Negro",0,0,0],["Steampunk Wings",3.0,38.0,"Pós-Plantera","Vendido pelo Steampunker depois do Golem",0,0,0],["Betsy's Wings",2.5,36.0,"Pós-Plantera","Cai da Betsy no Exército do Ancião (25%)",0,0,1],["Empress Wings",2.5,41.0,"Fim de jogo","Cai da Imperatriz da Luz (6,7% / 10% no Expert)",0,1,0],["Fishron Wings",3.0,41.0,"Pós-Plantera","Cai do Duque Peixe-Dragão (6,7% / 10% no Expert)",0,0,0],["Nebula Mantle",3.0,33.0,"Fim de jogo","Fabricado: 14 Nebula Fragment + 10 Luminite Bar",0,0,1],["Vortex Booster",3.0,33.0,"Fim de jogo","Fabricado: 14 Vortex Fragment + 10 Luminite Bar",0,1,1],["Solar Wings",3.0,46.0,"Fim de jogo","Fabricado: 14 Solar Fragment + 10 Luminite Bar",0,0,0],["Stardust Wings",3.0,46.0,"Fim de jogo","Fabricado: 14 Stardust Fragment + 10 Luminite Bar",0,0,0],["Celestial Starboard",3.0,41.0,"Fim de jogo","Sacola do Senhor da Lua (Expert e Mestre)",0,1,1]],"H":[["Grappling Hook",1,18.75,56.0,"Pré-Hardmode","Fabricado (Gancho + 3 correntes) ou vendido pelo Goblin Engenheiro",""],["Squirrel Hook",1,18.75,56.0,"Pré-Hardmode","Vendido pela Zoóloga (2 ouro)",""],["Amethyst Hook",1,18.75,56.0,"Pré-Hardmode","Fabricado: 15 Ametista",""],["Topaz Hook",1,20.625,56.0,"Pré-Hardmode","Fabricado: 15 Topázio",""],["Sapphire Hook",1,22.5,56.0,"Pré-Hardmode","Fabricado: 15 Safira",""],["Emerald Hook",1,24.375,56.0,"Pré-Hardmode","Fabricado: 15 Esmeralda",""],["Ruby Hook",1,26.25,56.0,"Pré-Hardmode","Fabricado: 15 Rubi",""],["Amber Hook",1,26.25,56.0,"Pré-Hardmode","Fabricado: 15 Âmbar",""],["Diamond Hook",1,28.125,56.0,"Pré-Hardmode","Fabricado: 15 Diamante",""],["Web Slinger",8,23.4375,56.0,"Pré-Hardmode","Baús cobertos de teia, nas cavernas de aranha","Até 8 ganchos presos ao mesmo tempo."],["Skeletron Hand",2,26.5625,56.0,"Pré-Hardmode","Cai do Esqueletron (12% / 33% no Expert)",""],["Slime Hook",3,18.75,56.0,"Pré-Hardmode","Cai do Rei Slime (33% / 50% no Expert)",""],["Fish Hook",3,25.0,56.0,"Pré-Hardmode","Recompensa do Pescador (1,7%)",""],["Ivy Whip",3,25.0,56.0,"Pré-Hardmode","Fabricado: 12 Esporos da Selva + 3 Cipós",""],["Bat Hook",1,31.25,72.0,"Pré-Hardmode","Sacolas de doces (Goodie Bag) no Halloween (0,7%)",""],["Candy Cane Hook",1,25.0,56.0,"Pré-Hardmode","Presentes no Natal",""],["Dual Hook",2,27.5,64.0,"Hardmode","Cai do Mímico (17%)",""],["Illuminant Hook",3,30.0,56.0,"Hardmode","Cai do Mímico Sagrado (20%)",""],["Worm Hook",3,30.0,56.0,"Hardmode","Cai do Mímico Corrompido (20%)",""],["Tendon Hook",3,30.0,56.0,"Hardmode","Cai do Mímico Carmim (20%)",""],["Hook of Dissonance",1,31.25,null,"Hardmode","Cai da Rainha Slime (33% / 50% no Expert)","Teleporta você até o ponto onde prendeu (não atravessa blocos)."],["Static Hook",2,37.5,31.0,"Hardmode","Vendido pelo Steampunker (50 ouro)","Maior alcance do jogo. Não puxa você: você ajusta a distância andando."],["Thorn Hook",3,30.0,61.0,"Hardmode","Cai da Plantera (10%)",""],["Spooky Hook",3,34.375,56.0,"Hardmode","Cai do Mourning Wood na Lua de Abóbora",""],["Christmas Hook",3,34.375,56.0,"Hardmode","Cai do Everscream na Lua Gélida",""],["Anti-Gravity Hook",3,31.25,56.0,"Hardmode","Inimigos da Invasão Marciana (0,13%)","Deixa você girar em volta do ponto preso, a 12,5 blocos."],["Lunar Hook",4,34.375,82.0,"Hardmode","Fabricado: 6 fragmentos de cada pilar celestial","Puxa mais rápido que todos os outros."]],"IC":{"Copper Pickaxe":0,"Gold Pickaxe":1,"Platinum Pickaxe":2,"Reaver Shark":3,"Nightmare Pickaxe":4,"Deathbringer Pickaxe":5,"Molten Pickaxe":6,"Cobalt Pickaxe":7,"Palladium Pickaxe":8,"Mythril Pickaxe":9,"Orichalcum Pickaxe":10,"Pickaxe Axe":11,"Solar Flare Pickaxe":12,"Chlorophyte Pickaxe":13,"Spectre Pickaxe":14,"Forest Pylon":15,"Snow Pylon":16,"Desert Pylon":17,"Jungle Pylon":18,"Cavern Pylon":19,"Underworld Pylon":20,"Ocean Pylon":21,"Hallow Pylon":22,"Mushroom Pylon":23,"Aether Pylon":24,"Universal Pylon":25,"Grappling Hook":26,"Squirrel Hook":27,"Amethyst Hook":28,"Topaz Hook":29,"Sapphire Hook":30,"Emerald Hook":31,"Ruby Hook":32,"Amber Hook":33,"Diamond Hook":34,"Web Slinger":35,"Fish Hook":36,"Ivy Whip":37,"Bat Hook":38,"Candy Cane Hook":39,"Dual Hook":40,"Illuminant Hook":41,"Worm Hook":42,"Tendon Hook":43,"Static Hook":44,"Spooky Hook":45,"Christmas Hook":46,"Anti-Gravity Hook":47,"Lunar Hook":48},"TR":[["Corrida",["Terraspark Boots","Tinkerer's Workshop",[["Frostspark Boots","Tinkerer's Workshop",[["Lightning Boots","Tinkerer's Workshop",[["Spectre Boots","Tinkerer's Workshop",[["Hermes Boots","",[]],["Rocket Boots","",[]]]],["Anklet of the Wind","",[]],["Aglet","",[]]]],["Ice Skates","",[]]]],["Lava Waders","Tinkerer's Workshop",[["Obsidian Water Walking Boots","Tinkerer's Workshop",[["Water Walking Boots","",[]],["Obsidian Skull","Furnace",[]]]],["Lava Charm","",[]],["Obsidian Rose","",[]]]]]],"Botas de Terraspark: corre muito rápido, voa um pouco, anda sobre água e lava e não escorrega no gelo. Dá para montar todas ainda antes do Hardmode."],["Pulo",["Bundle of Balloons","Tinkerer's Workshop",[["Cloud in a Balloon","Tinkerer's Workshop",[["Cloud in a Bottle","",[]],["Shiny Red Balloon","",[]]]],["Blizzard in a Balloon","Tinkerer's Workshop",[["Blizzard in a Bottle","Crystal Ball",[["Cloud in a Bottle","",[]]]],["Shiny Red Balloon","",[]]]],["Sandstorm in a Balloon","Tinkerer's Workshop",[["Sandstorm in a Bottle","Crystal Ball",[["Cloud in a Bottle","",[]]]],["Shiny Red Balloon","",[]]]]]],"Pacote de Balões: quatro pulos no ar e pulo mais alto. Junte com a Ferradura da Sorte para não levar dano de queda."],["Escalada e esquiva",["Master Ninja Gear","Tinkerer's Workshop",[["Tiger Climbing Gear","Tinkerer's Workshop",[["Climbing Claws","",[]],["Shoe Spikes","",[]]]],["Tabi","",[]],["Black Belt","",[]]]],"Equipamento de Mestre Ninja: escala paredes, dá investida com toque duplo e tem chance de esquivar de ataques."]]};
+(function(){var J=null,ord={w:[1,-1],h:[2,-1]};
+var FZ={"Pré-Hardmode":"","Hardmode":"h1","Hardmode inicial":"h1","Meio do Hardmode":"h2","Pós-Plantera":"h3","Fim de jogo":"h4"};
+function ic(n){if(J){var h=icOf(J,n,.8);if(h.indexOf("ic0")<0)return h}var p=MD.IC[n];if(p==null)return '<span class="ic0" aria-hidden="true"></span>';var c=32;return '<span class="ic" aria-hidden="true" style="width:'+c+'px;height:'+c+'px;background-image:url(img/enc-mob.png);background-size:'+(25*c)+'px auto;background-position:-'+(p%25)*c+'px -'+Math.floor(p/25)*c+'px"></span>'}
+function fz(f){return '<span class="fz '+(FZ[f]||"")+'">'+esc(f)+'</span>'}
+function th(k,cols){return '<thead><tr>'+cols.map(function(c){return '<th scope="col">'+(c[1]!=null?'<button type="button" data-t="'+k+'" data-c="'+c[1]+'">'+esc(c[0])+(ord[k][0]===c[1]?(ord[k][1]>0?" ▲":" ▼"):"")+'</button>':esc(c[0]))+'</th>'}).join("")+'</tr></thead>'}
+function srt(L,k){var c=ord[k][0],d=ord[k][1];return L.slice().sort(function(a,b){var x=a[c],y=b[c];return (typeof x==="string"?x.localeCompare(y):x-y)*d})}
+function drawW(){var dv=document.getElementById("dev").checked,L=srt(MD.W.filter(function(w){return dv||!w[5]}),"w");var mx=Math.max.apply(0,MD.W.map(function(w){return w[1]})),mh=Math.max.apply(0,MD.W.map(function(w){return w[2]}));
+ document.getElementById("tw").innerHTML=th("w",[["Asa",0],["Tempo de voo",1],["Velocidade",2],["Fase",null],["Como conseguir",null]])+'<tbody>'+L.map(function(w){return '<tr><td class="nm">'+ic(w[0])+'<span>'+esc(w[0])+(w[6]?' <small title="Segure ▲ para subir mais rápido">· impulso</small>':'')+(w[7]?' <small title="Pode flutuar parado">· flutua</small>':'')+'</span></td><td class="v">'+String(w[1]).replace(".",",")+' s<span class="bar" style="width:'+(w[1]/mx*100)+'%"></span></td><td class="v">'+w[2]+' mph<span class="bar" style="width:'+(w[2]/mh*100)+'%"></span></td><td>'+fz(w[3])+'</td><td class="s">'+esc(w[4])+'</td></tr>'}).join("")+'</tbody>'}
+function drawH(){var L=srt(MD.H,"h"),mx=Math.max.apply(0,MD.H.map(function(h){return h[2]}));
+ document.getElementById("th").innerHTML=th("h",[["Gancho",0],["Ganchos",1],["Alcance",2],["Puxa",3],["Fase",null],["Como conseguir",null]])+'<tbody>'+L.map(function(h){return '<tr><td class="nm">'+ic(h[0])+'<span>'+esc(h[0])+'</span></td><td class="v">'+h[1]+'</td><td class="v">'+String(h[2]).replace(".",",")+'<span class="bar" style="width:'+(h[2]/mx*100)+'%"></span></td><td class="v">'+(h[3]==null?"–":h[3])+'</td><td>'+fz(h[4])+'</td><td class="s">'+esc(h[5])+(h[6]?'<br><i>'+esc(h[6])+'</i>':'')+'</td></tr>'}).join("")+'</tbody>'}
+function li(t){return '<li><div class="row">'+ic(t[0])+'<a href="onde.html#'+encodeURIComponent(t[0])+'">'+esc(t[0])+'</a></div>'+(t[2].length?'<ul>'+t[2].map(li).join("")+'</ul>':'')+'</li>'}
+function drawT(){document.getElementById("trees").innerHTML=MD.TR.map(function(x){return '<article class="tr"><h3>'+esc(x[0])+'</h3><p>'+esc(x[2])+'</p><ul>'+li(x[1])+'</ul></article>'}).join("")}
+function all(){drawW();drawH();drawT()}
+document.addEventListener("click",function(e){var b=e.target.closest("th button");if(!b)return;var k=b.dataset.t,c=+b.dataset.c;ord[k]=[c,ord[k][0]===c?-ord[k][1]:(c===0?1:-1)];k==="w"?drawW():drawH()});
+document.getElementById("dev").addEventListener("change",drawW);
+all();
+fetch("enc-vanilla.json").then(function(r){return r.json()}).then(function(d){J=d;all()}).catch(function(){});
+})();
+</script>
+<script src="menu.js"></script>
+</body>
+</html>

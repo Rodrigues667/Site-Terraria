@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Pilones e viagem rápida</title>
+<meta name="description" content="Como comprar e usar os pilones de Terraria, onde cada um funciona, as novidades da 1.4.5 e um mapa de exemplo com uma vila por bioma.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Guia Terraria">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Pilones e viagem rápida">
+<meta property="og:description" content="Como comprar e usar os pilones de Terraria, onde cada um funciona, as novidades da 1.4.5 e um mapa de exemplo com uma vila por bioma.">
+<meta property="og:url" content="https://rodrigues667.github.io/Site-Terraria/pilones.html">
+<meta property="og:image" content="https://rodrigues667.github.io/Site-Terraria/thumb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rodrigues667.github.io/Site-Terraria/thumb.png">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE guia: pilones e viagem rápida
+   IDEA uma rede de cristais: cada vila num bioma vira uma parada de teletransporte
+   PICTURE um corte do mundo com os pilones marcados e cartões coloridos por bioma
+   COLOUR noite #121a26, cartões #1f2c44, roxo #c07aff de destaque, borda de cada cartão na cor do bioma
+   TYPE Pixelify Sans + Nunito
+   LAYOUT regras; mapa de exemplo; um cartão por pilone; dicas */
+:root{--bg:#121a26;--bg2:#162032;--card:#1f2c44;--acc:#c07aff;--sh:#0a0f18}
+.ic{display:inline-block;image-rendering:pixelated;background-repeat:no-repeat;vertical-align:middle;flex:none}.ic0{display:inline-block;width:24px;height:24px;flex:none}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}
+.rules div{background:var(--card);border:2px solid #000;padding:12px 14px;font-size:15px}.rules h3{margin:0 0 6px;font-size:18px;color:#d9b8ff}.rules ul{margin:0;padding-left:1.2em}.rules li{margin:3px 0}
+.pyl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:12px}
+.py{background:var(--card);border:2px solid #000;border-top:6px solid var(--c);padding:12px 14px}
+.py h3{margin:0 0 6px;font-size:19px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.py p{margin:.3em 0 0;font-size:14.5px}.py .k{font:600 12px Nunito;text-transform:uppercase;letter-spacing:.04em;color:#aab3d6}
+.nv{font:600 11px Nunito;padding:1px 6px;border:1px solid #000;background:#8bd46a;color:#000}
+.map{background:var(--card);border:2px solid #000;padding:10px;margin-top:12px}.map svg{display:block;width:100%;height:auto}
+.leg{font-size:14px;color:#c8d0e8;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="menu"></div>
+<header class="band" style="padding-bottom:20px"><div class="wrap">
+  <h1>Pilones</h1>
+  <p class="lead">Pilones são cristais que ligam suas vilas: com dois ou mais no mundo, você abre o mapa perto de um e escolhe para qual quer ir. É o jeito mais prático de viajar. Na 1.4.5 ficou ainda mais fácil: a felicidade dos NPCs não importa mais para comprar.</p>
+  <div class="rules">
+    <div><h3>Como comprar</h3><ul><li>Qualquer NPC que vende coisas vende pilones, menos o Taberneiro, o Mercador Viajante e o Mercador Esqueleto.</li><li>Precisa ter outro NPC morando perto dele.</li><li>Ele vende o pilone do bioma onde <b>você</b> está, não onde ele mora.</li><li>Você não pode estar na Corrupção nem no Carmim.</li><li>Custa 10 ouro (o Universal custa 1 platina).</li></ul></div>
+    <div><h3>Como funciona</h3><ul><li>Coloque o pilone no bioma dele.</li><li>Precisa de pelo menos 2 NPCs com casa perto do pilone (o Velho e os bichinhos da vila contam).</li><li>Fique perto de um pilone, abra o mapa e clique no destino. O destino também precisa estar funcionando.</li><li>Só dá para ter um pilone de cada tipo no mundo.</li><li>O minimapa precisa estar ligado nas configurações.</li></ul></div>
+    <div><h3>Dicas</h3><ul><li>Dá para comprar um pilone sem colocar: leve dois NPCs a um bioma só para comprar e depois devolva.</li><li>Uma vila na entrada da Masmorra com o pilone de Caverna dá acesso rápido à Masmorra e ao oceano daquele lado.</li><li>Use o <a href="vila.html">Planejador de vilas</a> para escolher quem mora em cada bioma: NPCs felizes vendem mais barato.</li><li>Combine com o Shellphone, que leva para os dois oceanos e para o Submundo.</li></ul></div>
+  </div>
+</div></header>
+<section class="band alt"><div class="wrap">
+  <h2>Mapa de exemplo</h2>
+  <p>Um mundo com uma vila em cada bioma. Cada cristal é um pilone, e de qualquer um dá para ir a todos os outros.</p>
+  <div class="map"><svg viewBox="0 0 1000 380" role="img" aria-label="Corte de um mundo de exemplo com uma vila e um pilone em cada bioma">
+<rect width="1000" height="380" fill="#0d1626"/>
+<rect y="0" width="1000" height="120" fill="#1b2a4a"/>
+<rect y="120" width="1000" height="70" fill="#3b2f22"/><rect y="190" width="1000" height="120" fill="#2a2420"/><rect y="310" width="1000" height="70" fill="#4a1a10"/>
+<rect x="0" y="104" width="90" height="40" fill="#1f5fae"/><rect x="910" y="104" width="90" height="40" fill="#1f5fae"/>
+<rect x="90" y="110" width="150" height="10" fill="#cfe8ff"/><rect x="90" y="120" width="150" height="120" fill="#a9c7e6" opacity=".35"/>
+<rect x="240" y="110" width="250" height="10" fill="#5fbf3a"/>
+<rect x="490" y="110" width="130" height="10" fill="#f0d27a"/><rect x="490" y="120" width="130" height="110" fill="#c9a24a" opacity=".35"/>
+<rect x="620" y="110" width="200" height="10" fill="#4f9a2a"/><rect x="620" y="120" width="200" height="190" fill="#3f7a22" opacity=".45"/>
+<rect x="820" y="110" width="90" height="10" fill="#ff9ad8"/>
+<ellipse cx="420" cy="250" rx="45" ry="22" fill="#c07aff" opacity=".7"/>
+<ellipse cx="720" cy="250" rx="40" ry="20" fill="#4a6bff" opacity=".7"/>
+<g font-family="Nunito" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">
+<g><path d="M45 86 l9 13 l-9 13 l-9 -13z" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="45" cy="99" r="3" fill="#c07aff"/></g><g><path d="M165 86 l9 13 l-9 13 l-9 -13z" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="165" cy="99" r="3" fill="#c07aff"/></g><g><path d="M365 86 l9 13 l-9 13 l-9 -13z" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="365" cy="99" r="3" fill="#c07aff"/></g><g><path d="M555 86 l9 13 l-9 13 l-9 -13z" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="555" cy="99" r="3" fill="#c07aff"/></g><g><path d="M720 86 l9 13 l-9 13 l-9 -13z" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="720" cy="99" r="3" fill="#c07aff"/></g><g><path d="M865 86 l9 13 l-9 13 l-9 -13z" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="865" cy="99" r="3" fill="#c07aff"/></g><g><path d="M300 206 l9 13 l-9 13 l-9 -13z" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="300" cy="219" r="3" fill="#c07aff"/></g><g><path d="M420 224 l9 13 l-9 13 l-9 -13z" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="420" cy="237" r="3" fill="#c07aff"/></g><g><path d="M720 224 l9 13 l-9 13 l-9 -13z" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="720" cy="237" r="3" fill="#c07aff"/></g><g><path d="M500 304 l9 13 l-9 13 l-9 -13z" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="500" cy="317" r="3" fill="#c07aff"/></g>
+<text x="45" y="72">Oceano</text><text x="165" y="72">Neve</text><text x="365" y="72">Floresta (base)</text><text x="555" y="72">Deserto</text><text x="720" y="72">Selva</text><text x="865" y="72">Sagrado</text><text x="955" y="72">Oceano</text>
+<text x="300" y="256">Caverna</text><text x="420" y="285">Shimmer (Éter)</text><text x="720" y="285">Cogumelo</text><text x="500" y="350">Submundo</text>
+</g></svg><p class="leg">O pilone de Oceano só pode ficar num dos dois lados. O Universal não aparece no mapa porque pode ficar em qualquer lugar.</p></div>
+</div></section>
+<section class="band" id="lista"><div class="wrap">
+  <h2>Todos os pilones</h2>
+  <div class="pyl" id="pyl"></div>
+</div></section>
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic nem com os autores dos mods.<br><span style="font-size:12px;opacity:.75">Dados e ícones: Terraria Wiki e wikis dos mods.</span></div>
+  <div><a href="vila.html">Planejador de vilas</a> · <a href="npcs.html">NPCs</a></div>
+</div></footer>
+<script>
+function icOf(J,n,scale){var g=null,x=null;["W","A","R"].some(function(k){var L=J["_idx"+k];if(!L){L=J["_idx"+k]={};J[k].forEach(function(i){L[i.n]=i})}if(L[n]){g=k;x=L[n];return true}});
+ var info,p;if(x){info=J._[g];p=x.p}else if(J.M&&J.M[n.replace(/^Any /,"")]!=null){info=J._.M;p=J.M[n.replace(/^Any /,"")]}else if(J.M&&J.M[n]!=null){info=J._.M;p=J.M[n]}
+ if(!info||p==null||p<0)return '<span class="ic0" aria-hidden="true"></span>';var c=info.cell,s=scale||1;
+ return '<span class="ic" aria-hidden="true" style="width:'+c*s+'px;height:'+c*s+'px;background-image:url('+info.sheet+');background-size:'+(info.cols*c*s)+'px auto;background-position:-'+(p%info.cols)*c*s+'px -'+Math.floor(p/info.cols)*c*s+'px"></span>'}
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+const PY={"P":[["Forest Pylon","Floresta","#5fbf3a","Na superfície, fora de qualquer outro bioma.","10 ouro, comprado na Floresta.",""],["Snow Pylon","Neve","#cfe8ff","No bioma de Neve (superfície ou subterrâneo).","10 ouro, comprado na Neve.",""],["Desert Pylon","Deserto","#f0d27a","No Deserto, inclusive no deserto subterrâneo.","10 ouro, comprado no Deserto.",""],["Jungle Pylon","Selva","#4f9a2a","Na Selva, inclusive na Selva subterrânea.","10 ouro, comprado na Selva.",""],["Cavern Pylon","Caverna","#9a8a7a","Em qualquer lugar abaixo da superfície que não seja outro bioma, até no Submundo.","10 ouro, comprado no subterrâneo.",""],["Underworld Pylon","Submundo","#ff6a3a","No Submundo.","10 ouro, comprado no Submundo.","Novo na 1.4.5"],["Ocean Pylon","Oceano","#3aa0ff","Na praia de um dos dois oceanos, acima da camada de superfície.","10 ouro, comprado no Oceano.",""],["Hallow Pylon","Sagrado","#ff9ad8","No Sagrado (só existe no Hardmode).","10 ouro, comprado no Sagrado.",""],["Mushroom Pylon","Cogumelo","#4a6bff","Num bioma de Cogumelo Brilhante (dá para criar um na superfície com grama de cogumelo).","10 ouro, comprado no bioma de Cogumelo.",""],["Aether Pylon","Éter","#c07aff","Perto do Shimmer: basta ter 300 blocos de Shimmer por perto.","Não se compra: jogue qualquer outro pilone no Shimmer.","Novo na 1.4.5"],["Universal Pylon","Universal","#ffd23f","Em qualquer lugar, e funciona sem NPCs por perto.","1 platina, vendido pela Zoóloga quando o Bestiário estiver 100% completo (depois do Senhor da Lua).",""]],"IC":{"Copper Pickaxe":0,"Gold Pickaxe":1,"Platinum Pickaxe":2,"Reaver Shark":3,"Nightmare Pickaxe":4,"Deathbringer Pickaxe":5,"Molten Pickaxe":6,"Cobalt Pickaxe":7,"Palladium Pickaxe":8,"Mythril Pickaxe":9,"Orichalcum Pickaxe":10,"Pickaxe Axe":11,"Solar Flare Pickaxe":12,"Chlorophyte Pickaxe":13,"Spectre Pickaxe":14,"Forest Pylon":15,"Snow Pylon":16,"Desert Pylon":17,"Jungle Pylon":18,"Cavern Pylon":19,"Underworld Pylon":20,"Ocean Pylon":21,"Hallow Pylon":22,"Mushroom Pylon":23,"Aether Pylon":24,"Universal Pylon":25,"Grappling Hook":26,"Squirrel Hook":27,"Amethyst Hook":28,"Topaz Hook":29,"Sapphire Hook":30,"Emerald Hook":31,"Ruby Hook":32,"Amber Hook":33,"Diamond Hook":34,"Web Slinger":35,"Fish Hook":36,"Ivy Whip":37,"Bat Hook":38,"Candy Cane Hook":39,"Dual Hook":40,"Illuminant Hook":41,"Worm Hook":42,"Tendon Hook":43,"Static Hook":44,"Spooky Hook":45,"Christmas Hook":46,"Anti-Gravity Hook":47,"Lunar Hook":48}};
+(function(){
+function ic(n){var p=PY.IC[n];if(p==null)return '<span class="ic0" aria-hidden="true"></span>';var c=40;return '<span class="ic" aria-hidden="true" style="width:'+c+'px;height:'+c+'px;background-image:url(img/enc-mob.png);background-size:'+(25*c)+'px auto;background-position:-'+(p%25)*c+'px -'+Math.floor(p/25)*c+'px"></span>'}
+document.getElementById("pyl").innerHTML=PY.P.map(function(p){return '<article class="py" style="--c:'+p[2]+'"><h3>'+ic(p[0])+esc(p[1])+' <small style="font:14px Nunito;color:#aab3d6">'+esc(p[0])+'</small>'+(p[5]?' <span class="nv">'+esc(p[5])+'</span>':'')+'</h3><p><span class="k">Onde funciona</span><br>'+esc(p[3])+'</p><p><span class="k">Como conseguir</span><br>'+esc(p[4])+'</p></article>'}).join("");
+})();
+</script>
+<script src="menu.js"></script>
+</body>
+</html>
