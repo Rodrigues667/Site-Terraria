@@ -46,13 +46,20 @@
 .steps{counter-reset:s;list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px}
 .steps li{counter-increment:s;background:var(--card);border:2px solid #000;padding:16px}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;background:var(--acc);color:#111;font-family:"Pixelify Sans";font-size:19px;margin-bottom:8px}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:12px;margin-top:16px}
+.vs>div{background:var(--card);border:2px solid #000;padding:14px 16px}.vs h3{margin:0 0 6px}.vs ul{margin:.4em 0 0;padding-left:1.2em}.vs li{margin:3px 0;font-size:15px}
+.vs .rf{box-shadow:inset 0 0 0 3px #ffb14a}.vs .rf h3{color:#ffb14a}.vs .cl h3{color:var(--acc)}
+.rfl{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px;margin-top:14px}
+.rfl div{background:var(--card);border:2px solid #000;border-left:6px solid #ffb14a;padding:10px 14px;font-size:15px}.rfl b{display:block;font-size:16.5px;margin-bottom:2px}
+.rfl small{font:600 11.5px Nunito;text-transform:uppercase;letter-spacing:.04em;color:#ffcf8a}
+/*REFCSS*/
 </style>
 </head>
 <body>
 <div id="menu"></div>
 <header class="band hero"><div class="wrap">
   <h1>Spirit Mod</h1>
-  <p class="lead">Um mod focado em exploração: biomas novos e bonitos, eventos, centenas de itens e chefes com visual caprichado. Nas versões recentes da Steam ele aparece com o nome Spirit Classic.</p>
+  <p class="lead">Um mod focado em exploração: biomas novos e bonitos, eventos, centenas de itens e chefes com visual caprichado. Hoje ele se chama Spirit Classic, e a equipe também lança o <a href="#reforged">Spirit Reforged</a>, uma versão refeita.</p>
   <div class="gal"><img src="img/s-atlas.png" alt="" title="Atlas"><img src="img/s-dusking.png" alt="" title="Dusking"><img src="img/s-infernon.png" alt="" title="Infernon"><img src="img/s-starplate.png" alt="" title="Starplate Voyager"><img src="img/s-vinewrath.png" alt="" title="Vinewrath Bane"><img src="img/s-scarabeus.png" alt="" title="Scarabeus"></div>
   <div class="facts"><div><strong>8</strong><span>chefes principais</span></div><div><strong>Briar</strong><span>primeiro bioma novo do mod</span></div><div><strong>Espiritual</strong><span>bioma do Hardmode</span></div><div><strong>Asteroides</strong><span>campo de asteroides no céu</span></div></div>
 </div></header>
@@ -66,11 +73,32 @@
   <p>Ordem aproximada de progressão. Os chefes do jogo base continuam no meio dessa lista.</p>
   <ul class="bosses"><li id="x-scarabeus" class=""><img src="img/s-scarabeus.png" alt="" loading="lazy"><div><span class="chip" style="--c:#8bd46a">Pré-Hardmode</span><b>Scarabeus</b><p>Um escaravelho gigante do Deserto, o primeiro chefe do mod. Feito para depois do Rei Slime e invocado só de dia.</p></div></li><li id="x-moon-jelly-wizard" class=""><img src="img/s-moonjelly.png" alt="" loading="lazy"><div><span class="chip" style="--c:#8bd46a">Pré-Hardmode</span><b>Moon Jelly Wizard</b><p>Um mago-água-viva cheio de energia arcana. Vem depois do Olho de Cthulhu.</p></div></li><li id="x-vinewrath-bane" class=""><img src="img/s-vinewrath.png" alt="" loading="lazy"><div><span class="chip" style="--c:#8bd46a">Pré-Hardmode</span><b>Vinewrath Bane</b><p>O guardião do Briar, invocado pela flor no fundo do bioma. Vem depois do chefe do bioma maligno e antes do Esqueletron.</p></div></li><li id="x-ancient-avian" class=""><img src="img/s-avian.png" alt="" loading="lazy"><div><span class="chip" style="--c:#8bd46a">Pré-Hardmode</span><b>Ancient Avian</b><p>Uma ave ancestral gigante, na mesma fase da Abelha Rainha.</p></div></li><li id="x-starplate-voyager" class=""><img src="img/s-starplate.png" alt="" loading="lazy"><div><span class="chip" style="--c:#8bd46a">Pré-Hardmode</span><b>Starplate Voyager</b><p>Um verme estelar do Campo de Asteroides, entre o Esqueletron e a Parede de Carne.</p></div></li><li id="x-infernon" class=""><img src="img/s-infernon.png" alt="" loading="lazy"><div><span class="chip" style="--c:#ff8ab0">Hardmode</span><b>Infernon</b><p>O senhor do fogo do Submundo, no começo do Hardmode.</p></div></li><li id="x-dusking" class=""><img src="img/s-dusking.png" alt="" loading="lazy"><div><span class="chip" style="--c:#ff8ab0">Hardmode</span><b>Dusking</b><p>Uma entidade sombria, enfrentada junto ou depois dos chefes mecânicos.</p></div></li><li id="x-atlas" class="end"><img src="img/s-atlas.png" alt="" loading="lazy"><div><span class="chip" style="--c:#ff8ab0">Hardmode</span><b>Atlas</b><p>Um colosso de pedra entre o Golem e o Cultista Lunático. É opcional.</p></div></li></ul>
 </div></section>
+<!--REF--><section class="band" id="reforged"><div class="wrap">
+  <h2>Spirit Classic ou Spirit Reforged?</h2>
+  <p>Hoje existem <b>dois mods Spirit</b>, feitos pela mesma equipe. O antigo virou <b>Spirit Classic</b> e não recebe conteúdo novo. O <b>Spirit Reforged</b> (lançado em março de 2025) é o projeto principal: refaz ideias do Classic do zero, com visual novo e foco em multiplayer. Na wiki, cada página tem duas abas, uma para cada mod. Na nossa <a href="onde.html">página "Onde conseguir"</a> e na <a href="calculadora.html">calculadora</a>, os itens do Reforged aparecem com a etiqueta <b>Spirit Reforged</b>.</p>
+  <div class="vs">
+    <div class="cl"><h3>Spirit Classic</h3><ul><li>O mod "grande": mais de 1400 itens, 8 chefes, 3 eventos e vários biomas.</li><li>Tem Briar, Bioma Espiritual, Campo de Asteroides, Maré, Lua Mística e mais.</li><li>Chefes do Scarabeus ao Atlas (lista acima).</li><li>Está completo, mas só recebe correções.</li></ul></div>
+    <div class="rf"><h3>Spirit Reforged</h3><ul><li>Menor, mas mais caprichado e atualizado com frequência.</li><li>Por enquanto tem <b>1 chefe</b>: um Scarabeus totalmente novo.</li><li>Foco em deixar o mundo vivo: ecótonos (biomas de transição), microestruturas, NPCs viajantes.</li><li>Funciona sozinho ou junto com o Classic.</li></ul></div>
+    <div><h3>Dá para usar os dois juntos?</h3><ul><li>Sim. O Reforged desliga as partes repetidas do Classic na geração do mundo.</li><li>Itens do Classic que foram refeitos perdem a receita.</li><li>Se você tiver um item antigo desses, jogue no <b>Shimmer</b> para trocar pela versão Reforged.</li><li>A Zigurate do Reforged substitui a do Classic.</li></ul></div>
+  </div>
+  <h3 style="margin-top:22px">O que o Reforged adiciona</h3>
+  <div class="rfl">
+    <div><small>Chefe · pré-Hardmode</small><b>Scarabeus (novo)</b>Leve 5 gemas de qualquer tipo ao Altar Antigo, no topo da Zigurate, de dia. Pensado para a época do Olho de Cthulhu. Luta no Deserto, na Savana ou nas Salinas. Dá a armadura Bedouin e uma de 4 armas (Gilded Greatbow, Locust Crook, Royal Khopesh, Sunrise Scepter).</div>
+    <div><small>Ecótono</small><b>Savana</b>Nasce entre o Deserto e a Selva. Árvores de acácia, baobás vivos e poços d'água. Hienas e avestruzes dão Couro (para mochilas e armaduras), e nos dias de vento vem a Tempestade de Poeira.</div>
+    <div><small>Ecótono</small><b>Salinas (Salt Flats)</b>Raras, entre o Deserto e a Neve. Chão de sal que reflete o céu, sem inimigos próprios, e a Corrupção/Carmim/Sagrado não se espalham por ela.</div>
+    <div><small>Estrutura</small><b>Zigurate</b>Uma masmorra média no Deserto, com armadilhas, múmias que saem dos sarcófagos, salas infestadas de larvas e um baú de lápis no fundo.</div>
+    <div><small>Bioma</small><b>Oceano refeito</b>Geração nova com algas, corais e plantas brilhantes. Armadura Reef Hunter, a montaria Lifesaver e zumbis marinhos.</div>
+    <div><small>Descobertas</small><b>Microestruturas</b>Trigais com espantalho, bosques de borboletas etéreas, cais de pesca nas cavernas, campos de Stargrass e mais.</div>
+    <div><small>NPCs do mundo</small><b>Andarilho e Cartógrafa</b>Aparecem pelo mapa e vão embora. O Andarilho dá pacotes de suprimentos. A Cartógrafa vende ferramentas e marca lugares no seu mapa com <strong>pins</strong>.</div>
+    <div><small>Sistemas</small><b>Mochilas, vasos e pins</b>Um espaço novo de mochila dá mais inventário. Vasos raros com loot especial ficam registrados no Potstiary da Roda de Oleiro.</div>
+  </div>
+  <p class="note" style="margin-top:14px">Versão de referência: Spirit Reforged 0.2.3 (atualização "Sunscorched", de março de 2026). O mod está em desenvolvimento ativo, então espere novidades.</p>
+</div></section><!--/REF-->
 <section class="band alt"><div class="wrap">
   <h2>Como instalar</h2>
   <ol class="steps">
     <li>Tenha o <strong>Terraria</strong> e o <strong>tModLoader</strong> (gratuito) na Steam.</li>
-    <li>No tModLoader, abra <em>Workshop → Download Mods</em> e procure <strong>Spirit Mod (ou Spirit Classic)</strong>.</li>
+    <li>No tModLoader, abra <em>Workshop → Download Mods</em> e procure <strong>Spirit Classic</strong> e/ou <strong>Spirit Reforged</strong>.</li>
     <li>Ative o mod em <em>Workshop → Manage Mods</em>, recarregue e crie um mundo novo.</li>
   </ol>
   <p class="note" style="margin-top:18px">O mod mudou de nome e de conteúdo ao longo das versões, então alguns detalhes podem variar. Para informações atualizadas, veja a <a href="https://spiritmod.wiki.gg/">wiki do mod</a>.</p>
