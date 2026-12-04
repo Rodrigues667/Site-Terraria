@@ -3,7 +3,7 @@
 var ME=document.currentScript;
 var IDX=null,IDXP=null;
 var LINKS=[["./","Início"],["progressao.html","Progressão"],["chefes.html","Chefes"],["npcs.html","NPCs"],["enciclopedia.html","Enciclopédia"],["armas.html","Armas"]];
-var MAIS=[["guia-equipamento.html","Guia de equipamento"],["montador.html","Montador"],["calculadora.html","Calculadora"],["armaduras.html","Armaduras"],["biomas.html","Biomas"],["eventos.html","Eventos"],["criaturas.html","Criaturas"],["pocoes.html","Poções"],["pesca.html","Pesca"],["montarias.html","Montarias"],["construcao.html","Construção"],["modos.html","Modos e multijogador"],["sementes.html","Mundos secretos"],["prefixos.html","Prefixos"],["receitas.html","Receitas"],["conquistas.html","Conquistas"],["dicas.html","Dicas"],["glossario.html","Glossário"],["projetos.html","Projetos de construção"],["quiz.html","Quiz"],["progresso.html","Meu progresso"],["sobre.html","Sobre"]];
+var MAIS=[["guia-equipamento.html","Guia de equipamento"],["montador.html","Montador"],["calculadora.html","Calculadora"],["comparador.html","Comparador de armas"],["sacola.html","Sacola de tesouro"],["vila.html","Planejador de vilas"],["armaduras.html","Armaduras"],["biomas.html","Biomas"],["eventos.html","Eventos"],["criaturas.html","Criaturas"],["pocoes.html","Poções"],["pesca.html","Pesca"],["montarias.html","Montarias"],["construcao.html","Construção"],["modos.html","Modos e multijogador"],["sementes.html","Mundos secretos"],["atualizacoes.html","Linha do tempo"],["prefixos.html","Prefixos"],["receitas.html","Receitas"],["conquistas.html","Conquistas"],["dicas.html","Dicas"],["glossario.html","Glossário"],["projetos.html","Projetos de construção"],["quiz.html","Quiz"],["progresso.html","Meu progresso"],["sobre.html","Sobre"]];
 var MODS=[["enciclopedia-mods.html","Enciclopédia dos mods"],["progressao-mods.html","Progressão dos mods"],["chefes-mods.html","Chefes dos mods"],["fargo.html","Fargo's Souls"],["calamity.html","Calamity"],["thorium.html","Thorium"],["spirit.html","Spirit"]];
 var css='.tm{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(12,12,20,.96);border-bottom:2px solid #000;font:600 15px Nunito,system-ui,sans-serif}'+
 '.tm-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:8px max(4vw,16px)}'+
@@ -35,9 +35,9 @@ aplicaTema();
 
 var here=(location.pathname.split('/').pop()||'');
 var EN=document.documentElement.lang==='en';
-var PT2EN={'':'en-index.html','index.html':'en-index.html','terraria.html':'en-index.html','progressao.html':'en-progression.html','chefes.html':'en-bosses.html','enciclopedia.html':'en-encyclopedia.html'};
-var EN2PT={'en-index.html':'./','en-progression.html':'progressao.html','en-bosses.html':'chefes.html','en-encyclopedia.html':'enciclopedia.html'};
-if(EN)LINKS=[['en-index.html','Home'],['en-progression.html','Progression'],['en-bosses.html','Bosses'],['en-encyclopedia.html','Encyclopedia'],['progresso.html','My progress (PT)']];
+var PT2EN={'':'en-index.html','index.html':'en-index.html','terraria.html':'en-index.html','progressao.html':'en-progression.html','chefes.html':'en-bosses.html','enciclopedia.html':'en-encyclopedia.html','npcs.html':'en-npcs.html','eventos.html':'en-events.html'};
+var EN2PT={'en-index.html':'./','en-progression.html':'progressao.html','en-bosses.html':'chefes.html','en-encyclopedia.html':'enciclopedia.html','en-npcs.html':'npcs.html','en-events.html':'eventos.html'};
+if(EN)LINKS=[['en-index.html','Home'],['en-progression.html','Progression'],['en-bosses.html','Bosses'],['en-encyclopedia.html','Encyclopedia'],['en-npcs.html','NPCs'],['en-events.html','Events']];
 var web=/^https?:/.test(location.protocol)&&!/claude|localhost|127\.0\.0\.1|translate\.goog/.test(location.hostname);
 var lang='';
 if(EN)lang='<a class="tm-t" href="'+(EN2PT[here]||'./')+'" title="Ler em português">PT</a>';
@@ -72,6 +72,7 @@ q.addEventListener('keydown',function(e){if(e.key==='Enter'){var a=r.querySelect
 document.addEventListener('click',function(e){if(!nav.contains(e.target))r.hidden=true});r.addEventListener('click',function(e){var a=e.target.closest('a[data-q]');if(a){try{sessionStorage.setItem('tg-encq',a.dataset.q)}catch(x){}}});}
 function jump(){var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var el=document.getElementById(id);if(!el)return;
   el.scrollIntoView({block:'center'});el.classList.add('tm-hl');setTimeout(function(){el.classList.remove('tm-hl')},2500)}
+if(/github\.io$/.test(location.hostname)){try{var mf=document.createElement('link');mf.rel='manifest';mf.href='manifest.webmanifest';document.head.appendChild(mf);var tc=document.createElement('meta');tc.name='theme-color';tc.content='#1b2258';document.head.appendChild(tc);if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}}
 window.addEventListener('hashchange',jump);setTimeout(jump,150);
 window.slug=function(s){return 'x-'+norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')};
 var me=ME&&ME.src;var ex=document.createElement('script');ex.src=me?me.replace(/menu\.js(\?.*)?$/,'extras.js'):'extras.js';document.body.appendChild(ex);

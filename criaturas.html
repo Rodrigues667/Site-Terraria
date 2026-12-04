@@ -46,6 +46,14 @@
 .mini img{width:64px;height:64px;image-rendering:pixelated;object-fit:contain}
 .mini b{color:var(--gold)}
 @media(max-width:600px){.layer{grid-template-columns:minmax(0,1fr)}.sp{width:40px;height:40px}}
+.bz-f{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.bz-f button{font:600 14px Nunito;background:#22295e;color:#fff;border:2px solid #000;padding:5px 10px;cursor:pointer}.bz-f button[aria-pressed=true]{background:#ffd23f;color:#000}
+.bz-c{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}.bz-c input,.bz-c select{font:15px Nunito;padding:8px 10px;border:2px solid #000;background:#1b2258;color:#fff}.bz-c input{flex:1 1 220px;max-width:360px}
+.bz-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:4px}
+.bz-g button{aspect-ratio:1;display:grid;place-items:center;background:#34418f;border:0;box-shadow:inset 0 0 0 3px #0c1036;cursor:pointer;padding:0;min-width:0}
+.bz-g button.boss{box-shadow:inset 0 0 0 3px #ff5a5a}.bz-g button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #ffd23f}
+.bz-g span{display:block;image-rendering:pixelated;background-repeat:no-repeat}
+.bz-d{display:none;gap:16px;align-items:center;background:#2a3478;border:2px solid #000;padding:12px 16px;margin-bottom:12px;flex-wrap:wrap}.bz-d.on{display:flex}
+.bz-d h3{margin:0 0 4px;font-size:22px}.bz-d dl{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0 0}.bz-d dt{font-size:12px;color:#aab3e6}.bz-d dd{margin:0;font:700 18px "Pixelify Sans";color:#ffd23f}
 </style>
 </head>
 <body>
@@ -82,6 +90,15 @@
     <p>Coelhos, pássaros, borboletas, minhocas, vagalumes e sapos são <strong>bichinhos</strong> inofensivos. Use uma <strong>Rede de Insetos</strong> para pegá-los: alguns viram isca de pesca, outros podem ir para gaiolas e terrários.</p>
     <p style="margin-bottom:0">O <strong>Bestiário</strong> (o livro no inventário) registra cada criatura que você encontra ou derrota, mostrando drops e onde vive. Preencher 10% dele faz a Zoóloga se mudar, e quanto mais completo, mais itens ela vende.</p>
   </div>
+</div></section>
+
+<section class="band" id="galeria"><div class="wrap">
+  <h2>Bestiário visual</h2>
+  <p>Todos os inimigos e chefes do jogo base com os atributos do modo Normal. Filtre por bioma ou evento, ordene e clique num bicho para ver os detalhes.</p>
+  <div class="bz-f" id="bzf"></div>
+  <div class="bz-c"><input type="search" id="bzq" placeholder="Buscar pelo nome (em inglês)…" aria-label="Buscar no bestiário"><select id="bzo" aria-label="Ordenar"><option value="n">Nome</option><option value="l">Mais vida</option><option value="d">Mais dano</option><option value="df">Mais defesa</option><option value="v">Mais moedas</option></select><span id="bzn" class="note" style="margin:0"></span></div>
+  <div class="bz-d" id="bzd" aria-live="polite"></div>
+  <div class="bz-g" id="bzg"></div>
 </div></section>
 
 <footer class="band"><div class="wrap">
@@ -166,6 +183,28 @@ strata.addEventListener("click",e=>{const b=e.target.closest(".layer");if(!b)ret
 tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.all){cam="*"}else fase=+b.dataset.v;lista()});
 busca.addEventListener("input",lista);lista();
 }
+</script>
+<script>
+(function(){var E,I,f="",sel=-1;
+var F=[["","Todos"],["*b","Chefes"],["Superf|Floresta|C\u00e9u|Chuva|vento|Cemit","Superfície"],["Caverna|Subsolo|granito|m\u00e1rmore|aranha|Meteor","Subterrâneo"],["Corrup|Carmim","Corrupção e Carmim"],["Selva|Colmeia|Templo","Selva"],["Gelo|Neve","Neve"],["Desert|areia","Deserto"],["Oceano","Oceano"],["Sagrado","Sagrado"],["Cogumelo","Cogumelo"],["Masmorra","Masmorra"],["Submundo","Submundo"],["Lua de|Eclipse|Lunar|Marcian|Ex\u00e9rcito|Pirata|Legi\u00e3o|Chuva de Slime","Eventos"]];
+var g=document.getElementById("bzg"),d=document.getElementById("bzd"),q=document.getElementById("bzq"),o=document.getElementById("bzo");
+document.getElementById("bzf").innerHTML=F.map(function(x,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i==0)+'">'+x[1]+'</button>'}).join("");
+function sp(x,s){var c=I.cell,p=x.p;return '<span style="width:'+c*s+'px;height:'+c*s+'px;background-image:url('+I.sheet+');background-size:'+I.cols*c*s+'px auto;background-position:-'+(p%I.cols)*c*s+'px -'+Math.floor(p/I.cols)*c*s+'px"></span>'}
+function coin(v){if(!v)return "–";var o=[],u=[["pl",1e6],["ou",1e4],["pr",100],["co",1]];u.forEach(function(k){var n=Math.floor(v/k[1]);if(n){o.push(n+" "+k[0]);v-=n*k[1]}});return o.slice(0,2).join(" ")}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function draw(){var t=q.value.trim().toLowerCase(),k=o.value,re=f&&f!="*b"?new RegExp(f,"i"):null;
+ var L=E.map(function(x,i){x.i=i;return x}).filter(function(x){return x.p>=0&&(!t||x.n.toLowerCase().indexOf(t)>=0)&&(!f||(f=="*b"?x.b:re.test(x.e)))});
+ L.sort(function(a,b){return k=="n"?a.n.localeCompare(b.n):(b[k]||0)-(a[k]||0)});
+ document.getElementById("bzn").textContent=L.length+" criaturas";
+ g.innerHTML=L.map(function(x){return '<button type="button" data-i="'+x.i+'" class="'+(x.b?"boss":"")+'" title="'+esc(x.n)+'" aria-label="'+esc(x.n)+'" aria-pressed="'+(x.i==sel)+'">'+sp(x,.75)+'</button>'}).join("")}
+function show(i){sel=i;var x=E[i];d.className="bz-d on";
+ d.innerHTML=sp(x,1.5)+'<div><h3>'+esc(x.n)+(x.b?' <span class="chip" style="--c:#ff5a5a">Chefe</span>':'')+'</h3><div>'+esc(x.e||"Vários lugares")+'</div><dl><div><dt>Vida</dt><dd>'+(x.l||"–").toLocaleString("pt-BR")+'</dd></div><div><dt>Dano</dt><dd>'+(x.d||"–")+'</dd></div><div><dt>Defesa</dt><dd>'+(x.df||0)+'</dd></div><div><dt>Moedas</dt><dd>'+coin(x.v)+'</dd></div></dl></div>';
+ g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.i==i)})}
+document.getElementById("bzf").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;f=F[+b.dataset.i][0];this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});draw()});
+g.addEventListener("click",function(e){var b=e.target.closest("button");if(b)show(+b.dataset.i)});
+q.addEventListener("input",draw);o.addEventListener("change",draw);
+fetch("enc-vanilla.json").then(function(r){return r.json()}).then(function(j){E=j.E;I=j._.E;draw()}).catch(function(){document.getElementById("bzn").textContent="Não foi possível carregar o bestiário."});
+})();
 </script>
 <script src="menu.js"></script>
 </body>

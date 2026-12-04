@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Planejador de vilas</title>
+<meta name="description" content="Distribua os moradores de Terraria em vilas por bioma, veja a felicidade, os preços e quais pilones ficam à venda, com otimizador automático.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Guia Terraria">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Planejador de vilas">
+<meta property="og:description" content="Distribua os moradores de Terraria em vilas por bioma, veja a felicidade, os preços e quais pilones ficam à venda, com otimizador automático.">
+<meta property="og:url" content="https://rodrigues667.github.io/Site-Terraria/vila.html">
+<meta property="og:image" content="https://rodrigues667.github.io/Site-Terraria/thumb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rodrigues667.github.io/Site-Terraria/thumb.png">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE ferramenta: planejador de vilas e pilones
+   IDEA o mapa do mundo com uma vila por bioma, cada uma com seu pilone
+   PICTURE cartões de vila com a faixa da cor do bioma, moradores com o preço em dourado ou vermelho
+   COLOUR verde de floresta #16261a de fundo, cartões azuis de inventário
+   TYPE Pixelify Sans + Nunito
+   LAYOUT botões de ação; resumo; grade de vilas; moradores sem casa embaixo */
+:root{--bg:#16261a;--bg2:#1b2e20;--card:#2a3478;--acc:#ffd23f;--sh:#0c1036}
+.vtools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.vtools button{font:600 15px Nunito;background:#34418f;color:#fff;border:2px solid #000;padding:8px 14px;cursor:pointer;box-shadow:3px 3px 0 #000}
+.vtools button.go{background:#4cbf3a;color:#08210a;font-family:"Pixelify Sans";font-size:17px}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.vl{background:var(--card);border:2px solid #000;padding:12px 14px;border-top:6px solid var(--c,#4cbf3a)}
+.vl header{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.vl select{font:600 15px Nunito;background:#1b2258;color:#fff;border:2px solid #000;padding:6px 8px}
+.vl .pyl{font:600 13px Nunito;padding:2px 8px;border:1px solid #000;color:#000;background:#8bd46a}.vl .pyl.no{background:#888}
+.vl ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
+.vl li{display:grid;grid-template-columns:36px minmax(0,1fr) auto auto;gap:8px;align-items:center;background:rgba(0,0,0,.2);padding:4px 6px}
+.vl li img{max-width:32px;max-height:40px;image-rendering:pixelated}
+.vl li b{font:700 16px "Pixelify Sans"}.vl li small{display:block;color:#aab3e6;font-size:12px;line-height:1.3}
+.vl li button{background:none;border:1px solid rgba(255,255,255,.3);color:#cfd6ff;cursor:pointer;font-size:13px;padding:2px 6px}
+.vl .add{margin-top:8px;width:100%;font:13px Nunito;background:#1b2258;color:#fff;border:1px dashed rgba(255,255,255,.4);padding:6px}
+.vl .empty{opacity:.7;font-size:14px;margin:10px 0 0}
+.pool{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 16px}
+.pool span{display:inline-flex;align-items:center;gap:6px;background:#22295e;border:2px solid #000;padding:3px 8px 3px 4px;font-size:14px}
+.pool img{max-height:28px;image-rendering:pixelated}
+.sum{display:flex;flex-wrap:wrap;gap:18px;margin:6px 0 14px;font-size:15px}.sum b{font:700 22px "Pixelify Sans";color:#ffd23f}
+</style>
+</head>
+<body>
+<div id="menu"></div>
+<header class="band" style="padding-bottom:20px"><div class="wrap">
+  <h1>Planejador de vilas</h1>
+  <p class="lead">Distribua os moradores em várias vilas, uma por bioma, e veja quem fica feliz, quanto cada um cobra e se a vila consegue vender o pilone. Ou deixe o planejador encontrar uma boa distribuição sozinho.</p>
+  <div class="vtools"><button type="button" class="go" id="auto">Otimizar automaticamente</button><button type="button" id="nova">+ Nova vila</button><button type="button" id="limpar">Esvaziar tudo</button><button type="button" id="link">Copiar link</button></div>
+  <div class="sum" id="sum"></div>
+  <div class="vg" id="vg"></div>
+  <h2 style="font-size:24px;margin-top:22px">Sem casa</h2>
+  <div class="pool" id="pool"></div>
+  <p class="note">Regras usadas: bioma amado 88%, gostado 94%, não gostado 106%, odiado 112%; o mesmo vale para cada vizinho; cada morador além de 3 na vila soma 5%. O preço fica entre 75% e 150%. Um morador vende o pilone do bioma quando está feliz (90% ou menos) e tem pelo menos um vizinho. O Trufa só mora no bioma de Cogumelo. É uma estimativa: no jogo, a distância exata entre as casas também conta.</p>
+</div></header>
+<section class="band alt"><div class="wrap two">
+  <div><h2>Para que servem os pilones?</h2><p>Os pilones são teleportes: com dois ou mais construídos, você abre o mapa e viaja de um para outro. Cada bioma tem o seu, e eles só podem ser colocados no bioma certo e perto de pelo menos dois moradores.</p></div>
+  <div><h2>Dicas</h2><p>A Princesa gosta de todos e melhora qualquer vila. Espalhe os moradores em grupos de 2 ou 3 para evitar lotação. Veja a tabela completa de preferências na página de <a href="npcs.html#felicidade">NPCs</a>.</p></div>
+</div></section>
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic nem com os autores dos mods.<br><span style="font-size:12px;opacity:.75">Dados e ícones: Terraria Wiki e wikis dos mods.</span></div>
+  <div><a href="npcs.html#felicidade">Felicidade dos NPCs</a> · <a href="biomas.html">Biomas</a></div>
+</div></footer>
+<script>
+const P={"zoologa": {"n": "Zoóloga", "bl": ["floresta"], "bd": ["deserto"], "l": ["bruxo*", "golfista"], "d": ["armas*", "pescador"]}, "mercador": {"n": "Mercador", "bl": ["floresta"], "bd": ["deserto"], "l": ["golfista", "enfermeira"], "d": ["pescador*", "impostos"]}, "golfista": {"n": "Golfista", "bl": ["floresta"], "bd": ["subterraneo"], "l": ["pescador*", "pintor", "zoologa"], "d": ["mercador*", "pirata"]}, "enfermeira": {"n": "Enfermeira", "bl": ["sagrado"], "bd": ["neve"], "l": ["armas*", "mago"], "d": ["zoologa*", "driade", "festeira"]}, "barman": {"n": "Barman", "bl": ["sagrado"], "bd": ["neve"], "l": ["demolidor*", "goblin"], "d": ["tinturas*", "guia"]}, "festeira": {"n": "Festeira", "bl": ["sagrado"], "bd": ["subterraneo"], "l": ["mago*", "zoologa*", "estilista"], "d": ["impostos*", "mercador"]}, "mago": {"n": "Mago", "bl": ["sagrado"], "bd": ["oceano"], "l": ["golfista*", "mercador"], "d": ["ciborgue*", "bruxo"]}, "demolidor": {"n": "Demolidor", "bl": ["subterraneo"], "bd": ["oceano"], "l": ["barman*", "mecanica"], "d": ["armas", "goblin"]}, "goblin": {"n": "Goblin Engenheiro", "bl": ["subterraneo"], "bd": ["selva"], "l": ["mecanica*", "tinturas"], "d": ["estilista*", "alfaiate"]}, "alfaiate": {"n": "Alfaiate", "bl": ["subterraneo"], "bd": ["sagrado"], "l": ["trufa*", "impostos"], "d": ["mecanica*", "enfermeira"]}, "tinturas": {"n": "Comerciante de Tinturas", "bl": ["deserto"], "bd": ["floresta"], "l": ["armas", "pintor"], "d": ["pirata*", "steampunker"]}, "armas": {"n": "Comerciante de Armas", "bl": ["deserto"], "bd": ["neve"], "l": ["enfermeira*", "steampunker"], "d": ["demolidor*", "golfista"]}, "steampunker": {"n": "Steampunker", "bl": ["deserto"], "bd": ["selva"], "l": ["ciborgue*", "pintor"], "d": ["driade", "mago", "festeira"]}, "driade": {"n": "Dríade", "bl": ["selva"], "bd": ["deserto"], "l": ["bruxo", "trufa"], "d": ["golfista*", "pescador"]}, "pintor": {"n": "Pintor", "bl": ["selva"], "bd": ["floresta"], "l": ["driade*", "festeira"], "d": ["trufa", "ciborgue"]}, "bruxo": {"n": "Médico Bruxo", "bl": ["selva"], "bd": ["sagrado"], "l": ["driade", "guia"], "d": ["trufa*", "enfermeira"]}, "estilista": {"n": "Estilista", "bl": ["oceano"], "bd": ["neve"], "l": ["tinturas*", "pirata"], "d": ["goblin*", "barman"]}, "pescador": {"n": "Pescador", "bl": ["oceano"], "bd": ["deserto"], "l": ["demolidor", "festeira", "impostos"], "d": ["barman*"]}, "pirata": {"n": "Pirata", "bl": ["oceano"], "bd": ["subterraneo"], "l": ["pescador*", "barman"], "d": ["guia*", "estilista"]}, "mecanica": {"n": "Mecânica", "bl": ["neve"], "bd": ["subterraneo"], "l": ["goblin*", "ciborgue"], "d": ["alfaiate*", "armas"]}, "impostos": {"n": "Coletor de Impostos", "bl": ["neve"], "bd": ["sagrado"], "l": ["mercador*", "festeira"], "d": ["noel*", "demolidor", "mecanica"]}, "ciborgue": {"n": "Ciborgue", "bl": ["neve"], "bd": ["selva"], "l": ["steampunker", "pirata", "estilista"], "d": ["mago*", "zoologa"]}, "noel": {"n": "Papai Noel", "bl": ["neve*"], "bd": ["deserto*"], "l": [], "d": ["impostos*"]}, "trufa": {"n": "Trufa", "bl": ["cogumelo"], "bd": [], "l": ["guia*", "driade"], "d": ["bruxo*", "alfaiate"]}, "princesa": {"n": "Princesa", "bl": [], "bd": [], "l": [], "d": []}, "guia": {"n": "Guia", "bl": ["floresta"], "bd": ["oceano"], "l": ["alfaiate", "zoologa"], "d": ["pintor*", "steampunker"]}};
+(function(){
+const BIO={floresta:["Floresta","#4cbf3a"],deserto:["Deserto","#e0c060"],oceano:["Oceano","#3c8ce0"],sagrado:["Sagrado","#ff9ad5"],neve:["Neve","#cfe8ff"],selva:["Selva","#7ac02a"],cogumelo:["Cogumelo","#5a6cff"],subterraneo:["Cavernas","#a07850"]};
+const K=Object.keys(P).sort((a,b)=>P[a].n.localeCompare(P[b].n));
+let V=[];
+const has=(L,x)=>L.find(y=>y.replace("*","")==x);
+function mood(k,bio,sel){const v=P[k];let f=1,why=[];
+ const bl=has(v.bl,bio),bd=has(v.bd,bio);
+ if(bl){f*=bl.endsWith("*")?.88:.94;why.push((bl.endsWith("*")?"ama":"gosta d")+"o bioma")}
+ if(bd){f*=bd.endsWith("*")?1.12:1.06;why.push((bd.endsWith("*")?"odeia":"não gosta d")+"o bioma")}
+ sel.forEach(o=>{if(o==k)return;if(o=="princesa"){f*=.94;why.push("gosta da Princesa");return}
+  const a=has(v.l,o),d=has(v.d,o);if(a){f*=a.endsWith("*")?.88:.94;why.push((a.endsWith("*")?"ama ":"gosta de ")+P[o].n)}if(d){f*=d.endsWith("*")?1.12:1.06;why.push((d.endsWith("*")?"odeia ":"não gosta de ")+P[o].n)}});
+ if(k=="princesa"&&sel.length>1){f*=Math.pow(.94,sel.length-1);why.push("gosta de todos")}
+ if(sel.length>3){f*=Math.pow(1.05,sel.length-3);why.push("vila lotada")}
+ if(sel.length<2)why.push("sozinho");
+ return [Math.max(.75,Math.min(1.5,f)),why]}
+function ok(k,bio){return k!="trufa"||bio=="cogumelo"}
+function score(vs){let s=0;vs.forEach(v=>{v.m.forEach(k=>{s+=mood(k,v.b,v.m)[0];if(!ok(k,v.b))s+=5});
+ const py=v.m.length>=2&&v.m.some(k=>ok(k,v.b)&&mood(k,v.b,v.m)[0]<=.9);if(v.m.length&&!py)s+=.3;if(v.m.length==1)s+=.5});return s}
+function load(){const h=decodeURIComponent((location.hash||"").slice(1));let src=h;if(!src)try{src=localStorage.getItem("tg-vila")||""}catch(e){}
+ if(src){V=src.split(";").map(p=>{const [b,m]=p.split(":");return {b:BIO[b]?b:"floresta",m:(m||"").split(",").filter(k=>P[k])}}).filter(v=>v.b)}
+ if(!V.length)V=[{b:"floresta",m:["guia","mercador","enfermeira"]},{b:"sagrado",m:[]},{b:"selva",m:[]},{b:"deserto",m:[]},{b:"neve",m:[]},{b:"oceano",m:[]},{b:"cogumelo",m:[]},{b:"subterraneo",m:[]}]}
+function enc(){return V.map(v=>v.b+":"+v.m.join(",")).join(";")}
+function save(){const e=enc();try{localStorage.setItem("tg-vila",e)}catch(x){}try{history.replaceState(null,"","#"+e)}catch(x){}}
+function draw(){const used=new Set(V.flatMap(v=>v.m)),free=K.filter(k=>!used.has(k));let tot=0,n=0,pyl=0;
+ document.getElementById("vg").innerHTML=V.map((v,i)=>{const R=v.m.map(k=>{const [f,why]=mood(k,v.b,v.m);tot+=f;n++;return [k,f,why]});
+  const py=v.m.length>=2&&R.some(r=>r[1]<=.9&&ok(r[0],v.b));if(py)pyl++;
+  return `<article class="vl" style="--c:${BIO[v.b][1]}"><header><select data-i="${i}" aria-label="Bioma da vila ${i+1}">${Object.entries(BIO).map(([k,b])=>`<option value="${k}"${k==v.b?" selected":""}>${b[0]}</option>`).join("")}</select><span class="pyl${py?"":" no"}">${py?"Vende pilone":"Sem pilone"}</span><button type="button" class="rm" data-v="${i}" aria-label="Remover vila" title="Remover vila" style="background:none;border:0;color:#cfd6ff;cursor:pointer;font-size:18px">✕</button></header>`+
+  (R.length?`<ul>${R.map(([k,f,why])=>{const p=Math.round(f*100),c=p<=90?"#8bd46a":p<=100?"#ffd23f":"#ff7a7a";const bad=ok(k,v.b)?"":" · não mora aqui";
+   return `<li><img src="img/${k}.png" alt=""><span>${P[k].n}<small>${why.join(", ")||"sem preferências aqui"}${bad}</small></span><b style="color:${c}">${p}%</b><button type="button" data-v="${i}" data-k="${k}" class="out" aria-label="Tirar ${P[k].n}">✕</button></li>`}).join("")}</ul>`:`<p class="empty">Vila vazia.</p>`)+
+  (free.length?`<select class="add" data-i="${i}" aria-label="Adicionar morador"><option value="">+ adicionar morador…</option>${free.map(k=>`<option value="${k}">${P[k].n}</option>`).join("")}</select>`:"")+`</article>`}).join("");
+ document.getElementById("pool").innerHTML=free.length?free.map(k=>`<span><img src="img/${k}.png" alt="">${P[k].n}</span>`).join(""):"<span>Todos os moradores têm casa.</span>";
+ document.getElementById("sum").innerHTML=`<span><b>${n}</b> de ${K.length} com casa</span><span><b>${n?Math.round(tot/n*100):0}%</b> preço médio</span><span><b>${pyl}</b> pilones à venda</span>`;save()}
+function opt(){const B=V.map(v=>v.b);if(!B.length)return;let best=null,bs=1e9;
+ for(let run=0;run<6;run++){let cur=B.map(b=>({b,m:[]}));const ord=K.slice().sort(()=>Math.random()-.5);
+  ord.forEach(k=>{let bi=0,bv=1e9;cur.forEach((v,i)=>{if(!ok(k,v.b))return;v.m.push(k);const s=score(cur);v.m.pop();if(s<bv){bv=s;bi=i}});cur[bi].m.push(k)});
+  let s=score(cur),T=.3;
+  for(let it=0;it<5000;it++){const a=Math.floor(Math.random()*cur.length),b=Math.floor(Math.random()*cur.length);if(!cur[a].m.length)continue;
+   const ia=Math.floor(Math.random()*cur[a].m.length),k=cur[a].m[ia];
+   if(Math.random()<.5&&cur[b].m.length&&a!=b){const ib=Math.floor(Math.random()*cur[b].m.length),k2=cur[b].m[ib];cur[a].m[ia]=k2;cur[b].m[ib]=k;const s2=score(cur);if(s2<=s||Math.random()<Math.exp((s-s2)/T))s=s2;else{cur[a].m[ia]=k;cur[b].m[ib]=k2}}
+   else{cur[a].m.splice(ia,1);cur[b].m.push(k);const s2=score(cur);if(s2<=s||Math.random()<Math.exp((s-s2)/T))s=s2;else{cur[b].m.pop();cur[a].m.splice(ia,0,k)}}
+   T*=.999}
+  if(s<bs){bs=s;best=cur.map(v=>({b:v.b,m:v.m.slice()}))}}
+ V=best;draw()}
+const vg=document.getElementById("vg");
+vg.addEventListener("change",e=>{const t=e.target,i=+t.dataset.i;if(t.classList.contains("add")){if(t.value)V[i].m.push(t.value)}else V[i].b=t.value;draw()});
+vg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.v;if(b.classList.contains("out"))V[i].m=V[i].m.filter(k=>k!=b.dataset.k);else if(b.classList.contains("rm"))V.splice(i,1);draw()});
+document.getElementById("auto").addEventListener("click",function(){this.textContent="Pensando…";setTimeout(()=>{opt();this.textContent="Otimizar automaticamente"},30)});
+document.getElementById("nova").addEventListener("click",()=>{V.push({b:"floresta",m:[]});draw()});
+document.getElementById("limpar").addEventListener("click",()=>{V.forEach(v=>v.m=[]);draw()});
+document.getElementById("link").addEventListener("click",function(){const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{this.textContent="Copiado!";setTimeout(()=>this.textContent="Copiar link",1500)},()=>prompt("Copie o link:",u))});
+load();draw()})();
+</script>
+<script src="menu.js"></script>
+</body>
+</html>
