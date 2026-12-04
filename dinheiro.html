@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Dinheiro e sorte</title>
+<meta name="description" content="Como ganhar dinheiro em Terraria em cada fase, como gastar menos e como funciona a Sorte, com uma calculadora que soma as fontes de sorte que você tem.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Guia Terraria">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Dinheiro e sorte">
+<meta property="og:description" content="Como ganhar dinheiro em Terraria em cada fase, como gastar menos e como funciona a Sorte, com uma calculadora que soma as fontes de sorte que você tem.">
+<meta property="og:url" content="https://rodrigues667.github.io/Site-Terraria/dinheiro.html">
+<meta property="og:image" content="https://rodrigues667.github.io/Site-Terraria/thumb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rodrigues667.github.io/Site-Terraria/thumb.png">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE guia: dinheiro e sorte
+   IDEA um cofrinho e um trevo: ganhar moedas, gastar menos e pender a sorte a seu favor
+   PICTURE faixa de moedas; cartões de como ganhar por tipo; calculadora de sorte com medidor
+   COLOUR oliva escuro #17170f, cartões #2a2817, dourado #ffd23f
+   TYPE Pixelify Sans + Nunito
+   LAYOUT moedas; gastar menos; ganhar (explorando, fabricando, passivo, ativo); sorte com calculadora */
+:root{--bg:#17170f;--bg2:#1e1d12;--card:#2a2817;--acc:#ffd23f;--sh:#0e0d06}
+.ic{display:inline-block;image-rendering:pixelated;background-repeat:no-repeat;vertical-align:middle;flex:none}.ic0{display:inline-block;width:24px;height:24px;flex:none}
+.coins{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:16px;background:var(--card);border:2px solid #000;padding:12px 16px;font:700 17px "Pixelify Sans"}
+.coins span{display:inline-flex;align-items:center;gap:6px}.coins em{font-style:normal;color:var(--acc)}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:14px}
+.cd{background:var(--card);border:2px solid #000;padding:14px 16px}.cd h3{margin:0 0 8px;display:flex;align-items:center;gap:8px;font-size:19px}
+.cd ul{margin:0;padding-left:1.15em}.cd li{margin:4px 0;font-size:14.5px}.cd p{margin:.4em 0 0;font-size:14.5px}
+.cd .tg{font:600 11.5px Nunito;padding:1px 7px;border:1px solid #000;background:#4a4520;color:#fff3b0;margin-left:auto}
+.tree{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;background:var(--card);border:2px solid #000;padding:12px 16px;font-size:15px}
+.tree b{display:inline-flex;align-items:center;gap:6px}.tree .op{font:700 20px "Pixelify Sans";color:var(--acc)}
+.lk{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;margin-top:14px}
+.li{background:var(--card);border:2px solid #000;padding:10px 12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.li.neg{border-left:6px solid #e04848}.li.pos{border-left:6px solid #6ad66a}
+.li b{font-size:15.5px}.li p{grid-column:1/-1;margin:0;font-size:13.5px;color:var(--soft)}
+.li .v{font:800 16px Nunito;white-space:nowrap}.li.neg .v{color:#ff8a8a}.li.pos .v{color:#9af09a}
+.li input{width:20px;height:20px;accent-color:var(--acc)}.li select{font:14px Nunito;background:#0e0d06;color:#fff;border:2px solid #000;padding:2px}
+.res{position:sticky;bottom:10px;margin-top:16px;background:#3a3618;border:3px solid #000;box-shadow:0 0 0 2px var(--acc);padding:12px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;z-index:3}
+.res strong{font:800 26px Nunito;color:var(--acc)}.res span{font-size:14.5px}
+.meter{flex:1 1 200px;height:14px;border:2px solid #000;background:linear-gradient(90deg,#e04848 0 50%,#6ad66a 50% 100%);position:relative;min-width:160px}.meter i{position:absolute;top:-6px;width:4px;height:22px;background:#fff;border:1px solid #000;transform:translateX(-2px)}
+
+</style>
+</head>
+<body>
+<div id="menu"></div>
+<header class="band" style="padding-bottom:20px"><div class="wrap">
+  <h1>Dinheiro e sorte</h1>
+  <p class="lead">Como ganhar moedas em cada fase, como gastar menos e como funciona a <a href="#sorte">Sorte</a>, o atributo escondido que mexe com drops, criaturas raras e a loja do Mercador Viajante.</p>
+  <div class="coins" id="coins"></div>
+  <p class="note" style="margin-top:10px">Guarde as moedas no Cofrinho (Piggy Bank) ou no Cofre (Safe): ao morrer você perde as moedas do inventário, mas não as guardadas. Os NPCs aceitam pagamento direto do cofrinho.</p>
+</div></header>
+<section class="band alt"><div class="wrap">
+  <h2>Gaste menos</h2>
+  <div class="gr">
+    <div class="cd"><h3>NPCs felizes</h3><p>Um NPC muito feliz vende por <b>75%</b> do preço e paga <b>133%</b> pelo que você vende. Venda sempre para o NPC mais feliz. No começo, o Comerciante de Armas com a Enfermeira no Deserto já é ótimo. Monte com o <a href="vila.html">Planejador de vilas</a>.</p></div>
+    <div class="cd"><h3>Reforja sem falir</h3><p>Reforjar até o melhor prefixo custa caro. Aceite um quase tão bom (Demonic ou Godly em vez de Legendary, Armored em vez de Warding) e o custo cai para metade ou um terço. Mantenha o Goblin feliz: ele cobra menos. Veja os <a href="prefixos.html">Prefixos</a>.</p></div>
+    <div class="cd"><h3>Mercadores sem desconto</h3><p>O Mercador Viajante e o Mercador Esqueleto não ligam para felicidade, então pagam menos quando você vende para eles. Veja tudo o que cada um vende nas <a href="lojas.html">Lojas dos NPCs</a>.</p></div>
+  </div>
+  <div class="tree" id="tree"></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>Ganhe mais</h2>
+  <div class="gr">
+    <div class="cd"><h3>Explorando <span class="tg">Desde o começo</span></h3><ul><li><b>Minérios e barras</b> são os melhores para vender: comuns e valiosos.</li><li>Acessórios e armas repetidos de baús.</li><li>Gemas, Cristais de Vida a mais e comida (frutas, Ensopado de Coelho).</li><li>Vasos quebrados às vezes abrem portais de moedas.</li><li>Com o <b>Extratinador</b> (vem em baús de ouro e de gelo), lodo (silt), neve suja e fósseis viram minério, gemas e moedas.</li></ul></div>
+    <div class="cd"><h3>Fabricando para vender <span class="tg">Lucro alto</span></h3><ul><li>Pedra Infernal + Obsidiana → Barras Infernais: cerca de 5× o valor.</li><li>Esporos da Selva → Chapéu da Selva: mais de 50×.</li><li>Ferrões + Água Engarrafada → Frasco de Veneno: 11×.</li><li>Ganchos + correntes → Gancho de Agarrar: 12×.</li><li>Plantas Estranhas → troque com o Comerciante de Tinturas.</li><li>Qualquer fruta no Shimmer → Ambrosia: 2,5×.</li><li>No Hardmode: Fragmentos Lunares → monólitos (quase 7×).</li></ul></div>
+    <div class="cd"><h3>Dinheiro parado <span class="tg">Passivo</span></h3><ul><li><b>Árvores de gemas:</b> plante Gemcorns numa linha de pedra no subterrâneo (17 blocos de altura livre). Com uns 40 pés, dá cerca de 1 ouro por minuto. Âmbar e Diamante valem mais.</li><li><b>Fazenda de gnomos:</b> nas Árvores Vivas, os Gnomos viram Gnomos de Jardim no sol. Bem feita, rende até 2 platina por minuto, só de dia.</li><li><b>Coletor de Impostos</b> (Hardmode): com 20 NPCs felizes, junta até uns 13 ouro a cada 4 horas reais.</li></ul></div>
+    <div class="cd"><h3>Farm ativo <span class="tg">Mais rápido</span></h3><ul><li><b>Pesca:</b> use Poção de Caixas; as caixas são o dinheiro. No começo, cerca de 30 a 40 prata por segundo. No Hardmode, o Sagrado subterrâneo rende até 1,5 ouro por segundo.</li><li><b>Exército do Velho (nível 1):</b> o Mago Sombrio (Dark Mage) dropa muitos itens vendáveis e reaparece várias vezes na onda 5.</li><li><b>Invasão Pirata:</b> moedas aos montes e chance da Moeda da Sorte, do Cartão de Desconto e do Anel de Ouro.</li></ul></div>
+  </div>
+</div></section>
+<section class="band alt" id="sorte"><div class="wrap">
+  <h2>Sorte</h2>
+  <p>A Sorte vai de −1 a +1 (acima de 1 não ajuda mais). Com sorte positiva, cada chance aleatória pode ser "rolada" de novo a seu favor: uma sorte de 0,5 dá 50% de chance de uma chance de 1 em 100 virar algo entre 1 em 50 e 1 em 99. O <b>Mago</b> diz mais ou menos como está a sua sorte.</p>
+  <div class="gr">
+    <div class="cd"><h3>O que a sorte muda</h3><ul><li>Quase todos os drops de inimigos, incluindo corações e estrelas de mana.</li><li>Criaturas douradas, Pinky, Mimics, Slime Dourado, fadas, Doctor Bones e outros raros.</li><li>A loja do Mercador Viajante (quantidade e raridade).</li><li>Moedas que os inimigos deixam, portais de moedas dos vasos e o poder de pesca.</li></ul></div>
+    <div class="cd"><h3>O que a sorte NÃO muda</h3><ul><li>Caixas de pesca, ostras e Sacolas de Tesouro.</li><li>Prefixos e reforja.</li><li>Acerto crítico, esquivas e economia de munição.</li><li>Quando eventos começam e as recompensas do Pescador.</li></ul></div>
+    <div class="cd"><h3>Quando o azar ajuda</h3><ul><li>Moss Zombies só aparecem com sorte negativa (precisa para o Bestiário).</li><li>A Noiva e o Noivo (Lágrima Sangrenta fora da Lua de Sangue) aparecem mais.</li><li>Longe da vila, a sorte negativa pode acelerar o surgimento de inimigos: bom para farmar.</li></ul></div>
+  </div>
+  <h3 style="margin-top:24px;font-size:22px">Calculadora de sorte</h3>
+  <p>Marque o que você tem agora. Cada fonte só conta uma vez.</p>
+  <div class="lk" id="lk"></div>
+  <div class="res" id="res"></div>
+</div></section>
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic nem com os autores dos mods.<br><span style="font-size:12px;opacity:.75">Dados e ícones: Terraria Wiki e wikis dos mods.</span></div>
+  <div><a href="lojas.html">Lojas dos NPCs</a> · <a href="pesca.html">Pesca</a></div>
+</div></footer>
+<script>
+function icOf(J,n,scale){var g=null,x=null;["W","A","R"].some(function(k){var L=J["_idx"+k];if(!L){L=J["_idx"+k]={};J[k].forEach(function(i){L[i.n]=i})}if(L[n]){g=k;x=L[n];return true}});
+ var info,p;if(x){info=J._[g];p=x.p}else if(J.M&&J.M[n.replace(/^Any /,"")]!=null){info=J._.M;p=J.M[n.replace(/^Any /,"")]}else if(J.M&&J.M[n]!=null){info=J._.M;p=J.M[n]}
+ if(!info||p==null||p<0)return '<span class="ic0" aria-hidden="true"></span>';var c=info.cell,s=scale||1;
+ return '<span class="ic" aria-hidden="true" style="width:'+c*s+'px;height:'+c*s+'px;background-image:url('+info.sheet+');background-size:'+(info.cols*c*s)+'px auto;background-position:-'+(p%info.cols)*c*s+'px -'+Math.floor(p/info.cols)*c*s+'px"></span>'}
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+const DN={"L":[["pocao","Poção de Sorte (Lucky)","Luck Potion",0.3,"sel","Vale +0,3 com mais de 10 min restantes, +0,2 entre 5 e 10 min e +0,1 nos últimos 5. Feita com Água Engarrafada, Folha d'Água, Joaninha e uma pérola (branca, preta ou rosa)."],["lanterna","Noite das Lanternas","Lucky Clover",0.3,"+","Evento que às vezes acontece depois de derrotar um chefe. Dá +0,3 para todos."],["joaninha","Tocar uma Joaninha","Ladybug",0.4,"+","Encostar numa Joaninha que nasceu sozinha dá até +0,4, caindo até zero em alguns minutos. A Joaninha Dourada dura mais."],["gnomo","Gnomo de Jardim por perto","Garden Gnome",0.2,"+","Um Gnomo de Jardim colocado vale para quem estiver numa área grande ao redor (170×125 blocos). Gnomos das Árvores Vivas viram estátua ao tocar o sol."],["tochas","Tochas do bioma certo","Bone Torch",0.2,"+","No subterrâneo, contam as tochas colocadas e a que está na mão; na superfície, só a da mão. Tochas do bioma certo dão até +0,2. O Favor do Deus das Tochas troca as tochas automaticamente."],["moedas","Moedas jogadas no Shimmer","Gold Coin",0.2,"+","Jogar moedas no Shimmer dá até +0,2, que vai caindo com o tempo. Quanto mais moedas, mais dura."],["pipa","Pipa no ar (Bom Humor)","Bunny Kite",0.1,"+","Empinar uma pipa dá o buff Bom Humor (High Spirits): até +0,1 de sorte, além de velocidade."],["ferradura","Ferradura da Sorte (ou balões com ferradura)","Lucky Horseshoe",0.05,"+","Lucky Horseshoe e tudo feito com ela dão +0,05. Não soma com outra ferradura."],["moeda","Moeda da Sorte (ou Coin/Greedy Ring)","Lucky Coin",0.05,"+","+0,05. Soma com a ferradura. No multijogador, vale para o time por perto."],["perola","Pérola Galáctica (permanente)","Galaxy Pearl",0.03,"+","Pérola Rosa jogada no Shimmer. Vale para sempre."],["trevo","Trevo da Sorte no inventário","Lucky Clover",0.03,"+","Novo na 1.4.5: às vezes cai ao cortar grama alta. Basta estar no inventário."],["espelho","Espelho Bonito quebrado","Pretty Mirror",-0.25,"-","Quebrar um Pretty Mirror tira 0,25 por 7 minutos de quem estiver perto."],["fedido","Fedido (Stinky)","Stinky",-0.25,"-","O efeito Fedido (de Poo Slimes, pássaros ou da Poção Fedorenta) tira 0,25."],["pena","Pena de Corvo no inventário","Raven Feather",-0.1,"-","Cai dos Corvos. Tira 0,1 enquanto estiver com você."],["murcho","Trevo Murcho no inventário","Wilted Clover",-0.1,"-","Trevo da Sorte jogado no Shimmer. Tira 0,1."],["matajoaninha","Matar uma Joaninha","Ladybug",-0.4,"-","Matar uma Joaninha perto de você (ou usá-la como isca) tira até 0,4 por alguns minutos."]]},XI={"Luck Potion": 33, "Lucky Clover": 34, "Ladybug": 30, "Garden Gnome": 19, "Bone Torch": 7, "Gold Coin": 20, "Bunny Kite": 8, "Lucky Horseshoe": 36, "Lucky Coin": 35, "Galaxy Pearl": 18, "Pretty Mirror": 43, "Stinky": 48, "Raven Feather": 44, "Wilted Clover": 51, "Piggy Bank": 40, "Safe": 45, "Copper Coin": 11, "Silver Coin": 46, "Platinum Coin": 42, "Gold Ring": 22, "Coin Ring": 10, "Discount Card": 14, "Greedy Ring": 25, "Extractinator": 15, "Amber Gemcorn": 3, "Coin Gun": 9, "Crate Potion": 12, "Hellstone Bar": 27, "Jungle Hat": 28, "Golden Crate": 24};
+function xi(n,s){var p=XI[n];s=s||32;if(p==null||p<0)return '<span class="ic0" aria-hidden="true"></span>';return '<span class="ic" aria-hidden="true" style="width:'+s+'px;height:'+s+'px;background-image:url(img/enc-extra.png);background-size:'+(10*s)+'px auto;background-position:-'+(p%10)*s+'px -'+Math.floor(p/10)*s+'px"></span>'}
+(function(){
+document.getElementById("coins").innerHTML='<span>'+xi("Copper Coin",28)+'100 <em>cobre</em></span>=<span>'+xi("Silver Coin",28)+'1 <em>prata</em></span>·<span>100 prata</span>=<span>'+xi("Gold Coin",28)+'1 <em>ouro</em></span>·<span>100 ouro</span>=<span>'+xi("Platinum Coin",28)+'1 <em>platina</em></span>';
+document.getElementById("tree").innerHTML='<b>'+xi("Gold Ring")+'Anel de Ouro</b><span class="op">+</span><b>'+xi("Lucky Coin")+'Moeda da Sorte</b><span class="op">=</span><b>'+xi("Coin Ring")+'Coin Ring</b><span class="op">+</span><b>'+xi("Discount Card")+'Cartão de Desconto</b><span class="op">=</span><b>'+xi("Greedy Ring",40)+'Greedy Ring</b><span style="flex-basis:100%;font-size:14px;color:var(--soft)">Na Mesa do Inventor. O Greedy Ring junta tudo: atrai moedas de longe, faz inimigos soltarem moedas extras quando você bate, dá 20% de desconto e +0,05 de sorte. As três peças caem dos piratas na Invasão Pirata e do Flying Dutchman (cerca de 7% cada).</span>';
+var st={};try{st=JSON.parse(localStorage.getItem("tg-sorte")||"{}")}catch(e){}
+function fmt(v){return (v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(2).replace(".",",")}
+document.getElementById("lk").innerHTML=DN.L.map(function(x){var neg=x[3]<0,ctl=x[4]==="sel"?'<select data-id="'+x[0]+'" aria-label="Tempo restante da poção"><option value="0">Sem poção</option><option value="0.1">Até 5 min</option><option value="0.2">5 a 10 min</option><option value="0.3">Mais de 10 min</option></select>':'<input type="checkbox" data-id="'+x[0]+'" aria-label="'+esc(x[1])+'">';
+ return '<label class="li '+(neg?'neg':'pos')+'">'+xi(x[2],32)+'<b>'+esc(x[1])+'</b><span style="display:flex;gap:8px;align-items:center"><span class="v">'+(x[4]==="sel"?"até +0,30":fmt(x[3]))+'</span>'+ctl+'</span><p>'+esc(x[5])+'</p></label>'}).join("");
+var lk=document.getElementById("lk");
+lk.querySelectorAll("[data-id]").forEach(function(e){var v=st[e.dataset.id];if(v==null)return;if(e.type==="checkbox")e.checked=!!v;else e.value=v});
+function calc(){var t=0;lk.querySelectorAll("[data-id]").forEach(function(e){var x=DN.L.find(function(y){return y[0]===e.dataset.id});var v=e.type==="checkbox"?(e.checked?x[3]:0):+e.value;st[x[0]]=e.type==="checkbox"?e.checked:e.value;t+=v});
+ try{localStorage.setItem("tg-sorte",JSON.stringify(st))}catch(e){}
+ var u=Math.max(-1,Math.min(1,t)),msg;
+ if(u>=.8)msg="Sorte altíssima: quase todo drop raro tem chance de melhorar.";else if(u>=.4)msg="Sorte boa: "+Math.round(u*100)+"% das rolagens ganham uma segunda chance a seu favor.";else if(u>0)msg="Um pouco de sorte: "+Math.round(u*100)+"% das rolagens melhoram.";else if(u===0)msg="Sorte neutra.";else msg="Azar: "+Math.round(-u*100)+"% das rolagens pioram (bom só para Moss Zombies e para a Noiva e o Noivo).";
+ document.getElementById("res").innerHTML='<strong>'+fmt(t)+'</strong><div class="meter" aria-hidden="true"><i style="left:'+((u+1)/2*100)+'%"></i></div><span>'+msg+(t>1?' (o que passa de 1 não conta)':'')+'</span>'}
+lk.addEventListener("change",calc);calc();
+})();
+</script>
+<script src="menu.js"></script>
+</body>
+</html>

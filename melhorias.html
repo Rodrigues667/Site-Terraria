@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Melhorias permanentes</title>
+<meta name="description" content="Todos os itens que melhoram o personagem de Terraria para sempre: Cristais de Vida, Frutas da Vida, Cristais de Mana, Coração de Demônio e os consumíveis do Shimmer, com calculadora e checklist.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Guia Terraria">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Melhorias permanentes">
+<meta property="og:description" content="Todos os itens que melhoram o personagem de Terraria para sempre: Cristais de Vida, Frutas da Vida, Cristais de Mana, Coração de Demônio e os consumíveis do Shimmer, com calculadora e checklist.">
+<meta property="og:url" content="https://rodrigues667.github.io/Site-Terraria/melhorias.html">
+<meta property="og:image" content="https://rodrigues667.github.io/Site-Terraria/thumb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rodrigues667.github.io/Site-Terraria/thumb.png">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE guia: melhorias permanentes do personagem
+   IDEA uma ficha de personagem: cada coração, estrela e cristal que fica para sempre
+   PICTURE barras de vida e mana que enchem; cartões com caixa de marcar
+   COLOUR vinho escuro #1a1216, cartões #2d1f26, vermelho-coração #ff5a6e
+   TYPE Pixelify Sans + Nunito
+   LAYOUT calculadora de vida e mana; cartões por grupo com checklist salva */
+:root{--bg:#1a1216;--bg2:#21171c;--card:#2d1f26;--acc:#ff5a6e;--sh:#12090d}
+.ic{display:inline-block;image-rendering:pixelated;background-repeat:no-repeat;vertical-align:middle;flex:none}.ic0{display:inline-block;width:24px;height:24px;flex:none}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.calc>div{background:var(--card);border:2px solid #000;padding:14px 16px}
+.calc label{display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 17px "Pixelify Sans"}
+.calc input[type=number]{width:90px;font:600 18px Nunito;padding:6px 8px;border:2px solid #000;background:#12090d;color:#fff;text-align:center}
+.bar{height:16px;background:#12090d;border:2px solid #000;margin-top:10px;position:relative;overflow:hidden}.bar i{position:absolute;inset:0 auto 0 0;display:block}
+.calc p{margin:.5em 0 0;font-size:14.5px;color:var(--soft)}.calc b{color:#fff}
+.gh{margin:26px 0 0;font-size:24px}.gh+p{margin:.2em 0 0;color:var(--soft)}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:12px}
+.mc{background:var(--card);border:2px solid #000;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start}
+.mc.ok{box-shadow:inset 0 0 0 3px #6ad66a}.mc .ic,.mc .ic0{grid-row:span 3;margin-top:4px}
+.mc h3{margin:0;font-size:18px}.mc h3 small{display:block;font:13px Nunito;color:#c9aab5}
+.mc p{margin:0;font-size:14.5px}.mc .k{font:600 11.5px Nunito;text-transform:uppercase;letter-spacing:.04em;color:#ff9aa8;margin-right:4px}
+.mc .mf{display:flex;justify-content:space-between;align-items:center;gap:8px;grid-column:1/-1;margin-top:6px;flex-wrap:wrap}
+.tag{font:600 11.5px Nunito;padding:1px 7px;border:1px solid #000;background:#4a2a36;color:#ffd0d8}
+.mc label{display:flex;gap:6px;align-items:center;font-size:14px;cursor:pointer}
+.tot{font:800 18px Nunito;color:var(--acc);margin-top:14px}
+</style>
+</head>
+<body>
+<div id="menu"></div>
+<header class="band" style="padding-bottom:20px"><div class="wrap">
+  <h1>Melhorias permanentes</h1>
+  <p class="lead">Itens que deixam o personagem (ou o mundo) mais forte para sempre, mesmo depois de morrer. Vários são novos da 1.4.4 e quase todos saem do <b>Shimmer</b> (o líquido brilhante do bioma Éter). Marque o que você já usou: fica salvo neste navegador.</p>
+  <div class="calc">
+    <div><label for="hp">Vida máxima <input type="number" id="hp" min="100" max="500" step="5" value="100"></label><div class="bar"><i id="hpb" style="background:#e03a4a"></i><i id="hpg" style="background:#ffc94a"></i></div><p id="hpt"></p></div>
+    <div><label for="mp">Mana máxima <input type="number" id="mp" min="20" max="200" step="20" value="20"></label><div class="bar"><i id="mpb" style="background:#4a7aff"></i></div><p id="mpt"></p></div>
+  </div>
+  <p class="tot" id="tot"></p>
+  <div id="list"></div>
+</div></header>
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic nem com os autores dos mods.<br><span style="font-size:12px;opacity:.75">Dados e ícones: Terraria Wiki e wikis dos mods.</span></div>
+  <div><a href="progressao.html">Progressão</a> · <a href="biomas.html">Biomas</a></div>
+</div></footer>
+<script>
+function icOf(J,n,scale){var g=null,x=null;["W","A","R"].some(function(k){var L=J["_idx"+k];if(!L){L=J["_idx"+k]={};J[k].forEach(function(i){L[i.n]=i})}if(L[n]){g=k;x=L[n];return true}});
+ var info,p;if(x){info=J._[g];p=x.p}else if(J.M&&J.M[n.replace(/^Any /,"")]!=null){info=J._.M;p=J.M[n.replace(/^Any /,"")]}else if(J.M&&J.M[n]!=null){info=J._.M;p=J.M[n]}
+ if(!info||p==null||p<0)return '<span class="ic0" aria-hidden="true"></span>';var c=info.cell,s=scale||1;
+ return '<span class="ic" aria-hidden="true" style="width:'+c*s+'px;height:'+c*s+'px;background-image:url('+info.sheet+');background-size:'+(info.cols*c*s)+'px auto;background-position:-'+(p%info.cols)*c*s+'px -'+Math.floor(p/info.cols)*c*s+'px"></span>'}
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+const MH={"M":[["vida","Cristal de Vida","Life Crystal","vm","+20 de vida máxima, até 400.","Corações vermelhos pulsando no subterrâneo e nas cavernas (menos no Submundo e na Masmorra). Quebre com a picareta. Também vêm em Caixas de Ouro.","Pré-Hardmode",15],["fruta","Fruta da Vida","Life Fruit","vm","+5 de vida máxima, de 400 até 500. Só funciona depois de usar os 15 Cristais de Vida.","Cresce na grama da Selva subterrânea depois que você derrota qualquer chefe mecânico.","Hardmode",20],["mana","Cristal de Mana","Mana Crystal","vm","+20 de mana máxima, até 200.","Junte 5 Estrelas Cadentes (caem do céu à noite) e fabrique à mão. São 45 estrelas no total.","Pré-Hardmode",9],["demonio","Coração de Demônio","Demon Heart","pj","+1 espaço de acessório. Só funciona em mundos Expert e Mestre.","Sempre vem na Sacola de Tesouro da Parede de Carne (Expert ou Mestre).","Hardmode · Expert",1],["tochas","Favor do Deus das Tochas","Torch God's Favor","pj","Suas tochas viram automaticamente a tocha do bioma, o que aumenta a sorte. Dá para ligar e desligar.","Coloque mais de 100 tochas bem juntas no subterrâneo para começar o evento do Deus das Tochas e sobreviva às bolas de fogo.","Pré-Hardmode",1],["pao","Pão Artesanal","Artisan Loaf","pj","Você alcança as estações de fabricação a 4 blocos a mais de distância.","Vendido pelo Mercador Esqueleto (10 ouro) na lua minguante, nova ou crescente.","Pré-Hardmode",1],["vital","Cristal Vital","Vital Crystal","pj","Regenera vida 20% mais rápido.","Jogue um Cristal de Vida no Shimmer.","Pré-Hardmode",1],["arcano","Cristal Arcano","Arcane Crystal","pj","Regenera mana um pouco mais rápido.","Jogue um Cristal de Mana no Shimmer.","Pré-Hardmode",1],["ambrosia","Ambrosia","Ambrosia","pj","+5% de velocidade para minerar e para colocar blocos e paredes.","Jogue qualquer fruta (de sacudir árvores) no Shimmer.","Pré-Hardmode",1],["minhoca","Minhoca de Goma","Gummy Worm","pj","+3 de poder de pesca.","Encoste uma Minhoca Dourada no Shimmer.","Pré-Hardmode",1],["perola","Pérola Galáctica","Galaxy Pearl","pj","+0,03 de sorte.","Jogue uma Pérola Rosa (de ostras ou mariscos) no Shimmer.","Pré-Hardmode",1],["egide","Fruta da Égide","Aegis Fruit","pj","+4 de defesa.","Jogue uma Fruta da Vida no Shimmer.","Hardmode",1],["vagonete","Kit de Melhoria de Vagonete","Minecart Upgrade Kit","pj","Vagonetes ficam mais rápidos, ganham defesa e atiram laser. Você também ganha um Vagonete Mecânico.","Junte as 3 peças que vêm nas Sacolas de Tesouro dos chefes mecânicos (Expert ou Mestre).","Hardmode · Expert",1],["tecnicas","Técnicas Avançadas de Combate","Advanced Combat Techniques","mu","Os NPCs da vila ficam mais fortes: +8 de defesa, +25% de dano, +20% de velocidade de ataque e +250 de vida.","Pescado na Lua de Sangue (bem raro).","Pré-Hardmode",1],["tecnicas2","Técnicas Avançadas de Combate: Volume Dois","Advanced Combat Techniques: Volume Two","mu","Mais o mesmo bônus para os NPCs, somando com o primeiro livro.","Jogue um Spell Tome (o Mago vende por 5 ouro) no Shimmer.","Hardmode",1],["bolsa","Bolsa do Mascate","Peddler's Satchel","mu","O Mercador Viajante passa a vender 1 item a mais.","Jogue o Peddler's Hat no Shimmer. O chapéu cai quando o Mercador Viajante morre.","Pré-Hardmode",1]],"G":[["vm","Vida e mana","Use quantos puder, até o limite. Dá para marcar quantos você já usou."],["pj","Uma vez por personagem","Cada personagem só aproveita um de cada. O efeito vale em qualquer mundo."],["mu","Uma vez por mundo","Melhoram o mundo inteiro, para todos os jogadores."]]},XI={"Life Crystal": 31, "Life Fruit": 32, "Mana Crystal": 37, "Demon Heart": 13, "Torch God's Favor": 49, "Artisan Loaf": 6, "Vital Crystal": 50, "Arcane Crystal": 5, "Ambrosia": 4, "Gummy Worm": 26, "Galaxy Pearl": 18, "Aegis Fruit": 2, "Minecart Upgrade Kit": 38, "Advanced Combat Techniques": 0, "Advanced Combat Techniques: Volume Two": 1, "Peddler's Satchel": 39};
+function xi(n,s){var p=XI[n];s=s||32;if(p==null||p<0)return '<span class="ic0" aria-hidden="true"></span>';return '<span class="ic" aria-hidden="true" style="width:'+s+'px;height:'+s+'px;background-image:url(img/enc-extra.png);background-size:'+(10*s)+'px auto;background-position:-'+(p%10)*s+'px -'+Math.floor(p/10)*s+'px"></span>'}
+(function(){var st={};try{st=JSON.parse(localStorage.getItem("tg-melhorias")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("tg-melhorias",JSON.stringify(st))}catch(e){}}
+var hp=document.getElementById("hp"),mp=document.getElementById("mp");if(st.hp)hp.value=st.hp;if(st.mp)mp.value=st.mp;
+function calc(){var h=Math.max(100,Math.min(500,+hp.value||100)),m=Math.max(20,Math.min(200,+mp.value||20));st.hp=h;st.mp=m;save();
+ var c=Math.min(15,Math.floor((Math.min(h,400)-100)/20)),f=Math.max(0,Math.floor((h-400)/5));
+ document.getElementById("hpb").style.width=(Math.min(h,400)/500*100)+"%";var g=document.getElementById("hpg");g.style.left=(400/500*100)+"%";g.style.width=(Math.max(0,h-400)/500*100)+"%";
+ document.getElementById("hpt").innerHTML=h<400?'Cristais de Vida: <b>'+c+' de 15</b>. Faltam <b>'+(15-c)+'</b>. Depois, no Hardmode, vêm as 20 Frutas da Vida.':(h<500?'Cristais completos. Frutas da Vida: <b>'+f+' de 20</b>, faltam <b>'+(20-f)+'</b>.':'<b>Vida no máximo!</b> Próximo passo: Cristal Vital e Fruta da Égide.');
+ var mc=Math.floor((m-20)/20);document.getElementById("mpb").style.width=(m/200*100)+"%";
+ document.getElementById("mpt").innerHTML=m<200?'Cristais de Mana: <b>'+mc+' de 9</b>. Faltam <b>'+(9-mc)+'</b> ('+((9-mc)*5)+' Estrelas Cadentes).':'<b>Mana no máximo!</b> Próximo passo: Cristal Arcano.';
+ tot()}
+function tot(){var o=MH.M.filter(function(x){return x[7]===1}),d=o.filter(function(x){return st[x[0]]}).length;document.getElementById("tot").textContent="Itens únicos usados: "+d+" de "+o.length}
+function card(x){var one=x[7]===1;return '<article class="mc'+(one&&st[x[0]]?' ok':'')+'" id="m-'+x[0]+'">'+xi(x[2],40)+'<h3>'+esc(x[1])+'<small>'+esc(x[2])+'</small></h3><p><span class="k">Efeito</span>'+esc(x[4])+'</p><p><span class="k">Como conseguir</span>'+esc(x[5])+'</p><div class="mf"><span class="tag">'+esc(x[6])+(one?'':' · até '+x[7])+'</span>'+(one?'<label><input type="checkbox" data-id="'+x[0]+'"'+(st[x[0]]?' checked':'')+'> Já usei</label>':'<a href="onde.html#'+encodeURIComponent(x[2])+'" style="font-size:14px">Onde conseguir</a>')+'</div></article>'}
+document.getElementById("list").innerHTML=MH.G.map(function(g){return '<h2 class="gh">'+esc(g[1])+'</h2><p>'+esc(g[2])+'</p><div class="mg">'+MH.M.filter(function(x){return x[3]===g[0]}).map(card).join("")+'</div>'}).join("");
+document.getElementById("list").addEventListener("change",function(e){var c=e.target.closest("input[data-id]");if(!c)return;st[c.dataset.id]=c.checked;save();c.closest(".mc").classList.toggle("ok",c.checked);tot()});
+hp.addEventListener("input",calc);mp.addEventListener("input",calc);calc();
+})();
+</script>
+<script src="menu.js"></script>
+</body>
+</html>
