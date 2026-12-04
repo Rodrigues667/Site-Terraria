@@ -54,6 +54,12 @@
 @media(max-width:1000px){.etapa{grid-template-columns:90px minmax(0,1fr)}.gear{grid-column:1/-1}.etapa .n{height:90px}}
 @media(max-width:700px){.trail{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}.trail::before{display:none}}
 @media(max-width:520px){.etapa{grid-template-columns:minmax(0,1fr)}.etapa .n{height:80px;width:80px}}
+.aqui{margin-top:22px;background:#2a3478;border:2px solid #000;box-shadow:0 0 0 2px var(--sh,#0c1036) inset;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+.aqui h2{font-size:24px;margin:0 0 4px}.aqui .bar{height:12px;background:rgba(0,0,0,.35);margin:8px 0 4px}.aqui .bar i{display:block;height:100%;background:linear-gradient(90deg,#8bd46a,#ffd23f)}
+.aqui ul{margin:8px 0 0;padding-left:1.2em}.aqui li{margin:3px 0}.aqui .cls{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.aqui .cls button{font:600 14px Nunito;background:#1b2258;color:#fff;border:2px solid #000;padding:5px 10px;cursor:pointer;min-height:36px}.aqui .cls button[aria-pressed="true"]{background:#ffd23f;color:#000}
+.aqui .gk{font:700 20px "Pixelify Sans";color:#ffd23f;margin:4px 0}.aqui .sm{font-size:14px;color:#cfd6ff;margin:8px 0 0}
+@media(max-width:760px){.aqui{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -63,6 +69,7 @@
   <h1>Progressão</h1>
   <p class="lead">Um caminho do primeiro dia até o Senhor da Lua, em 8 etapas. Marque as tarefas conforme joga: o progresso fica salvo neste navegador. Não existe um jeito único de jogar, mas esta ordem funciona bem para quase todo mundo.</p>
   <nav class="trail" id="trail" aria-label="Etapas"></nav>
+  <div class="aqui" id="aqui" aria-live="polite"></div>
 </div></header>
 
 <section class="band alt"><div class="wrap etapas" id="etapas"></div></section>
@@ -101,9 +108,23 @@ const E=[
  ["b-plantera","Mecânicos, Plantera e Golem","Os três chefes mecânicos abrem caminho para a Selva profunda.",["Derrotar os Gêmeos, o Destruidor e o Esqueletron Primordial","Fazer armadura Sagrada e a True Night's Edge","Fazer armadura de Clorofita","Derrotar a Plantera","Derrotar o Golem no Templo da Selva"],[["Corpo a corpo","Terra Blade, armadura de Besouro"],["Distância","Megashark com balas de clorofita, Tsunami"],["Magia","Razorpine, armadura Espectral"],["Invocação","Raven Staff, armadura Tiki"]]],
  ["b-lua","Fim de jogo","Eventos Lunares, os pilares e o chefe final.",["Derrotar o Duque Peixe-Dragão e a Imperatriz da Luz","Derrotar o Cultista Lunático","Quebrar os 4 Pilares Celestiais","Derrotar o Senhor da Lua","Craftar a Zenith"],[["Corpo a corpo","Meowmere, Star Wrath, armadura Solar"],["Distância","S.D.M.G., Vortex Beater, armadura Vortex"],["Magia","Last Prism, armadura Nebulosa"],["Invocação","Stardust Dragon, Terraprisma, armadura Stardust"]]]];
 const KEY="tg-prog";let ok={};
+const CL=["Corpo a corpo","Distância","Magia","Invocação"],GQ=["m","r","g","s"];let cls=0;try{cls=+(localStorage.getItem("tg-classe")||0)||0}catch(e){}
+function aqui(){const tot=E.reduce((a,e)=>a+e[3].length,0),feito=Object.keys(ok).length;let i=E.findIndex((e,k)=>e[3].some((t,j)=>!ok[k+"-"+j]));
+ const el=document.getElementById("aqui");
+ if(i<0){el.innerHTML=`<div><h2>Você zerou o caminho!</h2><p style="margin:0">Todas as ${tot} tarefas marcadas. Que tal um mod? Veja a <a href="progressao-mods.html">progressão dos mods</a>.</p></div><div><p class="sm">Para começar um mundo novo, use “Recomeçar progresso” no fim da página.</p></div>`;return}
+ const e=E[i],falta=e[3].map((t,j)=>[t,j]).filter(x=>!ok[i+"-"+x[1]]);
+ const g=e[4].find(x=>x[0]===CL[cls]),arm=e[4].find(x=>x[0]==="Armadura");
+ el.innerHTML=`<div><h2>Você está aqui: etapa ${i+1}</h2><p style="margin:0"><b>${e[1]}.</b> ${e[2]}</p>
+  <div class="bar" role="img" aria-label="${feito} de ${tot} tarefas"><i style="width:${(feito/tot*100).toFixed(1)}%"></i></div><p class="sm" style="margin:0">${feito} de ${tot} tarefas no total</p>
+  <h3 style="margin:12px 0 0;font-size:18px">Próximos passos</h3><ul>${falta.slice(0,3).map(x=>`<li><a href="#etapa-${i+1}">${x[0]}</a></li>`).join("")}</ul></div>
+  <div><h3 style="margin:0;font-size:18px">Equipamento para agora</h3><div class="cls" role="group" aria-label="Sua classe">${CL.map((c,k)=>`<button type="button" data-c="${k}" aria-pressed="${k===cls}">${c}</button>`).join("")}</div>
+  <p class="gk">${g?g[1]:"Nada específico ainda: foque nas tarefas"}</p>${arm&&cls!==2?`<p style="margin:0">Armadura: ${arm[1]}</p>`:""}
+  <p class="sm">Mais opções para a sua classe no <a href="guia-equipamento.html#${GQ[cls]}">Guia de equipamento</a>. Para saber de onde vem um item, use o <a href="onde.html">Onde consigo?</a></p></div>`}
+document.getElementById("aqui").addEventListener("click",ev=>{const b=ev.target.closest("button[data-c]");if(!b)return;cls=+b.dataset.c;try{localStorage.setItem("tg-classe",cls)}catch(e){}aqui()});
 try{ok=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){ok={}}
 const salvar=()=>{try{localStorage.setItem(KEY,JSON.stringify(ok))}catch(e){}};
 function render(){
+ aqui();
  document.getElementById("trail").innerHTML=E.map((e,i)=>{const n=e[3].filter((t,j)=>ok[i+"-"+j]).length;return `<a class="stop ${n==e[3].length?"ok":""}" href="#etapa-${i+1}"><span><img src="img/${e[0]}.png" alt=""></span>${i+1}. ${e[1]}<em>${n}/${e[3].length}</em></a>`}).join("");
  document.getElementById("etapas").innerHTML=E.map((e,i)=>{const n=e[3].filter((t,j)=>ok[i+"-"+j]).length;return `<article class="etapa" id="etapa-${i+1}">
   <div class="n"><img src="img/${e[0]}.png" alt=""></div>
