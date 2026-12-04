@@ -3,7 +3,7 @@
 var ME=document.currentScript;
 var IDX=null,IDXP=null;
 var LINKS=[["./","Início"],["progressao.html","Progressão"],["chefes.html","Chefes"],["npcs.html","NPCs"],["enciclopedia.html","Enciclopédia"],["armas.html","Armas"]];
-var MAIS=[["biomas.html","Biomas"],["eventos.html","Eventos"],["criaturas.html","Criaturas"],["pocoes.html","Poções"],["pesca.html","Pesca"],["montarias.html","Montarias"],["construcao.html","Construção"],["modos.html","Modos e multijogador"],["prefixos.html","Prefixos"],["receitas.html","Receitas"],["conquistas.html","Conquistas"],["dicas.html","Dicas"],["glossario.html","Glossário"],["projetos.html","Projetos de construção"],["quiz.html","Quiz"],["progresso.html","Meu progresso"],["sobre.html","Sobre"]];
+var MAIS=[["guia-equipamento.html","Guia de equipamento"],["montador.html","Montador"],["calculadora.html","Calculadora"],["armaduras.html","Armaduras"],["biomas.html","Biomas"],["eventos.html","Eventos"],["criaturas.html","Criaturas"],["pocoes.html","Poções"],["pesca.html","Pesca"],["montarias.html","Montarias"],["construcao.html","Construção"],["modos.html","Modos e multijogador"],["sementes.html","Mundos secretos"],["prefixos.html","Prefixos"],["receitas.html","Receitas"],["conquistas.html","Conquistas"],["dicas.html","Dicas"],["glossario.html","Glossário"],["projetos.html","Projetos de construção"],["quiz.html","Quiz"],["progresso.html","Meu progresso"],["sobre.html","Sobre"]];
 var MODS=[["enciclopedia-mods.html","Enciclopédia dos mods"],["progressao-mods.html","Progressão dos mods"],["chefes-mods.html","Chefes dos mods"],["fargo.html","Fargo's Souls"],["calamity.html","Calamity"],["thorium.html","Thorium"],["spirit.html","Spirit"]];
 var css='.tm{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(12,12,20,.96);border-bottom:2px solid #000;font:600 15px Nunito,system-ui,sans-serif}'+
 '.tm-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:8px max(4vw,16px)}'+
@@ -35,9 +35,9 @@ aplicaTema();
 
 var here=(location.pathname.split('/').pop()||'');
 var EN=document.documentElement.lang==='en';
-var PT2EN={'':'en-index.html','index.html':'en-index.html','terraria.html':'en-index.html','progressao.html':'en-progression.html','chefes.html':'en-bosses.html'};
-var EN2PT={'en-index.html':'./','en-progression.html':'progressao.html','en-bosses.html':'chefes.html'};
-if(EN)LINKS=[['en-index.html','Home'],['en-progression.html','Progression'],['en-bosses.html','Bosses'],['progresso.html','My progress (PT)']];
+var PT2EN={'':'en-index.html','index.html':'en-index.html','terraria.html':'en-index.html','progressao.html':'en-progression.html','chefes.html':'en-bosses.html','enciclopedia.html':'en-encyclopedia.html'};
+var EN2PT={'en-index.html':'./','en-progression.html':'progressao.html','en-bosses.html':'chefes.html','en-encyclopedia.html':'enciclopedia.html'};
+if(EN)LINKS=[['en-index.html','Home'],['en-progression.html','Progression'],['en-bosses.html','Bosses'],['en-encyclopedia.html','Encyclopedia'],['progresso.html','My progress (PT)']];
 var web=/^https?:/.test(location.protocol)&&!/claude|localhost|127\.0\.0\.1|translate\.goog/.test(location.hostname);
 var lang='';
 if(EN)lang='<a class="tm-t" href="'+(EN2PT[here]||'./')+'" title="Ler em português">PT</a>';

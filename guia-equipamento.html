@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Guia de equipamento</title>
+<meta name="description" content="O que usar em cada fase de Terraria para cada classe: armadura, armas e acessórios, mais um resumo para o Calamity.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Guia Terraria">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Guia de equipamento">
+<meta property="og:description" content="O que usar em cada fase de Terraria para cada classe: armadura, armas e acessórios, mais um resumo para o Calamity.">
+<meta property="og:url" content="https://rodrigues667.github.io/Site-Terraria/guia-equipamento.html">
+<meta property="og:image" content="https://rodrigues667.github.io/Site-Terraria/thumb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rodrigues667.github.io/Site-Terraria/thumb.png">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* VOICE guia: equipamento por fase
+   IDEA uma escada de progressão: em cada degrau, o que vestir, empunhar e levar nos acessórios
+   PICTURE faixas por fase, com ícones dos itens em três colunas
+   COLOUR verde-floresta #141f18, cartões #1f3529, dourado nos títulos de coluna
+   TYPE Pixelify Sans + Nunito
+   LAYOUT abas de classe; uma faixa por fase com armadura, armas e acessórios; seção do Calamity no fim */
+:root{--bg:#141f18;--bg2:#18271e;--card:#1f3529;--acc:#4cbf3a;--sh:#0d2a14}
+.ic{display:inline-block;image-rendering:pixelated;background-repeat:no-repeat;vertical-align:middle;flex:none}.ic0{display:inline-block;width:24px;height:24px;flex:none}
+.st{display:grid;gap:12px;margin-top:10px}
+.stage{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;background:var(--card);border:2px solid #000;padding:16px}
+.stage h3{font-size:22px}.stage .d{font-size:14px;color:var(--soft);margin:.3em 0 0}
+.cols{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:14px}
+.cols h4{margin:0 0 6px;font:600 14px "Pixelify Sans";color:#ffd23f}
+.cols ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.eq{display:flex;gap:8px;align-items:center;color:#fff;text-decoration:none;font-size:15px;padding:2px 4px}
+.eq:hover{background:rgba(255,255,255,.08);color:#ffd23f}
+.arm{font:700 17px "Pixelify Sans";color:#fff}
+.cal{display:grid;gap:10px}.cal article{background:var(--card);border:2px solid #000;padding:14px 16px}.cal h3{margin-bottom:6px}.cal p{margin:.3em 0;font-size:15px}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div id="menu"></div>
+<header class="band" style="padding-bottom:20px"><div class="wrap">
+  <h1>Guia de equipamento</h1>
+  <p class="lead">O que usar em cada fase do jogo, para cada classe: armadura, armas e acessórios que valem a pena. São sugestões populares, não regras. Clique num item para abrir a ficha na Enciclopédia, ou use o <a href="montador.html">Montador</a> para testar.</p>
+  <div class="tabs" id="cl"><button type="button" data-c="m" aria-pressed="true">Corpo a corpo</button><button type="button" data-c="r" aria-pressed="false">Distância</button><button type="button" data-c="g" aria-pressed="false">Magia</button><button type="button" data-c="s" aria-pressed="false">Invocação</button></div>
+  <p class="note" id="msg">Carregando ícones…</p>
+  <div class="st" id="st"></div>
+</div></header>
+<section class="band alt" id="calamity"><div class="wrap">
+  <h2>E no Calamity?</h2>
+  <p>O Calamity muda a ordem dos chefes e adiciona uma classe nova, o <a href="calamity.html#ladino">Ladino</a>. Este é o caminho geral; para os detalhes de cada chefe, veja a <a href="progressao-mods.html#calamity">Progressão dos mods</a>, e para todas as armas e armaduras, a <a href="enciclopedia-mods.html#calamity">Enciclopédia dos mods</a>.</p>
+  <div class="cal" id="cal"></div>
+</div></section>
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic nem com os autores dos mods.<br><span style="font-size:12px;opacity:.75">Dados e ícones: Terraria Wiki e wikis dos mods.</span></div>
+  <div><a href="progressao.html">Progressão</a> · <a href="montador.html">Montador</a></div>
+</div></footer>
+<script>
+function icOf(J,n,scale){var g=null,x=null;["W","A","R"].some(function(k){var L=J["_idx"+k];if(!L){L=J["_idx"+k]={};J[k].forEach(function(i){L[i.n]=i})}if(L[n]){g=k;x=L[n];return true}});
+ var info,p;if(x){info=J._[g];p=x.p}else if(J.M&&J.M[n.replace(/^Any /,"")]!=null){info=J._.M;p=J.M[n.replace(/^Any /,"")]}else if(J.M&&J.M[n]!=null){info=J._.M;p=J.M[n]}
+ if(!info||p==null||p<0)return '<span class="ic0" aria-hidden="true"></span>';var c=info.cell,s=scale||1;
+ return '<span class="ic" aria-hidden="true" style="width:'+c*s+'px;height:'+c*s+'px;background-image:url('+info.sheet+');background-size:'+(info.cols*c*s)+'px auto;background-position:-'+(p%info.cols)*c*s+'px -'+Math.floor(p/info.cols)*c*s+'px"></span>'}
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+const G=[["Começo", "Antes do Olho de Cthulhu. Explore cavernas, junte minério e faça a primeira armadura de metal.", {"m": ["Platina ou Ouro", ["Platinum Broadsword", "Enchanted Sword", "Wooden Yoyo"], ["Hermes Boots", "Cloud in a Bottle", "Band of Regeneration"]], "r": ["Platina ou Ouro", ["Platinum Bow", "Boomstick", "Minishark"], ["Hermes Boots", "Cloud in a Bottle", "Shiny Red Balloon"]], "g": ["Platina ou Ouro", ["Wand of Sparking", "Amethyst Staff", "Ruby Staff"], ["Band of Starpower", "Hermes Boots", "Cloud in a Bottle"]], "s": ["Platina ou Ouro", ["Finch Staff", "Leather Whip", "Slime Staff"], ["Hermes Boots", "Cloud in a Bottle", "Band of Regeneration"]]}], ["Antes do Esqueletron", "Olho de Cthulhu e o chefe do mal derrotados. É hora do Meteorito e da Selva.", {"m": ["Sombra ou Carmesim", ["Light's Bane", "Blood Butcherer", "Blade of Grass", "Valor"], ["Lucky Horseshoe", "Shield of Cthulhu", "Feral Claws"]], "r": ["Necro ou Fóssil", ["Musket", "The Undertaker", "The Bee's Knees", "Minishark"], ["Shield of Cthulhu", "Lucky Horseshoe", "Aglet"]], "g": ["Selva ou Meteoro", ["Space Gun", "Vilethorn", "Aqua Scepter", "Flower of Fire"], ["Band of Starpower", "Mana Flower", "Shield of Cthulhu"]], "s": ["Abelha", ["Imp Staff", "Hornet Staff", "Snapthorn", "Spinal Tap"], ["Shield of Cthulhu", "Hermes Boots", "Feral Claws"]]}], ["Antes da Parede de Carne", "Masmorra e Submundo liberados. Prepare a ponte de plataformas no Submundo.", {"m": ["Derretida", ["Night's Edge", "Volcano", "Cascade", "Muramasa"], ["Obsidian Shield", "Feral Claws", "Lightning Boots"]], "r": ["Necro", ["Phoenix Blaster", "Molten Fury", "Star Cannon", "Minishark"], ["Obsidian Shield", "Lightning Boots", "Lucky Horseshoe"]], "g": ["Selva ou Meteoro", ["Water Bolt", "Demon Scythe", "Flamelash", "Space Gun"], ["Mana Flower", "Obsidian Shield", "Lightning Boots"]], "s": ["Abelha ou Obsidiana", ["Imp Staff", "Snapthorn", "Hornet Staff"], ["Obsidian Shield", "Lightning Boots", "Feral Claws"]]}], ["Começo do Hardmode", "A Parede caiu. Quebre altares com o Pwnhammer para gerar os minérios novos.", {"m": ["Mithril/Oricalco ou Adamantita/Titânio", ["Amarok", "Cool Whip", "Dao of Pow", "Frost Staff"], ["Warrior Emblem", "Mechanical Glove", "Frog Leg"]], "r": ["Mithril/Oricalco ou Adamantita/Titânio", ["Daedalus Stormbow", "Onyx Blaster", "Clockwork Assault Rifle", "Dart Rifle"], ["Ranger Emblem", "Magic Quiver", "Frog Leg"]], "g": ["Mithril/Oricalco ou Adamantita/Titânio", ["Crystal Storm", "Sky Fracture", "Cursed Flames", "Golden Shower"], ["Sorcerer Emblem", "Celestial Emblem", "Magic Cuffs"]], "s": ["Aranha", ["Spider Staff", "Sanguine Staff", "Blade Staff", "Firecracker"], ["Summoner Emblem", "Pygmy Necklace", "Frog Leg"]]}], ["Depois dos chefes mecânicos", "Os três derrotados: Almas de Luz, Noite e Medo liberam armas fortes e a Clorofita.", {"m": ["Sagrada", ["True Night's Edge", "True Excalibur", "Death Sickle", "The Eye of Cthulhu"], ["Fire Gauntlet", "Avenger Emblem", "Frostspark Boots"]], "r": ["Sagrada ou Clorofita", ["Megashark", "Chlorophyte Shotbow", "Uzi", "Tactical Shotgun"], ["Avenger Emblem", "Magic Quiver", "Frostspark Boots"]], "g": ["Sagrada", ["Rainbow Rod", "Magical Harp", "Nimbus Rod", "Unholy Trident"], ["Avenger Emblem", "Celestial Emblem", "Frostspark Boots"]], "s": ["Sagrada (Capuz)", ["Optic Staff", "Spider Staff", "Durendal", "Cool Whip"], ["Avenger Emblem", "Papyrus Scarab", "Frostspark Boots"]]}], ["Depois da Plantera", "A Masmorra fica mais perigosa e as luas de evento começam a dar recompensas.", {"m": ["Tartaruga ou Besouro", ["Terra Blade", "The Horseman's Blade", "Influx Waver", "Kraken"], ["Fire Gauntlet", "Destroyer Emblem", "Master Ninja Gear"]], "r": ["Cogumelita", ["Vortex Beater", "Chain Gun", "Venus Magnum", "Tsunami"], ["Recon Scope", "Destroyer Emblem", "Master Ninja Gear"]], "g": ["Espectral", ["Razorblade Typhoon", "Bat Scepter", "Spectre Staff", "Inferno Fork"], ["Celestial Emblem", "Destroyer Emblem", "Master Ninja Gear"]], "s": ["Tiki ou Assustadora", ["Raven Staff", "Xeno Staff", "Morning Star", "Dark Harvest"], ["Necromantic Scroll", "Papyrus Scarab", "Master Ninja Gear"]]}], ["Antes do Senhor da Lua", "Golem, Duque Peixe-Dragão, Imperatriz da Luz e os Pilares Celestiais.", {"m": ["Besouro", ["Influx Waver", "Possessed Hatchet", "Terrarian", "Starlight"], ["Celestial Shell", "Ankh Shield", "Celestial Stone"]], "r": ["Cogumelita", ["Phantasm", "Stake Launcher", "Sniper Rifle", "Rocket Launcher"], ["Recon Scope", "Celestial Shell", "Sniper Scope"]], "g": ["Espectral", ["Nebula Arcanum", "Razorblade Typhoon", "Bubble Gun", "Nebula Blaze"], ["Celestial Emblem", "Celestial Cuffs", "Celestial Shell"]], "s": ["Assustadora", ["Stardust Cell Staff", "Terraprisma", "Kaleidoscope", "Tempest Staff"], ["Necromantic Scroll", "Celestial Shell", "Hercules Beetle"]]}], ["Final", "Senhor da Lua derrotado: o melhor que o jogo base oferece.", {"m": ["Chama Solar", ["Zenith", "Meowmere", "Star Wrath", "Solar Eruption"], ["Celestial Shell", "Ankh Shield", "Fire Gauntlet"]], "r": ["Vórtice", ["S.D.M.G.", "Celebration Mk2", "Vortex Beater", "Phantasm"], ["Celestial Shell", "Recon Scope", "Avenger Emblem"]], "g": ["Nebulosa", ["Last Prism", "Lunar Flare", "Nebula Blaze", "Razorblade Typhoon"], ["Celestial Cuffs", "Celestial Emblem", "Celestial Shell"]], "s": ["Pó Estelar", ["Stardust Dragon Staff", "Lunar Portal Staff", "Kaleidoscope", "Terraprisma"], ["Celestial Shell", "Necromantic Scroll", "Papyrus Scarab"]]}]],C=[["Pré-Hardmode", "Os chefes novos do Calamity (Desert Scourge, Crabulon, Hive Mind ou Perforators, Slime God) entram antes da Parede de Carne.", "Aerospec (feita com Aerialite) é a armadura de destaque; a Victide, feita com conchas do Mar Submerso, é uma boa primeira opção.", "Ladino ganha força já no começo com armas de arremesso como a Scourge of the Desert, drop da Desert Scourge."], ["Hardmode inicial", "Cryogen, Aquatic Scourge, Brimstone Elemental e Calamitas Clone pedem equipamento melhor que no jogo base.", "Daedalus (com Cryonic Bars) e as armaduras de minério do jogo base. Statigel é uma boa opção logo no começo do Hardmode.", "Junte Essence of Chaos, Eleum e Sunlight: elas aparecem em muitas receitas."], ["Pós-Plantera e pós-Golem", "Leviathan e Anahita, Astrum Aureus, Plaguebringer Goliath e Ravager.", "Astral e Plaguebringer são populares nessa fase. A armadura Hydrothermic é feita com Scoria do Sulphurous Sea.", "Use as estações novas, como a Astral Infection, para conseguir materiais."], ["Pós-Senhor da Lua", "Profaned Guardians, Providence, Storm Weaver, Ceaseless Void, Signus, Polterghast e o Old Duke.", "Tarragon e Bloodflare para a fase de Providence; depois God Slayer e Silva.", "Cada classe tem armas exclusivas dos sentinelas de Devourer of Gods."], ["Final do Calamity", "Devourer of Gods, Yharon, Exo Mechs e Supreme Calamitas.", "Auric Tesla é a armadura final, com versões para cada classe.", "Faça a Rock (drop de Supreme Calamitas) e as armas Exo como desafio final."]];
+(function(){var J=null,c="m";
+function it(n){return '<li><a class="eq" href="enciclopedia.html#'+(J&&J._idxA&&J._idxA[n]?"acessorios":"armas")+'" data-q="'+esc(n)+'">'+(J?icOf(J,n,.8):"")+esc(n)+'</a></li>'}
+function draw(){document.getElementById("st").innerHTML=G.map(function(g){var x=g[2][c];return '<article class="stage"><div><h3>'+esc(g[0])+'</h3><p class="d">'+esc(g[1])+'</p></div><div class="cols"><div><h4>Armadura</h4><span class="arm">'+esc(x[0])+'</span></div><div><h4>Armas</h4><ul>'+x[1].map(it).join("")+'</ul></div><div><h4>Acessórios</h4><ul>'+x[2].map(it).join("")+'</ul></div></div></article>'}).join("")}
+document.getElementById("cal").innerHTML=C.map(function(x){return '<article><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p><p><b>Armadura:</b> '+esc(x[2])+'</p><p><b>Dica:</b> '+esc(x[3])+'</p></article>'}).join("");
+document.getElementById("cl").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;c=b.dataset.c;this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});draw()});
+document.getElementById("st").addEventListener("click",function(e){var a=e.target.closest("a[data-q]");if(a){try{sessionStorage.setItem("tg-encq",a.dataset.q)}catch(x){}}});
+draw();
+fetch("enc-vanilla.json").then(function(r){return r.json()}).then(function(d){J=d;icOf(J,"x");document.getElementById("msg").textContent="";draw()}).catch(function(){document.getElementById("msg").textContent=""});
+})();
+</script>
+<script src="menu.js"></script>
+</body>
+</html>

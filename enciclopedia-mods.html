@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Enciclopédia dos mods</title>
-<meta name="description" content="Todas as armas do Calamity e do Thorium e todos os Encantamentos, Forças e Almas do Fargo&#39;s Souls, com ícones e atributos.">
+<meta name="description" content="Armas, acessórios e armaduras do Calamity, do Thorium e do Spirit, e todos os Encantamentos, Forças e Almas do Fargo&#39;s Souls, com ícones e atributos.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Guia Terraria">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Enciclopédia dos mods">
-<meta property="og:description" content="Todas as armas do Calamity e do Thorium e todos os Encantamentos, Forças e Almas do Fargo&#39;s Souls, com ícones e atributos.">
+<meta property="og:description" content="Armas, acessórios e armaduras do Calamity, do Thorium e do Spirit, e todos os Encantamentos, Forças e Almas do Fargo&#39;s Souls, com ícones e atributos.">
 <meta property="og:url" content="https://rodrigues667.github.io/Site-Terraria/enciclopedia-mods.html">
 <meta property="og:image" content="https://rodrigues667.github.io/Site-Terraria/thumb.png">
 <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
 <div id="menu"></div>
 <header class="band" style="padding-bottom:24px"><div class="wrap">
   <h1>Enciclopédia dos mods</h1>
-  <p class="lead">Mais de 1.800 itens dos mods: todas as armas do Calamity e do Thorium, com dano, velocidade e raridade, e todos os Encantamentos, Forças e Almas do Fargo&#39;s Souls, com o efeito de cada um. Passe o mouse para ver os atributos ou clique para fixar a ficha.</p>
+  <p class="lead">2.948 itens dos mods: armas, acessórios e conjuntos de armadura do Calamity, do Thorium e do Spirit, com dano, defesa, raridade e efeito, e todos os Encantamentos, Forças e Almas do Fargo&#39;s Souls. Passe o mouse para ver os atributos ou clique para fixar a ficha. As armaduras mostram a defesa de cada variação do capacete e o bônus do conjunto.</p>
   <div id="enc"></div>
 </div></header>
 <footer class="band"><div class="wrap">
@@ -44,9 +44,16 @@
 </div></footer>
 <script>
 window.ENC={sets:[
- {id:"calamity",label:"Calamity: armas",url:"enc-mods.json",kind:"mod",wiki:"https://calamitymod.wiki.gg/wiki/",classes:[["melee","Corpo a corpo"],["ranged","Distância"],["magic","Magia"],["summon","Invocação"],["rogue","Ladino"]],pick:function(J){return J.C},infoOf:function(J){return J._.C}},
- {id:"thorium",label:"Thorium: armas",url:"enc-mods.json",kind:"mod",wiki:"https://thoriummod.wiki.gg/wiki/",classes:[["melee","Corpo a corpo"],["ranged","Distância"],["magic","Magia"],["summon","Invocação"],["throwing","Arremesso"],["bard","Bardo"],["healer","Curandeiro"]],pick:function(J){return J.T},infoOf:function(J){return J._.T}},
- {id:"fargo",label:"Fargo&#39;s: Encantamentos, Forças e Almas",url:"enc-mods.json",kind:"ench",wiki:"https://fargosmods.wiki.gg/wiki/",classes:[["ench","Encantamentos"],["force","Forças"],["soul","Almas"]],pick:function(J){return J.F},infoOf:function(J){return J._.F}}]};
+ {id:"calamity",label:"Calamity: armas (861)",url:"enc-mods.json",kind:"mod",wiki:"https://calamitymod.wiki.gg/wiki/",classes:[["melee","Corpo a corpo"],["ranged","Distância"],["magic","Magia"],["summon","Invocação"],["rogue","Ladino"]],pick:function(J){return J.C},infoOf:function(J){return J._.C}},
+ {id:"calamity-acessorios",label:"Calamity: acessórios (246)",url:"enc-mods.json",kind:"acc",wiki:"https://calamitymod.wiki.gg/wiki/",pick:function(J){return J.Ca},infoOf:function(J){return J._.Ca}},
+ {id:"calamity-armaduras",label:"Calamity: armaduras (31)",url:"enc-mods.json",kind:"set",wiki:"https://calamitymod.wiki.gg/wiki/",pick:function(J){return J.Cs},infoOf:function(J){return J._.Cs}},
+ {id:"thorium",label:"Thorium: armas (741)",url:"enc-mods.json",kind:"mod",wiki:"https://thoriummod.wiki.gg/wiki/",classes:[["melee","Corpo a corpo"],["ranged","Distância"],["magic","Magia"],["summon","Invocação"],["throwing","Arremesso"],["bard","Bardo"],["healer","Curandeiro"]],pick:function(J){return J.T},infoOf:function(J){return J._.T}},
+ {id:"thorium-acessorios",label:"Thorium: acessórios (254)",url:"enc-mods.json",kind:"acc",wiki:"https://thoriummod.wiki.gg/wiki/",pick:function(J){return J.Ta},infoOf:function(J){return J._.Ta}},
+ {id:"thorium-armaduras",label:"Thorium: armaduras (62)",url:"enc-mods.json",kind:"set",wiki:"https://thoriummod.wiki.gg/wiki/",pick:function(J){return J.Ts},infoOf:function(J){return J._.Ts}},
+ {id:"spirit",label:"Spirit: armas (368)",url:"enc-mods.json",kind:"mod",wiki:"https://spiritmod.wiki.gg/wiki/",classes:[["melee","Corpo a corpo"],["ranged","Distância"],["magic","Magia"],["summon","Invocação"]],pick:function(J){return J.S},infoOf:function(J){return J._.S}},
+ {id:"spirit-acessorios",label:"Spirit: acessórios (117)",url:"enc-mods.json",kind:"acc",wiki:"https://spiritmod.wiki.gg/wiki/",pick:function(J){return J.Sa},infoOf:function(J){return J._.Sa}},
+ {id:"spirit-armaduras",label:"Spirit: armaduras (35)",url:"enc-mods.json",kind:"set",wiki:"https://spiritmod.wiki.gg/wiki/",pick:function(J){return J.Ss},infoOf:function(J){return J._.Ss}},
+ {id:"fargo",label:"Fargo&#39;s: Encantamentos, Forças e Almas (233)",url:"enc-mods.json",kind:"ench",wiki:"https://fargosmods.wiki.gg/wiki/",classes:[["ench","Encantamentos"],["force","Forças"],["soul","Almas"]],pick:function(J){return J.F},infoOf:function(J){return J._.F}}]};
 </script>
 <script src="enc.js"></script>
 <script src="menu.js"></script>

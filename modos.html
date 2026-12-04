@@ -49,6 +49,12 @@
 .steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;background:var(--acc);color:#111;font:700 18px "Pixelify Sans"}
 code{background:#0b1128;padding:1px 6px;border:1px solid #000;overflow-wrap:anywhere}
 @media(max-width:800px){.pick{grid-template-columns:repeat(2,minmax(0,1fr))}.mode{grid-template-columns:minmax(0,1fr)}}
+.dsf{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px}
+.dsf article{background:var(--card);border:2px solid #000;padding:12px 14px}
+.dsf small{display:block;font:600 13px "Pixelify Sans";color:var(--gold)}
+.dsf b{display:block;font-size:18px;margin:4px 0}
+.dsf label{font-size:13px;color:var(--soft);display:flex;gap:6px;align-items:center;cursor:pointer}
+.go-d{font:700 17px "Pixelify Sans";background:var(--acc,#ffd23f);color:#111;border:2px solid #000;padding:10px 18px;cursor:pointer;min-height:46px}
 </style>
 </head>
 <body>
@@ -109,6 +115,12 @@ code{background:#0b1128;padding:1px 6px;border:1px solid #000;overflow-wrap:anyw
   </div>
 </div></section>
 
+<section class="band" id="desafio"><div class="wrap">
+  <h2>Sorteio de desafio</h2>
+  <p>Sem ideia para a próxima partida? Sorteie uma combinação de classe, dificuldade, mundo e regras extras. Trave o que quiser manter e sorteie de novo o resto.</p>
+  <div class="dsf" id="dsf"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px"><button type="button" class="go-d" id="sortear">Sortear desafio</button><button type="button" class="go-d" id="copiarD">Copiar texto</button></div>
+</div></section>
 <footer class="band"><div class="wrap">
   <div><b style="font-family:'Pixelify Sans';font-size:20px;color:#4cbf3a">Guia Terraria</b><br>Site de fã, sem ligação com a Re-Logic.<br><span style="font-size:12px;opacity:.75">© Re-Logic.</span></div>
   <div><a href="progressao.html">Progressão</a> · <a href="https://terraria.wiki.gg/wiki/Journey_Mode">Wiki: Modo Jornada</a></div>
@@ -127,6 +139,21 @@ function show(){const m=M[at];pick.querySelectorAll("button").forEach(b=>b.setAt
  el.innerHTML=`<div><h3>${m[0]}</h3><p>${m[3]}</p><ul>${m[4].map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="meters">${[["Força dos inimigos",m[2][0]],["Dificuldade dos chefes",m[2][1]],["Recompensas",m[2][2]]].map(([n,v])=>`<div class="meter"><span>${n}</span><i><b style="width:${v}%"></b></i></div>`).join("")}<p class="note" style="margin:6px 0 0">Comparação simplificada, só para ter uma ideia.</p></div>`}
 pick.addEventListener("click",e=>{const b=e.target.closest("button");if(b){at=+b.dataset.i;show()}});show();
 }
+</script>
+<script>
+(function(){var C=[["Classe",["Guerreiro (corpo a corpo)","Atirador (distância)","Mago","Invocador","Só ioiôs","Só chicotes e lacaios","Só arcos e bestas","Só armas de fogo"]],
+["Dificuldade",["Clássico","Expert","Mestre","Mestre com personagem Hardcore","Expert com personagem Mediumcore"]],
+["Mundo",["Normal","for the worthy","Mundo bêbado (05162020)","not the bees","the constant","no traps","dont dig up","celebrationmk10"]],
+["Mods",["Sem mods","Calamity","Fargo's Souls (modo Eternity)","Thorium","Calamity + Thorium","Calamity + Fargo's Souls","Spirit"]],
+["Regra extra",["Sem regra extra","Sem botas de velocidade","Sem asas antes do Golem","Sem poções de cura","Sem construir arenas","Só itens comprados ou fabricados","Sem trocar de armadura depois do Hardmode","Derrotar chefes na ordem da wiki"]],
+["Objetivo",["Derrotar o Senhor da Lua","Derrotar a Parede de Carne em 2 horas de jogo","Completar o Bestiário","Pegar todos os peixes de missão","Derrotar todos os chefes do mod escolhido","Construir uma vila com todos os NPCs felizes"]]];
+var tr={},cur=[],box=document.getElementById("dsf");
+function sorteia(){cur=C.map(function(c,i){return tr[i]&&cur[i]!=null?cur[i]:c[1][Math.floor(Math.random()*c[1].length)]});
+ box.innerHTML=C.map(function(c,i){return '<article><small>'+c[0]+'</small><b>'+cur[i]+'</b><label><input type="checkbox" data-i="'+i+'"'+(tr[i]?' checked':'')+'> Manter</label></article>'}).join("")}
+box.addEventListener("change",function(e){if(e.target.dataset.i!=null)tr[e.target.dataset.i]=e.target.checked});
+document.getElementById("sortear").onclick=function(){sorteia();window.tgAvisa&&tgAvisa("Desafio sorteado!","Boa sorte na nova partida.")};
+document.getElementById("copiarD").onclick=function(){var t="Meu desafio de Terraria: "+C.map(function(c,i){return c[0]+": "+cur[i]}).join(" · ");(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){window.tgAvisa&&tgAvisa("Copiado","Cole para chamar os amigos.")},function(){prompt("Copie:",t)})};
+sorteia()})();
 </script>
 <script src="menu.js"></script>
 </body>
